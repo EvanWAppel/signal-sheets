@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>REVL — Technical edition, two pages</title><link rel="stylesheet" href="sheet.css"></head>
-<body><div class="page">
+<body><div class="page" style="font-size:9.3pt;line-height:1.4">
 <header>
 <div class="kicker"><b>Technical</b><span>Signal Sheets · Working with AI</span></div>
 <h1>REVL: work with AI <em>in a loop</em></h1>
@@ -53,7 +53,7 @@ do not hide or wrap errors.</pre>
 </main>
 <footer><span><b>REVL</b> is adapted from RECL, the loop Matt Harrison taught in <i>Professional Python</i> at PyCon US 2026.</span><span>Signal Sheets · v0.1 · 1 of 2</span></footer>
 </div>
-<div class="page">
+<div class="page" style="font-size:9.6pt;line-height:1.45">
 <header class="slim">
 <div class="kicker"><b>Technical</b><span>Signal Sheets · Working with AI · REVL in practice</span></div>
 <h1>REVL in practice: <em>a worked example</em></h1>
@@ -61,7 +61,7 @@ do not hide or wrap errors.</pre>
 <main class="two">
 <section style="display:grid;gap:.12in;align-content:start">
 <div><h2>The job</h2>
-<p>You've inherited a monthly SAS report and need it running in Python against the warehouse. Here's one pass through the loop.</p></div>
+<p>You've inherited a monthly SAS report and need it running in Python against the warehouse. Here's one pass through the loop, with the agent doing the typing and you making every call that matters.</p></div>
 <div class="step"><div class="L">R</div><div><h3 style="margin-top:0">Write the plan together</h3>
 <div class="prompt">I want to translate report.sas into Python that queries Snowflake. Write a PRD.md. Interview me relentlessly until we share an understanding.</div>
 <p>Expect questions you hadn't considered. Which tables? What does "active" mean? What output format, and who reads it? Your answers become the spec. Then ask for TASKS.md and read both files before going on.</p></div></div>
@@ -90,10 +90,15 @@ do not hide or wrap errors.</pre>
 <tr><td>It "fixes" tests to pass</td><td>Reject the change. Tests define done.</td></tr>
 <tr><td>Token use spikes</td><td>Stop it. Big inputs belong in code, not the chat.</td></tr>
 <tr><td>It's gone badly off course</td><td><code>git reset</code> to the last good commit and re-plan</td></tr></table></div>
-<div class="panel"><h2>Parallel agents, later</h2>
-<p>TASKS.md groups tasks so several agents could work at once. Start linear: one agent, one task at a time. Fan out only once the loop feels routine and the tasks are truly independent.</p></div>
 </section>
+<div class="full panel" style="background:var(--char);color:#fff"><h2 style="color:#fff">Prompts worth keeping handy</h2>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+<div><h3 style="color:#8fb4ff;margin-top:0">Before you start</h3><i>Read PRD.md and TASKS.md. Tell me what you'll do next and what you're unsure about.</i></div>
+<div><h3 style="color:#8fb4ff;margin-top:0">To verify</h3><i>Walk me through this diff file by file. What assumptions did you make?</i></div>
+<div><h3 style="color:#8fb4ff;margin-top:0">After a bug</h3><i>Write a failing test that reproduces this bug, then fix it.</i></div>
+<div><h3 style="color:#8fb4ff;margin-top:0">To close a loop</h3><i>Update PRD.md and AGENTS.md with what we learned in this session.</i></div>
+</div></div>
 </main>
-<footer><span>Tip: commit after every finished task. Each commit is a save point you can return to.</span><span>Signal Sheets · v0.1 · 2 of 2</span></footer>
+<footer><span>Start linear, with one agent and one task at a time. Fan out to parallel agents only once the loop feels routine.</span><span>Signal Sheets · v0.1 · 2 of 2</span></footer>
 </div>
 </body></html>
