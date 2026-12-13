@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SQL — Technical edition</title><link rel="stylesheet" href="sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><span>Signal Sheets · SQL</span></div>
+<h1>SQL your teammates <em>can read and trust</em></h1>
+<p class="dek">Queries are code. Format them so anyone can follow them, build them in named steps, handle NULLs deliberately, and never paste user input into a query string.</p>
+</header>
+<main class="two">
+<section style="display:grid;gap:.12in;align-content:start">
+<div><h2><span class="n">1</span>Format for the reader</h2>
+<pre><span class="k">SELECT</span>
+    account_id,
+    <span class="k">SUM</span>(payment_amount) <span class="k">AS</span> total_payments,
+    <span class="k">COUNT</span>(*)            <span class="k">AS</span> payment_count
+<span class="k">FROM</span> payments
+<span class="k">WHERE</span> payment_date &gt;= <span class="c">'2024-01-01'</span>
+    <span class="k">AND</span> status = <span class="c">'POSTED'</span>
+<span class="k">GROUP BY</span> account_id
+<span class="k">ORDER BY</span> total_payments <span class="k">DESC</span></pre>
+<p>Uppercase keywords, one clause per line, and an alias on every calculated column.</p></div>
+<div><h2><span class="n">2</span>Build in steps with CTEs</h2>
+<pre><span class="k">WITH</span> active <span class="k">AS</span> (            <span class="c">-- filter early</span>
+    <span class="k">SELECT</span> account_id, balance, credit_limit
+    <span class="k">FROM</span> accounts
+    <span class="k">WHERE</span> status = <span class="c">'ACTIVE'</span>
+),
+high_use <span class="k">AS</span> (
+    <span class="k">SELECT</span> account_id,
+           balance / <span class="k">NULLIF</span>(credit_limit, 0) <span class="k">AS</span> util
+    <span class="k">FROM</span> active
+)
+<span class="k">SELECT</span> * <span class="k">FROM</span> high_use <span class="k">WHERE</span> util &gt; 0.8</pre>
+<p>Each CTE is a named step you can run and check on its own, so they beat nested subqueries. Filter in the first step so every later step touches less data.</p></div>
+<div><h2><span class="n">3</span>Rank and compare with window functions</h2>
+<pre><span class="k">SELECT</span> account_id, month, spend,
+    <span class="k">RANK</span>() <span class="k">OVER</span> (
+        <span class="k">PARTITION BY</span> month <span class="k">ORDER BY</span> spend <span class="k">DESC</span>
+    ) <span class="k">AS</span> spend_rank,             <span class="c">-- 1 = top spender</span>
+    spend - <span class="k">LAG</span>(spend) <span class="k">OVER</span> (
+        <span class="k">PARTITION BY</span> account_id <span class="k">ORDER BY</span> month
+    ) <span class="k">AS</span> change_vs_last_month
+<span class="k">FROM</span> monthly_spend</pre></div>
+</section>
+<section style="display:grid;gap:.12in;align-content:start">
+<div class="panel"><h2>The order SQL really runs in</h2>
+<svg viewBox="0 0 300 64" width="100%" role="img" aria-label="FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY">
+<g font-family="JetBrains Mono" font-size="9.5" font-weight="600" text-anchor="middle">
+<rect x="0" y="6" width="44" height="26" rx="5" fill="#2D6CDF"/><text x="22" y="23" fill="#fff">FROM</text>
+<rect x="50" y="6" width="48" height="26" rx="5" fill="#2D6CDF"/><text x="74" y="23" fill="#fff">WHERE</text>
+<rect x="104" y="6" width="54" height="26" rx="5" fill="#2D6CDF"/><text x="131" y="23" fill="#fff">GROUP</text>
+<rect x="164" y="6" width="50" height="26" rx="5" fill="#2D6CDF"/><text x="189" y="23" fill="#fff">HAVING</text>
+<rect x="220" y="6" width="46" height="26" rx="5" fill="#22252A"/><text x="243" y="23" fill="#fff">SELECT</text>
+<rect x="270" y="6" width="30" height="26" rx="5" fill="#22252A"/><text x="285" y="23" fill="#fff">ORD</text></g>
+<text x="0" y="52" font-size="10" fill="#5b6270">So WHERE can't see a SELECT alias, but ORDER BY can.</text>
+</svg></div>
+<div><h2>NULL is not zero</h2>
+<table><tr><th>You write</th><th>What it does</th></tr>
+<tr><td><code>x IS NULL</code></td><td>The only correct test. <code>x = NULL</code> never matches.</td></tr>
+<tr><td><code>COUNT(*)</code></td><td>Counts every row</td></tr>
+<tr><td><code>COUNT(col)</code></td><td>Skips NULLs</td></tr>
+<tr><td><code>AVG(col)</code></td><td>Skips NULLs, so it may average fewer rows than you expect</td></tr>
+<tr><td><code>COALESCE(x, 0)</code></td><td>Substitutes a default</td></tr>
+<tr><td><code>NULLIF(d, 0)</code></td><td>Avoids divide-by-zero</td></tr></table></div>
+<div><h2>SQL inside Python</h2>
+<pre><span class="c"># Bad: injection risk</span>
+q = f<span class="c">"SELECT * FROM accounts WHERE id = {acct}"</span>
+<span class="c"># Good: parameterized</span>
+q = <span class="c">"SELECT * FROM accounts WHERE id = %s"</span>
+<span class="k">with</span> conn.cursor() <span class="k">as</span> cur:
+    cur.execute(q, (acct,))
+    rows = cur.fetchall()</pre>
+<p>Put long queries in triple-quoted strings. Close cursors and connections with <code>with</code> blocks, and keep credentials in <code>.env</code>.</p></div>
+<div><h2>Warehouse etiquette</h2>
+<ul class="do"><li>Query the warehouse live. It's the source of truth.</li><li>Select only the columns you need, never <code>SELECT *</code> in production code.</li><li>Check <code>COUNT(*)</code> before and after every join.</li></ul>
+<ul class="dont"><li>Don't write ad hoc tables back. Productionize them with an owner.</li><li>Don't keep stale extracts in place of a live query.</li></ul></div>
+</section>
+</main>
+<footer><span>Placeholder style is driver-specific: <code>%s</code> for the Snowflake and psycopg connectors, <code>?</code> for sqlite3.</span><span>Signal Sheets · v0.1</span></footer>
+</div></body></html>

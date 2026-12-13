@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SQL — Executive edition</title><link rel="stylesheet" href="sheet.css"></head>
+<body class="exec"><div class="page">
+<header>
+<div class="kicker"><b>Executive</b><span>Signal Sheets · SQL</span></div>
+<h1>One source of truth, <em>queried directly</em></h1>
+<p class="dek">SQL is how analysts ask the data warehouse questions. When everyone queries the same governed source, in code that can be read and reviewed, the numbers in two meetings finally match.</p>
+</header>
+<main class="even">
+<div class="full"><svg viewBox="0 0 720 200" width="100%" role="img" aria-label="Analysts query a single warehouse instead of keeping private copies">
+<g font-family="Inter">
+<text x="0" y="16" font-size="12" font-weight="700" fill="#5b6270">SCATTERED COPIES</text>
+<g fill="#EEF1F5" stroke="#FF6B5A" stroke-width="1.5" stroke-dasharray="4 3"><rect x="0" y="30" width="96" height="40" rx="6"/><rect x="108" y="30" width="96" height="40" rx="6"/><rect x="216" y="30" width="96" height="40" rx="6"/><rect x="54" y="82" width="96" height="40" rx="6"/><rect x="162" y="82" width="96" height="40" rx="6"/></g>
+<g font-size="11.5" text-anchor="middle" fill="#22252A"><text x="48" y="55">extract_jan.xlsx</text><text x="156" y="55">my_copy.csv</text><text x="264" y="55">old_table_v2</text><text x="102" y="107">laptop.db</text><text x="210" y="107">report_final.xlsx</text></g>
+<text x="0" y="150" font-size="12.5" fill="#22252A">Different numbers, unknown age,</text><text x="0" y="167" font-size="12.5" fill="#22252A">no owner, data on laptops.</text>
+<text x="400" y="16" font-size="12" font-weight="700" fill="#22252A">ONE GOVERNED WAREHOUSE</text>
+<rect x="520" y="60" width="200" height="70" rx="10" fill="#22252A"/>
+<text x="620" y="92" text-anchor="middle" font-family="Outfit" font-weight="700" font-size="18" fill="#fff">Warehouse</text>
+<text x="620" y="113" text-anchor="middle" font-size="11.5" fill="#c3c9d4">owned · current · secured</text>
+<g fill="#EEF1F5"><rect x="400" y="30" width="80" height="30" rx="6"/><rect x="400" y="80" width="80" height="30" rx="6"/><rect x="400" y="130" width="80" height="30" rx="6"/></g>
+<g font-size="11.5" text-anchor="middle" fill="#22252A"><text x="440" y="50">Analyst</text><text x="440" y="100">Dashboard</text><text x="440" y="150">AI agent</text></g>
+<g stroke="#FF6B5A" stroke-width="2.5"><line x1="482" y1="45" x2="518" y2="78"/><line x1="482" y1="95" x2="518" y2="95"/><line x1="482" y1="145" x2="518" y2="112"/></g>
+<text x="400" y="190" font-size="12.5" fill="#22252A">Everyone asks the same source, live.</text></g>
+</svg></div>
+<div class="full figs" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+<div class="fig"><b>Consistent numbers</b>Querying the warehouse directly means everyone starts from the same, current data.</div>
+<div class="fig"><b>Reviewable logic</b>Clear, well-formatted SQL can be read and approved by someone other than its author.</div>
+<div class="fig"><b>Controlled cost</b>Warehouse compute is billed by use. Filtering early and selecting only what's needed keeps bills down.</div></div>
+<div class="panel"><h2>Policies worth setting</h2>
+<ul class="do"><li>The warehouse is the source of truth. No local copies of production data.</li><li>New permanent tables get an owner, a refresh schedule and documentation.</li><li>Queries that feed decisions live in version control and get reviewed.</li><li>Least-privilege access: read-only unless there's a reason.</li></ul></div>
+<div class="panel"><h2>Risks to watch</h2>
+<ul class="dont"><li><b>Orphan tables:</b> ad hoc tables nobody owns, which others quietly start to depend on</li><li><b>Stale extracts:</b> spreadsheets standing in for live queries</li><li><b>SQL injection:</b> queries built by pasting in user input</li><li><b>Runaway compute:</b> oversized warehouses left running</li></ul></div>
+<div class="full"><h2>Four questions to ask about any number</h2>
+<div class="figs" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+<div class="fig"><b>Where from?</b>Which warehouse table did it come from?</div>
+<div class="fig"><b>How fresh?</b>When was that data last refreshed?</div>
+<div class="fig"><b>Who owns it?</b>Who answers for the table and its definitions?</div>
+<div class="fig"><b>Can it be rerun?</b>Is the query saved, reviewed and repeatable?</div></div></div>
+</main>
+<footer><span>SQL works the same way across Snowflake, BigQuery, Redshift, SQL Server and Postgres, with small dialect differences.</span><span>Signal Sheets · v0.1</span></footer>
+</div></body></html>

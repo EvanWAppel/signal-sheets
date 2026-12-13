@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Git — Technical edition</title><link rel="stylesheet" href="sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><span>Signal Sheets · Version control</span></div>
+<h1>Git for analysts: <em>the daily loop</em></h1>
+<p class="dek">Every project, even an exploratory one, goes in a repository. Git is a save point for your whole project. You can always rewind, nobody overwrites anybody, and every change gets reviewed.</p>
+</header>
+<main class="two">
+<section style="display:grid;gap:.13in;align-content:start">
+<div><h2><span class="n">1</span>Set up once</h2>
+<pre>git config --global user.name  "Your Name"
+git config --global user.email "you@example.com"
+git clone https://gitlab.example.com/team/project.git</pre></div>
+<div><h2><span class="n">2</span>Work on a branch, every time</h2>
+<pre><span class="c"># get the latest, then branch</span>
+git switch main && git pull
+git switch -c feature/add-cohort-rollup
+<span class="c"># ...edit...</span>
+git status                  <span class="c"># what changed?</span>
+git add path/to/file.py     <span class="c"># stage it</span>
+git commit -m "Add monthly cohort rollup"
+git push -u origin feature/add-cohort-rollup</pre>
+<p>Then open a merge request (pull request on GitHub) into <code>main</code> and assign a reviewer.</p></div>
+<div><h2><span class="n">3</span>Write commits that explain why</h2>
+<table><tr><th>Weak</th><th>Strong</th></tr>
+<tr><td><code>fix</code></td><td><code>Fix off-by-one in rolling 90-day window</code></td></tr>
+<tr><td><code>update script</code></td><td><code>Add cohort segmentation by origination year</code></td></tr></table>
+<p>Use the imperative mood: Add, Fix, Remove, Refactor. Make one logical change per commit.</p></div>
+<div><h2><span class="n">4</span>Before you open a merge request</h2>
+<ul class="do"><li>Run the linter and fix every warning</li><li>Run the tests and confirm they pass</li><li>Add docstrings to new functions</li><li>Remove debug prints, commented-out code and scratch notes</li></ul></div>
+<div><h2><span class="n">5</span>When a merge conflict happens</h2>
+<p>Two people changed the same lines. Git can't pick a winner, so it asks you to.</p>
+<pre>git pull origin main        <span class="c"># bring in main</span>
+<span class="c"># open each flagged file and look for:</span>
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; yours  ·  =======  ·  &gt;&gt;&gt;&gt;&gt;&gt;&gt; theirs
+<span class="c"># keep the right lines, delete the markers</span>
+git add file.py && git commit</pre></div>
+</section>
+<section style="display:grid;gap:.13in;align-content:start">
+<div class="panel"><h2>How branches flow</h2>
+<svg viewBox="0 0 300 120" width="100%" role="img" aria-label="Feature branches merge into main after review">
+<line x1="10" y1="30" x2="290" y2="30" stroke="#22252A" stroke-width="3"/>
+<text x="10" y="18" font-size="11" font-weight="700" fill="#22252A">main · reviewed, stable</text>
+<path d="M60 30 C 80 30, 80 85, 105 85 L 170 85 C 195 85, 195 30, 215 30" fill="none" stroke="#2D6CDF" stroke-width="3"/>
+<g fill="#2D6CDF"><circle cx="115" cy="85" r="6"/><circle cx="140" cy="85" r="6"/><circle cx="165" cy="85" r="6"/></g>
+<g fill="#22252A"><circle cx="60" cy="30" r="6"/><circle cx="215" cy="30" r="7"/><circle cx="260" cy="30" r="6"/></g>
+<text x="105" y="108" font-size="11" font-weight="600" fill="#2D6CDF">feature/* · your work</text>
+<text x="292" y="18" text-anchor="end" font-size="10.5" fill="#5b6270">merge after review</text>
+</svg>
+<p style="font-size:8.4pt">Never commit straight to <code>main</code>. If your team has a release branch, leave it to whoever runs deployments.</p></div>
+<div><h2>Undo, safely</h2>
+<table><tr><th>I want to…</th><th>Run</th></tr>
+<tr><td>Discard edits to one file</td><td><code>git restore file.py</code></td></tr>
+<tr><td>Undo my last commit, keep the changes</td><td><code>git reset --soft HEAD~1</code></td></tr>
+<tr><td>Undo a commit already pushed</td><td><code>git revert &lt;sha&gt;</code></td></tr>
+<tr><td>Park work to switch branches</td><td><code>git stash</code> · <code>git stash pop</code></td></tr>
+<tr><td>See what the last commit did</td><td><code>git show</code></td></tr></table>
+<p style="margin-top:4px"><b>reset</b> rewrites history, so use it only before you push. <b>revert</b> adds a new commit and is always safe on shared branches.</p></div>
+<div><h2>fetch vs pull</h2>
+<p><code>git fetch</code> downloads changes without touching your branch. <code>git pull</code> is fetch plus merge. If you're unsure what changed upstream, fetch first and inspect:</p>
+<pre>git fetch && git log main..origin/main</pre></div>
+<div><h2>Never commit</h2>
+<pre>.env          __pycache__/   *.pyc
+.venv/        *.parquet      *.db
+dist/         *.egg-info/    .DS_Store</pre>
+<p>Put these in <code>.gitignore</code> on day one. Credentials and data files don't belong in a repo.</p></div>
+</section>
+</main>
+<footer><span>Use <code>git add path</code> or <code>git add .</code>, not <code>git add *</code>, which ignores <code>.gitignore</code> rules for matched files.</span><span>Signal Sheets · v0.1</span></footer>
+</div></body></html>

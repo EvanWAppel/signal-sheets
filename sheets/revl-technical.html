@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>REVL — Technical edition</title><link rel="stylesheet" href="sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><span>Signal Sheets · Working with AI</span></div>
+<h1>REVL: work with AI <em>in a loop</em></h1>
+<p class="dek">Requirements, Execute, Verify, Loop. Treat AI work as a loop, not a magic prompt. You can start this afternoon with any agent tool and three text files.</p>
+<img class="badge" src="../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="two">
+<section>
+<div class="step"><div class="L">R</div><div><h2>Requirements</h2>
+<p>Don't start typing code. Have the agent interview you and write the plan down first.</p>
+<div class="prompt">I want to [your goal]. Write a PRD.md. Interview me relentlessly about every aspect of this plan until we reach a shared understanding. Walk down each branch of the design tree, resolving dependencies one by one.</div>
+<p>Read the PRD closely, then turn it into a task list:</p>
+<div class="prompt">Create TASKS.md with small, specific tasks to implement the PRD. Use TDD for every feature. Build a minimal vertical slice first. Give each task an ID and a [ ] checkbox.</div></div></div>
+<div class="step"><div class="L">E</div><div><h2>Execute</h2>
+<div class="prompt">Work on the next tasks. Check them off as completed. Stop if you have questions.</div>
+<p>The agent will create files, write code, run commands and ask questions. Answer them. Go one task at a time until you trust the setup.</p></div></div>
+<div class="step"><div class="L">V</div><div><h2>Verify</h2>
+<p>The step people skip, and the one that matters most. The agent is a brilliant junior developer: fast, well read and green. Review its work like a new hire's.</p>
+<ul><li>Read every diff before you commit it.</li><li>Run the tests yourself, and watch new tests fail before they pass.</li><li>Ask the agent to explain any line you don't understand.</li><li>You own the result. The agent doesn't.</li></ul></div></div>
+<div class="step"><div class="L">L</div><div><h2>Loop</h2>
+<p>Feed what you learned back into PRD, TASKS and AGENTS, then go again. Beware <b>one-shot fever</b>: the first attempt won't be perfect, and neither will your first instructions.</p></div></div>
+</section>
+<section style="display:grid;gap:.14in;align-content:start">
+<div class="panel"><h2>The three files</h2>
+<table class="files"><tr><th>File</th><th>Role</th><th>What it holds</th></tr>
+<tr><td><code>PRD.md</code></td><td>The what</td><td>Goal, scope and decisions, built from the interview</td></tr>
+<tr><td><code>TASKS.md</code></td><td>The plan</td><td>Small checkbox tasks, test first</td></tr>
+<tr><td><code>AGENTS.md</code></td><td>The how</td><td>Standing rules sent with every prompt</td></tr></table></div>
+<div><h2>A starter AGENTS.md</h2>
+<pre><span class="c"># ask instead of guessing</span>
+prime directive: don't do anything you're
+  unclear about; ask me about it.
+use uv; run python with uv run python
+use uv add LIB, never edit pyproject.toml
+use pytest to implement tdd
+use pytest fixtures in conftest.py to DRY
+use ruff to lint · use ty to typecheck
+use prek for pre-commit hooks
+use logging to help ai debug
+do not hide or wrap errors.</pre>
+<p>Each line closes off one common way an agent goes wrong. Ruff is spell-check for code, and ty checks that the data passed between functions is the type each one expects.</p></div>
+<div><h2>Guardrails</h2>
+<ul class="do"><li>Keep one Git repo per project, and commit after every task so you can rewind.</li><li>Ask the agent to write code that queries the data.</li><li>Watch token use the way you'd watch a tachometer.</li></ul>
+<ul class="dont"><li>Don't paste tables or raw data into the chat.</li><li>Don't let the agent swallow errors to make a run look clean.</li><li>Don't spend days comparing models. For office work, any frontier model will do. The method matters more.</li></ul></div>
+</section>
+<div class="full panel" style="display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:12px;align-items:start"><h2 style="margin:0">Pick a<br>harness</h2>
+<div><h3 style="margin-top:0">Command line</h3>Claude Code, Codex, Copilot CLI. The most direct option, and the author's pick.</div>
+<div><h3 style="margin-top:0">IDE extension</h3>A pane inside VS Code: Claude, Codex, Copilot, Gemini Code Assist.</div>
+<div><h3 style="margin-top:0">AI-first IDE</h3>An editor built around the agent, such as Cursor.</div>
+<div><h3 style="margin-top:0">Desktop app</h3>Its own window, such as Claude or Codex. The loop works the same in all four.</div></div>
+</main>
+<footer><span><b>REVL</b> is adapted from RECL, the loop Matt Harrison taught in <i>Professional Python</i> at PyCon US 2026.</span><span>Signal Sheets · v0.1</span></footer>
+</div></body></html>

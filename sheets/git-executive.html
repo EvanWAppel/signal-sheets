@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Git — Executive edition</title><link rel="stylesheet" href="sheet.css"></head>
+<body class="exec"><div class="page">
+<header>
+<div class="kicker"><b>Executive</b><span>Signal Sheets · Version control</span></div>
+<h1>Version control turns analysis into an <em>auditable asset</em></h1>
+<p class="dek">Git is the worldwide standard for tracking changes to code. It's like track changes for a whole project, with an undo button that never runs out. For an analytics team, it's the difference between “which copy is the right one?” and knowing.</p>
+</header>
+<main class="even">
+<section><h2>Without it</h2>
+<div class="panel" style="font:500 10.5pt/1.5 'JetBrains Mono',monospace;color:#5b6270">
+report_final.sql<br>report_final_v2.sql<br>report_final_v2_FIXED.sql<br>report_final_REAL_use_this.sql</div>
+<ul class="dont" style="margin-top:8px"><li>No history. When a change breaks something, the working version is gone.</li><li>No coordination. Teammates overwrite each other's work.</li><li>No review. Mistakes reach stakeholders undetected.</li></ul></section>
+<section><h2>With it</h2>
+<div class="figs" style="grid-template-columns:1fr 1fr;gap:10px">
+<div class="fig"><b>Backed up</b>Every version is stored on a central server, not on one laptop.</div>
+<div class="fig"><b>Reversible</b>Any change can be rolled back in seconds.</div>
+<div class="fig"><b>Reviewed</b>A second person approves every change before it's used.</div>
+<div class="fig"><b>Accountable</b>Who changed what, when and why is recorded permanently.</div></div></section>
+<div class="full"><h2>How a change moves through the team</h2>
+<svg viewBox="0 0 720 120" width="100%" role="img" aria-label="Branch, commit, review, merge, deploy">
+<defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22252A"/></marker></defs>
+<g font-family="Outfit" font-weight="700" font-size="17" text-anchor="middle">
+<rect x="0" y="20" width="128" height="56" rx="10" fill="#EEF1F5"/><text x="64" y="54" fill="#22252A">Branch</text>
+<rect x="148" y="20" width="128" height="56" rx="10" fill="#EEF1F5"/><text x="212" y="54" fill="#22252A">Commit</text>
+<rect x="296" y="20" width="128" height="56" rx="10" fill="#FF6B5A"/><text x="360" y="54" fill="#22252A">Review</text>
+<rect x="444" y="20" width="128" height="56" rx="10" fill="#EEF1F5"/><text x="508" y="54" fill="#22252A">Merge</text>
+<rect x="592" y="20" width="128" height="56" rx="10" fill="#22252A"/><text x="656" y="54" fill="#fff">Deploy</text></g>
+<g stroke="#22252A" stroke-width="2.5" marker-end="url(#a2)"><line x1="129" y1="48" x2="145" y2="48"/><line x1="277" y1="48" x2="293" y2="48"/><line x1="425" y1="48" x2="441" y2="48"/><line x1="573" y1="48" x2="589" y2="48"/></g>
+<g font-size="12" fill="#5b6270" text-anchor="middle"><text x="64" y="98">a private copy</text><text x="212" y="98">save points</text><text x="360" y="98">a second set of eyes</text><text x="508" y="98">into the main line</text><text x="656" y="98">into production</text></g>
+</svg></div>
+<div class="panel"><h2>What to require</h2>
+<ul class="do"><li>Every project lives in a repository, including one-off analyses</li><li>No change reaches the main line without review</li><li>No passwords or data files in any repository</li><li>A README that lets a new hire run the project</li></ul></div>
+<div class="panel"><h2>Why now</h2>
+<p>AI agents write code quickly, and Git is how you keep up with them. Every change the agent makes becomes a reviewable, reversible commit. If the AI goes off course, the team rewinds to the last good save point.</p>
+<p>Most teams already have Git licensed. The cost of adopting it is habit, not software.</p></div>
+</main>
+<footer><span>Git works with GitLab, GitHub or Bitbucket. The habits are the same on all three.</span><span>Signal Sheets · v0.1</span></footer>
+</div></body></html>

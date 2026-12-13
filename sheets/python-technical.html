@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Python — Technical edition</title><link rel="stylesheet" href="sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><span>Signal Sheets · Python</span></div>
+<h1>Python, getting started: <em>a clean first project</em></h1>
+<p class="dek">From a fresh laptop to a working, shareable analysis project in under an hour. Start with good habits now, because a script you write today will end up as someone's production report.</p>
+</header>
+<main class="two">
+<section style="display:grid;gap:.12in;align-content:start">
+<div><h2><span class="n">1</span>Install the basics</h2>
+<p><b>Python 3</b> (a current release), <b>VS Code</b>, <b>Git</b>, and <b>uv</b>, a fast tool that manages Python versions, environments and packages in one place. Use your company's software catalog if you have one.</p>
+<pre><span class="c"># macOS / Linux</span>
+curl -LsSf https://astral.sh/uv/install.sh | sh
+<span class="c"># Windows (PowerShell)</span>
+powershell -c "irm https://astral.sh/uv/install.ps1 | iex"</pre></div>
+<div><h2><span class="n">2</span>Make a project</h2>
+<pre>uv init sales-report && cd sales-report
+uv add polars python-dotenv     <span class="c"># real dependencies</span>
+uv add --dev pytest ruff        <span class="c"># tools only you need</span>
+git init && git add . && git commit -m "Start project"</pre>
+<p>Every project gets its own environment, so upgrading a package for one project can't break another. Don't edit dependency lists by hand. Let <code>uv add</code> do it.</p></div>
+<div><h2><span class="n">3</span>Write your first script: <code>run.py</code></h2>
+<pre><span class="k">import</span> logging
+<span class="k">import</span> polars <span class="k">as</span> pl
+
+logging.basicConfig(level=logging.INFO)
+log = logging.getLogger(__name__)
+
+<span class="k">def</span> revenue_by_region(path: str) -&gt; pl.DataFrame:
+    <span class="c">"""Total revenue per region, largest first."""</span>
+    df = pl.read_csv(path)
+    log.info(<span class="c">"Loaded %d rows"</span>, df.height)
+    <span class="k">return</span> (df.group_by(<span class="c">"region"</span>)
+              .agg(pl.col(<span class="c">"revenue"</span>).sum())
+              .sort(<span class="c">"revenue"</span>, descending=True))
+
+<span class="k">if</span> __name__ == <span class="c">"__main__"</span>:
+    print(revenue_by_region(<span class="c">"data/sales.csv"</span>))</pre>
+<pre>uv run python run.py</pre></div>
+</section>
+<section style="display:grid;gap:.12in;align-content:start">
+<div class="panel"><h2>A project a teammate can run</h2>
+<pre style="background:#fff;color:#22252A;border:1px solid #d5dbe4">sales-report/
+├─ README.md       <span class="c">what it does, how to run</span>
+├─ pyproject.toml  <span class="c">dependencies (uv)</span>
+├─ uv.lock         <span class="c">exact versions</span>
+├─ .env            <span class="c">secrets, never committed</span>
+├─ .gitignore
+├─ run.py          <span class="c">the single entry point</span>
+├─ src/report/     <span class="c">your functions</span>
+└─ tests/          <span class="c">pytest tests</span></pre></div>
+<div><h2>Set up VS Code</h2>
+<ul><li>Install the <b>Python</b>, <b>Pylance</b>, <b>Jupyter</b> and <b>Ruff</b> extensions.</li><li><code>Ctrl+Shift+P</code> → <b>Python: Select Interpreter</b>, then pick the project's <code>.venv</code>.</li></ul></div>
+<div><h2>Keep secrets out of code</h2>
+<pre><span class="c"># .env (add it to .gitignore)</span>
+DB_USER=&lt;your_user&gt;
+DB_PASSWORD=&lt;your_password&gt;</pre>
+<pre><span class="k">import</span> os
+<span class="k">from</span> dotenv <span class="k">import</span> load_dotenv
+load_dotenv()
+password = os.environ[<span class="c">"DB_PASSWORD"</span>]</pre></div>
+<div><h2>Habits that pay off</h2>
+<ul class="do"><li><b>Names that read like English:</b> <code>account_balance</code>, not <code>df2</code></li><li><b>Docstrings</b> on every function</li><li><b>Logging</b> instead of <code>print</code> for anything you'll debug later</li><li><b>Tests:</b> <code>uv run pytest</code></li><li><b>Lint:</b> <code>uv run ruff check .</code> is spell-check for code</li></ul>
+<ul class="dont"><li>Don't hide errors behind a bare <code>except:</code></li><li>Don't keep local copies of production data</li></ul></div>
+</section>
+</main>
+<footer><span>No uv? <code>python -m venv .venv</code>, activate it, then <code>pip install</code> and <code>pip freeze &gt; requirements.txt</code>.</span><span>Signal Sheets · v0.1</span></footer>
+</div></body></html>

@@ -1,0 +1,52 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap");
+:root{--char:#22252A;--blue:#2D6CDF;--slate:#EEF1F5;--coral:#FF6B5A;--mute:#5b6270;--line:#d5dbe4;--acc:var(--blue)}
+.exec{--acc:var(--coral)}
+@page{size:letter;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font:9.1pt/1.38 Inter,system-ui,sans-serif;color:var(--char);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:8.5in;height:11in;overflow:hidden;display:flex;flex-direction:column;position:relative;margin:0 auto}
+@media screen{body{background:#c9ced6}.page{margin:24px auto;box-shadow:0 6px 30px rgba(0,0,0,.25);background:#fff}}
+header{background:var(--char);color:#fff;padding:.36in .5in .26in;position:relative}
+header .kicker{display:flex;gap:8px;align-items:center;font:600 8.5pt Inter,sans-serif;color:#b9c0cc;margin-bottom:10px}
+header .kicker b{background:var(--acc);color:#fff;padding:2px 9px;border-radius:99px;font-weight:700}
+.exec header .kicker b{color:var(--char)}
+h1{font:800 28pt/1.02 Outfit,sans-serif;letter-spacing:-.01em;max-width:6.4in}
+h1 em{font-style:normal;color:var(--acc)}
+header p.dek{font-size:10.4pt;line-height:1.4;color:#d9dee6;margin-top:10px;max-width:6.1in}
+header .badge{position:absolute;right:.45in;top:.36in;width:1.25in;height:1.25in}
+main{flex:1;padding:.22in .5in .08in;display:grid;gap:.18in .26in;align-content:start}
+.two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.full{grid-column:1/-1}
+h2{font:700 12.5pt/1.15 Outfit,sans-serif;margin-bottom:5px;color:var(--char)}
+h2 .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;background:var(--acc);color:#fff;font-size:10pt;margin-right:7px;vertical-align:1px}
+.exec h2 .n{color:var(--char)}
+h3{font:600 9.6pt Inter,sans-serif;margin:6px 0 2px}
+p+p{margin-top:5px}
+ul,ol{padding-left:15px}li{margin:2px 0}li::marker{color:var(--acc)}
+code,pre{font:8.1pt/1.4 "JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none}
+code{background:var(--slate);padding:0 3px;border-radius:3px}
+pre{background:var(--char);color:#e8ecf2;padding:7px 9px;border-radius:6px;margin:4px 0;white-space:pre-wrap}
+pre .c{color:#8f99a8}pre .k{color:#8fb4ff}
+.prompt{background:var(--slate);border-left:3px solid var(--acc);padding:4px 8px;border-radius:0 6px 6px 0;font-size:8.3pt;margin:4px 0;font-style:italic}
+.panel{background:var(--slate);border-radius:8px;padding:10px 12px}
+.step{display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 8px;padding:6px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0;padding-top:0}
+.step .L{font:800 22pt/1 Outfit,sans-serif;color:var(--acc)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fig{border-top:3px solid var(--acc);padding-top:6px}
+.fig b{display:block;font:700 13pt/1.15 Outfit,sans-serif}
+table{width:100%;border-collapse:collapse;font-size:8.6pt}
+th{text-align:left;font-weight:600;border-bottom:1.5px solid var(--char);padding:3px 4px}
+td{border-bottom:1px solid var(--line);padding:3px 4px;vertical-align:top}
+.do,.dont{padding-left:0;list-style:none}
+.do li::before{content:"✓";color:var(--blue);font-weight:700;margin-right:6px}
+.dont li::before{content:"✕";color:var(--coral);font-weight:700;margin-right:6px}
+blockquote{font:500 11.5pt/1.35 Outfit,sans-serif;border-left:3px solid var(--acc);padding-left:10px}
+blockquote cite{display:block;font:400 8.2pt Inter,sans-serif;color:var(--mute);margin-top:3px;font-style:normal}
+footer{flex:none;display:flex;justify-content:space-between;gap:12px;padding:.14in .5in .3in;font-size:7.6pt;color:var(--mute);border-top:1px solid var(--line);margin:0 .5in;padding-inline:0}
+footer b{color:var(--char)}
+svg text{font-family:Inter,sans-serif}
+.files td:first-child,.files td:nth-child(2){white-space:nowrap}
+.exec{font-size:10pt;line-height:1.42}.exec main{gap:.24in .28in}.exec .fig b{font-size:14pt}.exec h2{font-size:14pt}
