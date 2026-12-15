@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The command line — Technical edition, two pages</title><link rel="stylesheet" href="sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><span>Signal Sheets · The command line · bash</span></div>
+<h1>The command line: <em>talk to the chef</em></h1>
+<p class="dek">A graphical app is a menu with pictures: you point at what's offered. The terminal is talking to the chef. You can ask for exactly what you want, write it down, and order it again tomorrow. Agents work here too, and you can only approve what you can read. Bash is on this side, PowerShell on the back.</p>
+</header>
+<main class="two">
+<section class="stack">
+<div><h2><span class="n">1</span>Read a command like a sentence</h2>
+<pre>ls  -la  ~/projects
+<span class="c">│   │    └─ argument: what to act on</span>
+<span class="c">│   └─ options: how (-l long list, -a show hidden)</span>
+<span class="c">└─ command: the verb</span></pre>
+<p>Almost every command follows this shape. When you forget the options, ask: <code>man ls</code> or <code>ls --help</code>. Press <code>q</code> to leave a manual page.</p></div>
+<div><h2><span class="n">2</span>Get around</h2>
+<table class="code tight"><tr><th>Type</th><th>To</th></tr>
+<tr><td>pwd</td><td>Print where you are (working directory)</td></tr>
+<tr><td>ls -la</td><td>List everything here, hidden files included</td></tr>
+<tr><td>cd data/raw</td><td>Move into a folder</td></tr>
+<tr><td>cd ..  ·  cd ~  ·  cd -</td><td>Up one · home · back to the last folder</td></tr>
+<tr><td>open .  ·  explorer.exe .</td><td>Open this folder in Finder · in Explorer (WSL)</td></tr></table></div>
+<div><h2><span class="n">3</span>Work with files</h2>
+<table class="code tight"><tr><th>Type</th><th>To</th></tr>
+<tr><td>mkdir -p a/b/c</td><td>Make nested folders in one go</td></tr>
+<tr><td>cp -r src/ backup/</td><td>Copy (<code>-r</code> for folders)</td></tr>
+<tr><td>mv old.csv new.csv</td><td>Move or rename</td></tr>
+<tr><td>rm file.csv</td><td>Delete. <b>No trash can, no undo.</b></td></tr>
+<tr><td>cat · less · head -5 · tail -5</td><td>Print all · page through · first 5 · last 5 lines</td></tr>
+<tr><td>tail -f run.log</td><td>Follow a log as it's written (Ctrl-C to stop)</td></tr>
+<tr><td>wc -l file.csv</td><td>Count lines</td></tr>
+<tr><td>grep -rn "acct_id" .</td><td>Find text in every file below here, with line numbers</td></tr>
+<tr><td>find . -name "*.sql"</td><td>Find files by name</td></tr></table></div>
+</section>
+<section class="stack">
+<div><h2><span class="n">4</span>Pipes: an assembly line for text</h2>
+<p>Each command does one small job and hands its output to the next station.</p>
+<table class="code tight"><tr><td>a | b</td><td>Send a's output into b</td></tr>
+<tr><td>a &gt; out.txt</td><td>Write output to a file (overwrites)</td></tr>
+<tr><td>a &gt;&gt; out.txt</td><td>Append to a file</td></tr>
+<tr><td>a 2&gt; err.txt</td><td>Send errors to a file</td></tr>
+<tr><td>a &amp;&amp; b</td><td>Run b only if a succeeded</td></tr></table></div>
+<div><h2><span class="n">5</span>One-liners for analysts</h2>
+<pre><span class="c"># list a CSV's columns, numbered</span>
+head -1 loans.csv | tr ',' '\n' | cat -n
+<span class="c"># rows, not counting the header</span>
+tail -n +2 loans.csv | wc -l
+<span class="c"># top values in column 3, counted</span>
+cut -d, -f3 loans.csv | sort | uniq -c | sort -rn | head
+<span class="c"># which SQL files touch this table?</span>
+grep -rl "fact_payments" --include="*.sql" .
+<span class="c"># biggest files in this folder</span>
+du -sh * | sort -rh | head</pre>
+<p><code>cut</code> splits on every comma. For quoted fields, use Python or DuckDB.</p></div>
+<div class="panel"><h2>Handle with care</h2>
+<ul class="dont"><li><code>rm -rf</code>: deletes a folder and everything in it, at once and for good.</li><li><code>sudo</code>: runs as the administrator. Know why before you type it.</li><li><code>curl … | sh</code>: runs a script from the internet unread.</li><li>Paths with spaces break commands. Quote them: <code>cd "My Docs"</code>.</li><li>Secrets typed into commands land in your history. Keep them in a <code>.env</code> file that Git ignores.</li></ul></div>
+</section>
+<div class="full panel dark" style="display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));gap:12px;align-items:start;font-size:8.4pt"><h2 style="margin:0">Keys to<br>know</h2>
+<div><h3 style="margin:0">Tab</h3>Finish a name for you. Press twice for options.</div>
+<div><h3 style="margin:0">↑ ↓</h3>Walk back through earlier commands.</div>
+<div><h3 style="margin:0">Ctrl-R</h3>Search your history as you type.</div>
+<div><h3 style="margin:0">Ctrl-C</h3>Stop whatever is running.</div>
+<div><h3 style="margin:0">Ctrl-A · Ctrl-E</h3>Jump to the start or end of the line.</div>
+<div><h3 style="margin:0">Ctrl-L</h3>Clear the screen. History stays.</div></div>
+</main>
+<footer><span>On a Mac, Terminal runs zsh by default. Everything on this side works the same there.</span><span>Signal Sheets · v0.1 · 1 of 2</span></footer>
+</div>
+<div class="page">
+<header class="slim">
+<div class="kicker"><b>Technical</b><span>Signal Sheets · The command line · PowerShell</span></div>
+<h1>PowerShell: <em>the same moves on Windows</em></h1>
+</header>
+<main class="even">
+<section class="stack">
+<div><h2>Objects, not text</h2>
+<p>Bash pipes pass a printout down the line, and each station has to read the page and retype what it needs. PowerShell passes the spreadsheet itself, columns intact. You sort, filter and pick by column name, with no text surgery.</p>
+<pre>Get-ChildItem *.csv |
+    Sort-Object Length -Descending |
+    Select-Object -First 5 Name, Length</pre></div>
+<div><h2>Which PowerShell?</h2>
+<p><b>Windows PowerShell 5.1</b> ships with Windows. <b>PowerShell 7</b> (<code>pwsh</code>) is the current, cross-platform version and the one to use: <code>winget install Microsoft.PowerShell</code>. Open either inside Windows Terminal.</p></div>
+<div><h2>Names that explain themselves</h2>
+<p>Commands are <b>Verb-Noun</b>: <code>Get-Content</code>, <code>Set-Location</code>, <code>Remove-Item</code>. Three commands teach you the rest:</p>
+<table class="code tight"><tr><td>Get-Command *csv*</td><td>Find commands by name</td></tr>
+<tr><td>Get-Help Import-Csv -Examples</td><td>Show worked examples</td></tr>
+<tr><td>… | Get-Member</td><td>List the columns (properties) of what you've got</td></tr></table></div>
+<div><h2>bash to PowerShell</h2>
+<table class="code tight"><tr><th>bash</th><th>PowerShell (alias)</th></tr>
+<tr><td>pwd · cd · ls</td><td><code>Get-Location</code> · <code>Set-Location</code> · <code>Get-ChildItem</code> (pwd, cd, ls)</td></tr>
+<tr><td>cat · head -5</td><td><code>Get-Content f</code> · <code>Get-Content f -TotalCount 5</code></td></tr>
+<tr><td>tail -f run.log</td><td><code>Get-Content run.log -Wait -Tail 10</code></td></tr>
+<tr><td>mkdir -p a/b</td><td><code>New-Item -ItemType Directory a/b -Force</code> (mkdir)</td></tr>
+<tr><td>cp · mv · rm -r</td><td><code>Copy-Item</code> · <code>Move-Item</code> · <code>Remove-Item -Recurse</code></td></tr>
+<tr><td>grep -rn "x" .</td><td><code>Select-String "x" -Path *.sql</code> (sls)</td></tr>
+<tr><td>find . -name "*.sql"</td><td><code>Get-ChildItem -Recurse -Filter *.sql</code></td></tr>
+<tr><td>wc -l f</td><td><code>(Get-Content f).Count</code></td></tr>
+<tr><td>sort | uniq -c</td><td><code>Group-Object</code> then <code>Sort-Object Count</code></td></tr>
+<tr><td>export X=1 · $X</td><td><code>$env:X = "1"</code> · <code>$env:X</code></td></tr>
+<tr><td>which python</td><td><code>Get-Command python</code> (gcm)</td></tr>
+<tr><td>a &amp;&amp; b</td><td><code>a &amp;&amp; b</code> (PowerShell 7 only)</td></tr></table></div>
+</section>
+<section class="stack">
+<div><h2>A CSV without opening Excel</h2>
+<pre>$loans = Import-Csv loans.csv
+$loans.Count              <span class="c"># rows</span>
+$loans[0] | Get-Member    <span class="c"># columns</span>
+
+$loans |
+    Where-Object { $_.status -eq <span class="c">"ACTIVE"</span> } |
+    Group-Object region |
+    Sort-Object Count -Descending |
+    Select-Object -First 10 Name, Count
+
+$loans | Measure-Object balance -Sum -Average
+$loans |
+    Where-Object { [double]$_.balance -gt 5000 } |
+    Export-Csv big.csv -NoTypeInformation</pre>
+<p><code>$_</code> means “the current row.” Import-Csv reads every value as text, so cast with <code>[double]</code> or <code>[int]</code> before you compare numbers.</p></div>
+<div><h2>Operators read like words</h2>
+<table class="code tight"><tr><td>-eq -ne -gt -lt -ge -le</td><td>Equal, not equal, greater, less…</td></tr>
+<tr><td>-like "*.csv"</td><td>Wildcard match</td></tr>
+<tr><td>-match "^\d{5}$"</td><td>Regex match (.NET flavor)</td></tr>
+<tr><td>-and -or -not</td><td>Logic</td></tr></table>
+<p>Comparisons ignore case unless you ask (<code>-ceq</code>). A backtick <code>`</code> at the end of a line continues it, but a trailing pipe is cleaner.</p></div>
+<div><h2>Quotes matter</h2>
+<pre>$n = 42
+<span class="c">"Rows: $n"</span>    <span class="c"># Rows: 42  (variables filled in)</span>
+<span class="c">'Rows: $n'</span>    <span class="c"># Rows: $n  (literal)</span></pre>
+<p>Bash works the same way. Single-quote regex patterns.</p></div>
+<div><h2>Paths, profile and Python</h2>
+<pre>$env:Path -split <span class="c">";"</span>   <span class="c"># search path, one per line</span>
+notepad $PROFILE      <span class="c"># runs at every start</span>
+uv run python report.py</pre>
+<p>Put aliases and favorite settings in your profile. Keep secrets out of it, in a <code>.env</code> file that Git ignores.</p></div>
+<div><h2>Scripts and execution policy</h2>
+<p>Save commands in a <code>.ps1</code> file and run it with <code>.\report.ps1</code>. If Windows refuses, the execution policy is blocking scripts. Check it with <code>Get-ExecutionPolicy</code>, and ask IT before you change it on a work machine.</p></div>
+</section>
+</main>
+<footer><span><b>Rather have bash?</b> Git Bash ships with Git for Windows, and WSL runs a full Linux.</span><span>Signal Sheets · v0.1 · 2 of 2</span></footer>
+</div>
+</body></html>

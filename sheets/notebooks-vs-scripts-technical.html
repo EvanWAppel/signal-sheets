@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Notebooks vs scripts — Technical edition, two pages</title><link rel="stylesheet" href="sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><span>Signal Sheets · Working with AI · Notebooks vs .py</span></div>
+<h1 style="max-width:none">Notebook or script? <em>Ask who's typing.</em></h1>
+<p class="dek">A notebook is a workbench: tools out, parts everywhere, every result in front of you. A <code style="background:none;color:#fff">.py</code> file is a recipe card that anyone can follow top to bottom and get the same dish. When your hands are on the code, the workbench wins. When an agent writes the code, hand it a recipe card.</p>
+</header>
+<main class="two">
+<section class="stack">
+<div><h2><span class="n">1</span>Why notebooks suit hands-on work</h2>
+<ul><li><b>Instant feedback.</b> Run one cell, see the table or chart, tweak, run it again.</li><li><b>Cheap experiments.</b> The data stays loaded in memory while you try five ideas against it.</li><li><b>A story.</b> Markdown, code and charts side by side make a good walkthrough for a colleague.</li></ul>
+<p>All of that works because <b>you</b> are the memory between cells. You know you ran cell 7 before cell 4, and that you renamed a column an hour ago in a cell you've since deleted.</p></div>
+<div><h2><span class="n">2</span>Why they trip up an agent</h2>
+<div class="step"><div class="L" style="font-size:15pt">01</div><div><b>Hidden state.</b> The kernel remembers things the file doesn't say. You can carry that in your head. The agent only sees the file, so it reasons about a program that isn't the one actually running.</div></div>
+<div class="step"><div class="L" style="font-size:15pt">02</div><div><b>It isn't really code.</b> An <code>.ipynb</code> is JSON: your code wrapped in metadata, execution counts and saved outputs. The agent has to edit cells through a special tool or rewrite the JSON by hand.</div></div>
+<div class="step"><div class="L" style="font-size:15pt">03</div><div><b>Outputs cost tokens.</b> A saved chart is a long block of encoded image data. The agent reads past it on every pass, which is fuel burned for nothing.</div></div>
+<div class="step"><div class="L" style="font-size:15pt">04</div><div><b>Diffs turn to noise.</b> Re-run a cell and Git sees new counts and outputs. Reviewing what the agent actually changed gets hard, and review is the whole job.</div></div>
+<div class="step"><div class="L" style="font-size:15pt">05</div><div><b>The toolchain expects files.</b> pytest, ruff, ty, pre-commit hooks and <code>import</code> all work natively on <code>.py</code>. That's the safety net from your AGENTS.md.</div></div></div>
+<div class="panel"><h2>When a notebook is still the right call</h2>
+<ul class="do"><li>Your first hour with an unfamiliar dataset.</li><li>A one-off chart for a meeting that nobody will rerun.</li><li>Teaching, demos and walkthroughs, where the story is the point.</li><li>Pair work where you run each cell the agent proposes and read every result yourself.</li></ul></div>
+</section>
+<section class="stack">
+<div><h2><span class="n">3</span>Side by side</h2>
+<table class="tight"><tr><th></th><th>Notebook <code>.ipynb</code></th><th>Script <code>.py</code></th></tr>
+<tr><td><b>Best for</b></td><td>Exploring, charts, teaching</td><td>Anything that runs twice</td></tr>
+<tr><td><b>State lives in</b></td><td>The kernel (and your head)</td><td>The file, top to bottom</td></tr>
+<tr><td><b>Run it</b></td><td>Cell by cell, any order</td><td><code>uv run python x.py</code></td></tr>
+<tr><td><b>Test it</b></td><td>Awkward</td><td>pytest, natively</td></tr>
+<tr><td><b>Lint and typecheck</b></td><td>Partial support</td><td>ruff and ty, natively</td></tr>
+<tr><td><b>Git diff</b></td><td>JSON plus outputs</td><td>Clean, line by line</td></tr>
+<tr><td><b>Reuse it</b></td><td>Copy and paste cells</td><td><code>from report import load</code></td></tr>
+<tr><td><b>Agent edits</b></td><td>Through JSON or a cell tool</td><td>Plain text, its home turf</td></tr>
+<tr><td><b>Schedule it</b></td><td>Needs extra tooling</td><td>Any scheduler, as is</td></tr>
+<tr><td><b>Six months later</b></td><td>“Which cells, in what order?”</td><td>Run it again</td></tr></table></div>
+<div><h2><span class="n">4</span>What the agent sees</h2>
+<pre><span class="c"># one cell of analysis.ipynb, as stored on disk</span>
+{
+ <span class="c">"cell_type"</span>: <span class="c">"code"</span>,
+ <span class="c">"execution_count"</span>: 14,
+ <span class="c">"metadata"</span>: {},
+ <span class="c">"outputs"</span>: [{ <span class="c">"data"</span>: { <span class="c">"image/png"</span>:
+     <span class="c">"iVBORw0KGgoAAAANSUhEUgAAA..."</span> }}],
+ <span class="c">"source"</span>: [<span class="c">"df.plot(x='month', y='balance')"</span>]
+}</pre>
+<p>One line of code, wrapped in a dozen lines of bookkeeping, plus an image that can run to thousands of characters. The same line in a <code>.py</code> file is just the line.</p></div>
+<div class="panel"><h2>The rule of thumb</h2>
+<p>If you're steering every line, use a notebook. If the agent is driving, use <code>.py</code> files, and keep a thin notebook on top as the dashboard: it imports the agent's tested functions and shows you the results.</p></div>
+</section>
+</main>
+<footer><span>Notebooks aren't wrong. They're a workbench, and an agent works better from a recipe.</span><span>Signal Sheets · v0.1 · 1 of 2</span></footer>
+</div>
+<div class="page" style="font-size:9.5pt;line-height:1.41">
+<header class="slim">
+<div class="kicker"><b>Technical</b><span>Signal Sheets · Working with AI · Notebooks vs .py</span></div>
+<h1>The best of both: <em>scripts with cells</em></h1>
+</header>
+<main class="two">
+<section class="stack">
+<div><h2>Cells inside a .py file</h2>
+<p>Mark cells with <code># %%</code> and the file stays plain Python, while VS Code, PyCharm and Spyder let you run it cell by cell with results in an interactive pane. Workbench for you, recipe card for the agent.</p>
+<pre><span class="c"># %% Load</span>
+<span class="k">from</span> delinq.data <span class="k">import</span> load_accounts
+df = load_accounts(month=<span class="c">"2026-11"</span>)
+
+<span class="c"># %% Shape check</span>
+df.shape, df[<span class="c">"status"</span>].value_counts()
+
+<span class="c"># %% Chart</span>
+df.groupby(<span class="c">"region"</span>)[<span class="c">"balance"</span>].sum().plot.bar()</pre></div>
+<div><h2>Other ways to have it both ways</h2>
+<table class="tight"><tr><th>Tool</th><th>What it does</th></tr>
+<tr><td><b>marimo</b></td><td>A notebook saved as a plain <code>.py</code> file. Cells re-run automatically when what they depend on changes, so there's no hidden state.</td></tr>
+<tr><td><b>Jupytext</b></td><td>Pairs each <code>.ipynb</code> with a <code>.py</code> twin and keeps them in sync. You use the notebook, and the agent and Git use the script.</td></tr>
+<tr><td><b>nbconvert</b></td><td>One-time export: <code>jupyter nbconvert --to script analysis.ipynb</code></td></tr></table></div>
+<div><h2>Tell the agent in AGENTS.md</h2>
+<pre>- Put logic in src/ as .py modules, with tests.
+- Notebooks only import from src/ and plot.
+- Don't edit .ipynb files. Tell me what to change.
+- Never commit notebook outputs.</pre></div>
+<div><h2>See the agent's edits live</h2>
+<pre>%load_ext autoreload
+%autoreload 2
+<span class="k">from</span> delinq.report <span class="k">import</span> build_summary</pre>
+<p>Put this at the top of your notebook. When the agent changes <code>src/</code>, the next cell you run picks up the new code without a kernel restart.</p></div>
+</section>
+<section class="stack">
+<div><h2>Explore, promote, keep it thin</h2>
+<div class="step"><div class="L">1</div><div><b>Explore</b> in a notebook. Poke at the data, find the shape of the problem, and keep notes on what you learn.</div></div>
+<div class="step"><div class="L">2</div><div><b>Promote</b> anything you'll run twice into functions in <code>src/</code>, with tests. This is where the agent shines.</div></div>
+<div class="step"><div class="L">3</div><div><b>Keep it thin.</b> The notebook shrinks to imports, calls and charts. The logic lives where it can be tested.</div></div>
+<pre>project/
+├── src/delinq/        <span class="c"># the logic, as .py</span>
+│   ├── data.py
+│   └── report.py
+├── tests/             <span class="c"># pytest</span>
+├── notebooks/
+│   └── explore.ipynb  <span class="c"># thin: calls, charts</span>
+└── AGENTS.md</pre></div>
+<div><h2>Hand the refactor to the agent</h2>
+<div class="prompt">Convert analysis.ipynb into a module under src/ with one function per logical step and a pytest test for each. Keep the notebook as a thin caller that imports those functions. Don't change any results: compare outputs before and after.</div></div>
+<div class="panel"><h2>If notebooks go in Git anyway</h2>
+<ul class="do"><li>Strip outputs before committing: <code>nbstripout --install</code> does it automatically.</li><li>Restart the kernel and Run All before you share. If it fails, it was never really working.</li><li>One notebook per question, named for the question.</li><li>No credentials in cells. Read them from <code>.env</code>.</li></ul></div>
+</section>
+<div class="full panel dark"><h2>Prompts worth keeping handy</h2>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+<div><h3 style="margin-top:0">Find the hidden state</h3><i>Read analysis.ipynb. List every variable a cell uses that would be undefined if the cells ran top to bottom in a fresh kernel.</i></div>
+<div><h3 style="margin-top:0">Promote one piece</h3><i>Move the cleaning logic in cells 3 to 6 into src/delinq/clean.py as a tested function. Replace the cells with one call.</i></div>
+<div><h3 style="margin-top:0">Prove it reproduces</h3><i>Run the notebook top to bottom in a fresh kernel with nbconvert --execute. Tell me which cell fails first and why.</i></div>
+</div></div>
+</main>
+<footer><span>Restart and Run All is the notebook's honesty test. A script passes it every time it runs.</span><span>Signal Sheets · v0.1 · 2 of 2</span></footer>
+</div>
+</body></html>
