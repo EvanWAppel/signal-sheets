@@ -29,6 +29,7 @@ Technical-only two-pagers, printed front and back:
 
 - `sheets/`: one HTML file per sheet, sized for US Letter, sharing `sheet.css`.
 - `pdf/`: rendered PDFs, ready to print. `pdf/duplex/` pairs each technical sheet with its executive back; `pdf/signal-sheets-all.pdf` has every sheet.
+- `pdf/packages/`: a technical package and an executive package, each with a cover and contents. Both are ordered like an inverted pyramid: AI first, then how work moves through a team, then the tools.
 - `sources/`: source material the sheets draw on, with company-specific details removed.
 - `brand/`: logo drafts.
 
