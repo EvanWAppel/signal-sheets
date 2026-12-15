@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Regex — Technical edition, two pages</title><link rel="stylesheet" href="sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><span>Signal Sheets · Regex for analysts</span></div>
+<h1>Regex: describe the <em>shape</em> of text</h1>
+<p class="dek">A regular expression is a cookie cutter for text. You don't name the string you want, you describe its shape, and anything that fits the cutter is a match. Twenty symbols will find, extract, validate and clean almost anything.</p>
+<img class="badge" src="../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="two">
+<section class="stack">
+<div><h2><span class="n">1</span>The cutter, piece by piece</h2>
+<table class="code tight"><tr><th>Symbol</th><th>Matches</th><th>Example</th></tr>
+<tr><td>abc</td><td>Those characters, literally</td><td><code>cat</code> finds “cat” in “concatenate”</td></tr>
+<tr><td>.</td><td>Any one character except newline</td><td><code>c.t</code>: cat, cot, c7t</td></tr>
+<tr><td>\d \w \s</td><td>Digit · word char (letter, digit, _) · whitespace</td><td><code>\d\d</code>: 42</td></tr>
+<tr><td>\D \W \S</td><td>The opposite of each</td><td><code>\D+</code>: “Acct #”</td></tr>
+<tr><td>[abc] [a-z]</td><td>One character from the set or range</td><td><code>[A-Z]{2}</code>: TX</td></tr>
+<tr><td>[^abc]</td><td>One character <i>not</i> in the set</td><td><code>[^,]+</code>: one CSV field</td></tr>
+<tr><td>^ $</td><td>Start · end of the string (or line)</td><td><code>^\d+$</code>: digits only</td></tr>
+<tr><td>\b</td><td>A word boundary</td><td><code>\bID\b</code> skips “IDEA”</td></tr>
+<tr><td>* + ?</td><td>0 or more · 1 or more · 0 or 1</td><td><code>colou?r</code></td></tr>
+<tr><td>{3} {2,4}</td><td>Exactly 3 · between 2 and 4</td><td><code>\d{5}</code>: a ZIP</td></tr>
+<tr><td>( )</td><td>Group, and capture what's inside</td><td><code>(\d{3})-\d{4}</code></td></tr>
+<tr><td>(?:  )</td><td>Group without capturing</td><td><code>(?:Mr|Ms)\.</code></td></tr>
+<tr><td>a|b</td><td>Either side</td><td><code>jpe?g|png</code></td></tr>
+<tr><td>\. \( \\</td><td>Escape a symbol to match it literally</td><td><code>\$\d+\.\d{2}</code></td></tr>
+<tr><td>*? +?</td><td>Lazy: match as little as possible</td><td>See the back page</td></tr></table></div>
+<div><h2><span class="n">2</span>Always use raw strings in Python</h2>
+<pre><span class="k">import</span> re
+re.search(<span class="c">"\bID\b"</span>, s)   <span class="c"># wrong: \b is a backspace</span>
+re.search(<span class="k">r</span><span class="c">"\bID\b"</span>, s)  <span class="c"># right: r keeps \b</span></pre>
+<p>Python reads backslashes before the regex engine does. The <code>r</code> prefix tells Python to leave them alone. Make it a habit and you'll never chase this bug.</p></div>
+</section>
+<section class="stack">
+<div><h2><span class="n">3</span>The five Python calls you need</h2>
+<table class="code tight"><tr><th>Call</th><th>Returns</th></tr>
+<tr><td>re.search(p, s)</td><td>First match anywhere, or <code>None</code></td></tr>
+<tr><td>re.fullmatch(p, s)</td><td>Match only if the <i>whole</i> string fits. Use it to validate.</td></tr>
+<tr><td>re.findall(p, s)</td><td>A list of every match (or of the groups)</td></tr>
+<tr><td>re.sub(p, new, s)</td><td>The string with every match replaced</td></tr>
+<tr><td>re.compile(p)</td><td>A reusable pattern for loops</td></tr></table>
+<pre>m = re.search(<span class="k">r</span><span class="c">"(\d{4})-(\d{2})-(\d{2})"</span>,
+              <span class="c">"Paid 2026-03-14"</span>)
+m.group(0)   <span class="c"># '2026-03-14'  the whole match</span>
+m.group(1)   <span class="c"># '2026'        the first group</span></pre></div>
+<div><h2><span class="n">4</span>In pandas, it's already built in</h2>
+<pre>refunds = df[<span class="c">"memo"</span>].str.contains(
+    <span class="k">r</span><span class="c">"refund|chargeback"</span>, case=<span class="k">False</span>, na=<span class="k">False</span>)
+df[<span class="c">"zip5"</span>] = df[<span class="c">"zip"</span>].str.extract(<span class="k">r</span><span class="c">"^(\d{5})"</span>)
+df[<span class="c">"phone"</span>] = df[<span class="c">"phone"</span>].str.replace(
+    <span class="k">r</span><span class="c">"\D"</span>, <span class="c">""</span>, regex=<span class="k">True</span>)
+df[<span class="c">"ok"</span>] = df[<span class="c">"acct"</span>].str.fullmatch(
+    <span class="k">r</span><span class="c">"[A-Z]{2}\d{8}"</span>)</pre>
+<p><code>na=False</code> keeps missing values from turning your filter into an error. <code>str.extract</code> returns one column per capture group.</p></div>
+<div><h2><span class="n">5</span>Flags and lookarounds</h2>
+<p><code>re.I</code> ignores case. <code>re.M</code> lets <code>^</code> and <code>$</code> match at every line. <code>re.S</code> lets <code>.</code> cross newlines. <code>re.X</code> allows whitespace and comments. Inline, they're <code>(?i)</code>, <code>(?m)</code>, <code>(?s)</code> and <code>(?x)</code>.</p>
+<table class="code tight"><tr><td>X(?=Y)  X(?!Y)</td><td>X only if followed (or not) by Y</td></tr>
+<tr><td>(?&lt;=Y)X  (?&lt;!Y)X</td><td>X only if preceded (or not) by Y. <code>(?&lt;=\$)\d+</code> pulls 35 from “fee $35”.</td></tr></table></div>
+</section>
+<div class="full panel" style="display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center">
+<div class="epi">“Some people, when confronted with a problem, think ‘I know, I'll use regular expressions.’ Now they have two problems.”<cite>Jamie Zawinski, Usenet, 1997</cite></div>
+<div>The joke lands because it's half true. A regex is the right tool for a short, well-defined shape: a date, an ID, a ZIP code. It is the wrong tool for anything with nesting or structure, like HTML, JSON or a CSV with quoted commas. Use a parser for those.</div></div>
+</main>
+<footer><span>Patterns here use Python syntax. Most engines agree on the basics and differ at the edges.</span><span>Signal Sheets · Evan W. Appel · v0.1 · 1 of 2</span></footer>
+</div>
+<div class="page">
+<header class="slim">
+<div class="kicker"><b>Technical</b><span>Signal Sheets · Regex for analysts · Recipes</span></div>
+<h1>Regex in practice: <em>recipes and traps</em></h1>
+<img class="badge" src="../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="even">
+<section class="stack">
+<div><h2>Recipes worth stealing</h2>
+<table class="code tight"><tr><th>Pattern</th><th>Job</th></tr>
+<tr><td>^\s+|\s+$</td><td>Leading and trailing spaces</td></tr>
+<tr><td>\s{2,}</td><td>Runs of spaces, to squeeze to one</td></tr>
+<tr><td>\D</td><td>Non-digits, to normalize phones</td></tr>
+<tr><td>^\d{5}(?:-\d{4})?$</td><td>US ZIP or ZIP+4</td></tr>
+<tr><td>\d{4}-\d{2}-\d{2}</td><td>An ISO date, by shape</td></tr>
+<tr><td>\$?-?[\d,]+\.\d{2}</td><td>Dollar amounts like $1,204.50</td></tr>
+<tr><td>[\w.+-]+@[\w-]+\.[\w.]+</td><td>Email-shaped. Finds, doesn't validate.</td></tr>
+<tr><td>\b\d{4}\b(?=\D*$)</td><td>The last four-digit number</td></tr>
+</table></div>
+<div><h2>Greedy versus lazy</h2>
+<p>Quantifiers are greedy. They grab as much as they can and only give back what they must, like a toddler with a fistful of crayons.</p>
+<pre>s = <span class="c">'&lt;b&gt;Total&lt;/b&gt; and &lt;b&gt;Fees&lt;/b&gt;'</span>
+re.findall(<span class="k">r</span><span class="c">"&lt;b&gt;(.*)&lt;/b&gt;"</span>, s)
+<span class="c"># ['Total&lt;/b&gt; and &lt;b&gt;Fees']   greedy</span>
+re.findall(<span class="k">r</span><span class="c">"&lt;b&gt;(.*?)&lt;/b&gt;"</span>, s)
+<span class="c"># ['Total', 'Fees']               lazy</span></pre>
+<p>Add <code>?</code> after the quantifier to make it lazy. Better still, say exactly what's allowed: <code>[^&lt;]*</code> means “anything up to the next tag.”</p></div>
+<div><h2>Name your groups, comment your pattern</h2>
+<pre>pat = re.compile(<span class="k">r</span><span class="c">"""
+    (?P&lt;year&gt;\d{4}) -     # four-digit year
+    (?P&lt;month&gt;\d{2}) -    # two-digit month
+    (?P&lt;day&gt;\d{2})        # two-digit day
+"""</span>, re.VERBOSE)
+pat.search(<span class="c">"due 2026-03-14"</span>)[<span class="c">"month"</span>]   <span class="c"># '03'</span></pre>
+<p><code>re.VERBOSE</code> ignores whitespace and allows comments, so the pattern explains itself. In pandas, named groups become column names in <code>str.extract</code>.</p></div>
+<div><h2>In the warehouse</h2>
+<table class="tight"><tr><th>Engine</th><th>Test · extract · replace</th></tr>
+<tr><td>Snowflake</td><td><code>REGEXP_LIKE</code> · <code>REGEXP_SUBSTR</code> · <code>REGEXP_REPLACE</code></td></tr>
+<tr><td>BigQuery</td><td><code>REGEXP_CONTAINS</code> · <code>REGEXP_EXTRACT</code> · <code>REGEXP_REPLACE</code></td></tr>
+<tr><td>PostgreSQL</td><td><code>col ~ 'p'</code> (<code>~*</code> ignores case) · <code>substring(col from 'p')</code> · <code>regexp_replace</code></td></tr></table>
+<p>Dialects differ on backslashes and flags. Test on a few rows before the whole table.</p></div>
+</section>
+<section class="stack">
+<div class="panel"><h2>Build one in four moves</h2>
+<ol><li><b>Collect real examples</b>, ugly ones included: “(702) 555-0134”, “702.555.0134”.</li><li><b>Write the narrowest pattern</b> that matches one of them, then widen it one piece at a time.</li><li><b>Collect non-examples</b> too. A pattern that matches everything tests nothing.</li><li><b>Freeze both lists in a test</b> so nobody, human or agent, breaks it later.</li></ol></div>
+<div><h2>Let the agent write it, and make it prove it</h2>
+<div class="prompt">Write a regex that extracts US phone numbers from free-text notes. Give me a pytest test with 10 strings that should match and 10 that shouldn't, including edge cases. Explain each part of the pattern.</div>
+<pre><span class="k">import</span> pytest
+GOOD = [<span class="c">"(702) 555-0134"</span>, <span class="c">"702.555.0134"</span>]
+BAD = [<span class="c">"555-01"</span>, <span class="c">"acct 70255501349"</span>]
+<span class="k">@pytest.mark.parametrize</span>(<span class="c">"s"</span>, GOOD)
+<span class="k">def</span> test_matches(s): <span class="k">assert</span> PHONE.search(s)
+<span class="k">@pytest.mark.parametrize</span>(<span class="c">"s"</span>, BAD)
+<span class="k">def</span> test_rejects(s): <span class="k">assert not</span> PHONE.search(s)</pre>
+<p>Agents are good at regex and very confident about it. The test list is how you verify, and it doubles as documentation.</p></div>
+<div><h2>Traps</h2>
+<ul class="dont"><li>Forgetting to escape <code>.</code>, so <code>3.14</code> also matches “3x14”.</li><li>Leaving off <code>^</code> and <code>$</code> when validating, so “12345abc” passes a ZIP check. Or use <code>fullmatch</code>.</li><li>Nested quantifiers like <code>(a+)+</code> can hang on a long non-match.</li><li>Parsing HTML, JSON or quoted CSV with regex. Use a parser.</li><li>A 200-character one-liner. Use <code>re.VERBOSE</code>.</li></ul>
+<ul class="do"><li>Try patterns at regex101.com (Python flavor) with made-up samples only.</li></ul></div>
+<div><h2>Regex at the command line</h2>
+<pre><span class="c"># bash: one file, then a whole folder</span>
+grep -E <span class="c">"[A-Z]{2}[0-9]{8}"</span> notes.txt
+grep -rEn <span class="c">"TODO|FIXME"</span> src/
+<span class="c"># PowerShell</span>
+Select-String -Pattern <span class="c">"[A-Z]{2}\d{8}"</span> notes.txt</pre>
+<p><code>grep -E</code> speaks “extended” regex, which has no <code>\d</code>, so spell digits as <code>[0-9]</code>. PowerShell uses .NET regex, which is close to Python's.</p></div>
+</section>
+</main>
+<footer><span>Validation with regex checks shape, not truth. “2026-02-31” is a perfectly shaped date that doesn't exist.</span><span>Signal Sheets · Evan W. Appel · v0.1 · 2 of 2</span></footer>
+</div>
+</body></html>

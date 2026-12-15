@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>SDLC — Technical edition</title><link rel="stylesheet" href="sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><span>Signal Sheets · Software development life cycle</span></div>
+<h1>SDLC: <em>idea to production</em></h1>
+<p class="dek">The software development life cycle is the building code for software. A house goes from blueprint to permit to framing to inspection before anyone moves in, and nobody calls the inspector red tape after a fire. Code that feeds decisions deserves the same path.</p>
+<img class="badge" src="../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="two">
+<div class="full"><h2><span class="n">1</span>Seven phases, analyst-sized <span style="font:500 8.5pt Inter;color:var(--mute)">· the question each answers, and what you produce</span></h2>
+<div class="phases"><div class="end"><b>Plan</b><i>Should we? Who owns it?</i><span>Ticket with a goal and an owner</span></div><div><b>Requirements</b><i>What exactly? How will we know?</i><span>PRD and acceptance criteria</span></div><div><b>Design</b><i>Which sources, logic, output?</i><span>Design note, data-flow sketch</span></div><div><b>Build</b><i>Does code match the design?</i><span>Code and tests on a branch</span></div><div><b>Test</b><i>Is it right on real data?</i><span>Passing tests, a reconciliation</span></div><div><b>Release</b><i>Reviewed and safe to ship?</i><span>Approved PR, release note</span></div><div class="end"><b>Operate</b><i>Still running, still right?</i><span>Monitoring, alerts, a runbook</span></div></div>
+<p style="font-size:8.2pt;color:var(--mute);margin-top:4px">↺ What you learn in Operate feeds the next Plan.</p></div>
+<section class="stack">
+<div><h2><span class="n">2</span>Three environments, one direction</h2>
+<table class="tight"><tr><th>Env</th><th>For</th><th>Rule</th></tr>
+<tr><td><b>Dev</b></td><td>Building and breaking things</td><td>Masked or sample data</td></tr>
+<tr><td><b>Test / UAT</b></td><td>Proving it, with users</td><td>Mirrors prod setup</td></tr>
+<tr><td><b>Prod</b></td><td>The real thing</td><td>Changes only by release</td></tr></table>
+<p>The same code moves forward. Only configuration changes, through settings or environment variables.</p></div>
+<div><h2><span class="n">3</span>Pick a model</h2>
+<table class="tight"><tr><td><b>Waterfall</b></td><td>Each phase once, in order. Fits fixed, well-understood scope.</td></tr>
+<tr><td><b>V-model</b></td><td>Waterfall with a test level planned for every design level. Common where audits are heavy.</td></tr>
+<tr><td><b>Agile</b></td><td>All phases, in miniature, every sprint.</td></tr>
+<tr><td><b>DevOps</b></td><td>Build, release and operate fused by automation. One team owns it all.</td></tr></table></div>
+<div><h2><span class="n">4</span>Change control without the drag</h2>
+<ul class="do"><li>Every change goes through a reviewed pull request.</li><li>Tag releases (<code>v1.4.0</code>) and keep a short changelog.</li><li>Know your rollback before you deploy.</li><li>Secrets in a vault or <code>.env</code>, never in Git.</li><li>Write the runbook while you still remember why.</li></ul></div>
+</section>
+<section class="stack">
+<div><h2><span class="n">5</span>The test pyramid, for data</h2>
+<svg viewBox="0 0 330 112" width="100%" role="img" aria-label="Test pyramid: many unit tests, some integration tests, few end-to-end reconciliations, plus data quality checks">
+<g font-family="Inter" font-size="9.5" font-weight="600" text-anchor="middle">
+<path d="M120 4 L170 4 L196 36 L94 36 Z" fill="#22252A"/><text x="145" y="25" fill="#fff">End to end</text>
+<path d="M92 40 L198 40 L224 72 L66 72 Z" fill="#2D6CDF" opacity=".75"/><text x="145" y="61" fill="#fff">Integration</text>
+<path d="M64 76 L226 76 L252 108 L38 108 Z" fill="#2D6CDF"/><text x="145" y="97" fill="#fff">Unit</text></g>
+<g font-family="Inter" font-size="9" fill="#5b6270"><text x="204" y="18">few: full run vs. old report</text><text x="230" y="54">some: real queries</text><text x="258" y="88">many: fast,</text><text x="258" y="100">one function</text></g></svg>
+<p>For data, add <b>quality checks</b> that run with the job: sane row counts, unique keys, no surprise NULLs, totals that tie out.</p></div>
+<div><h2><span class="n">6</span>CI/CD: the inspector that never sleeps</h2>
+<pre><span class="c"># on every push to a branch</span>
+ruff check .  →  ty check  →  pytest  →  build
+<span class="c"># on merge to main</span>
+deploy to test  →  smoke test  →  prod</pre>
+<p><b>Continuous integration</b> checks every change. <b>Continuous delivery</b> makes release a button, not a weekend.</p></div>
+<div class="panel"><h2>Ready to release when…</h2>
+<ul class="do"><li>Acceptance criteria pass and CI is green</li><li>Output reconciles to the source</li><li>A reviewer approved it; an owner is named</li></ul></div>
+</section>
+<div class="full panel dark" style="display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:12px;align-items:start;font-size:8.4pt"><h2 style="margin:0">Where agents<br>change it</h2>
+<div><h3 style="margin:0">Build gets cheap</h3>An agent types faster than any of us. That's the part that shrinks.</div>
+<div><h3 style="margin:0">Requirements get critical</h3>A vague spec now produces a lot of wrong code very quickly.</div>
+<div><h3 style="margin:0">Test is the safeguard</h3>Have the agent write tests first, and watch them fail before they pass.</div>
+<div><h3 style="margin:0">Review stays human</h3>Someone accountable reads every diff before it ships.</div></div>
+</main>
+<footer><span>The SDLC isn't a waterfall in disguise. Agile runs every phase; it just runs them small and often.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

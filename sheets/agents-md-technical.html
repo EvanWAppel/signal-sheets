@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>AGENTS.md — Technical edition, two pages</title><link rel="stylesheet" href="sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><span>Signal Sheets · Working with AI · AGENTS.md</span></div>
+<h1>AGENTS.md: <em>a note on the monitor</em></h1>
+<p class="dek">A coding agent starts every session with no memory of the last one. It's a brilliant new hire who walks in each morning having forgotten yesterday. AGENTS.md is the note you leave taped to the monitor: how this project works, what to run, and what never to do.</p>
+<img class="badge" src="../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="two">
+<section class="stack">
+<div><h2><span class="n">1</span>What it is</h2>
+<p>A plain Markdown file at the root of your repository. No required fields, no special syntax. The harness sends it with your prompts, so every rule applies to every task without you repeating it.</p>
+<ul><li>An open format, stewarded by the Agentic AI Foundation under the Linux Foundation.</li><li>Read by Codex, OpenCode, GitHub Copilot, Cursor, Gemini CLI, Aider and many more.</li><li>Claude Code reads <code>CLAUDE.md</code>, and falls back to <code>AGENTS.md</code> when a project has no <code>CLAUDE.md</code>.</li></ul></div>
+<div><h2><span class="n">2</span>How it gets loaded</h2>
+<pre>repo/
+├── AGENTS.md          <span class="c"># rules for the whole project</span>
+├── etl/
+│   └── AGENTS.md      <span class="c"># extra rules for etl/ only</span>
+└── reports/</pre>
+<p>The file nearest to the code being edited wins, and what you type in the chat outranks both.</p></div>
+<div><h2><span class="n">3</span>One file for every tool</h2>
+<p>If your team mixes tools, keep the rules in <code>AGENTS.md</code> and make <code>CLAUDE.md</code> a one-line pointer. Claude Code imports any file named after an <code>@</code>:</p>
+<pre><span class="c"># CLAUDE.md</span>
+@AGENTS.md</pre>
+</div>
+<div><h2><span class="n">5</span>Grow it in the Loop</h2>
+<p>Don't try to write the perfect file on day one. When the agent makes the same mistake twice, add a line. When a rule stops mattering, delete it. Commit the file with the code and review changes to it like code, because that's what it is.</p></div>
+<div class="panel"><h2>Every line costs</h2>
+<p>The file rides along with every request, so each line spends tokens every time. Think of the tachometer: a few well-chosen rules keep the engine in its band, while a forty-page manual redlines it and buries the rules that matter. Aim for a page, not a handbook.</p></div>
+</section>
+<section class="stack">
+<div><h2><span class="n">4</span>A starter file, line by line</h2>
+<div class="lines"><div><code>prime directive: don't do anything you're unclear about; ask me.</code>Turns a confident guesser into a colleague who asks. If you keep one line, keep this one.</div><div><code>use uv</code>uv installs Python and tracks the libraries a project depends on, so the next person can run your code.</div><div><code>run python with uv run python</code>Every command the agent runs uses this project's environment, not whatever Python happens to be lying around.</div><div><code>use uv add LIB; never edit pyproject.toml</code><code>pyproject.toml</code> is the parts list. <code>uv add</code> updates it and the lockfile together, so they never disagree.</div><div><code>use pytest to implement tdd</code>Write the test, watch it fail, then write the code. The test is the definition of done.</div><div><code>use pytest fixtures in conftest.py to DRY</code>Don't Repeat Yourself. Shared test data lives in one place instead of being pasted into every test.</div><div><code>use ruff to lint</code>Spell-check for code. It flags mistakes and enforces one consistent format.</div><div><code>use ty to typecheck</code>Checks that the data passed between functions is the type each one expects, before the code runs.</div><div><code>use prek for pre-commit hooks</code>Runs the linter and checks automatically before every commit, so bad code never becomes a save point.</div><div><code>use logging to help ai debug</code>A log is a flight recorder. When something breaks, the agent reads it to see what happened instead of guessing.</div><div><code>do not hide or wrap errors</code>Agents like a clean-looking run and will catch errors to get one. You're the one accountable, so you want to see every failure.</div></div></div><p style="margin-top:6px">Each line closes off one common way an agent goes wrong. Add your team's tools the same way: one tool, one job, one line.</p>
+
+</section>
+</main>
+<footer><span>The starter file comes from the REVL sheet. Swap in your team's own tools; the shape stays the same.</span><span>Signal Sheets · Evan W. Appel · v0.1 · 1 of 2</span></footer>
+</div>
+<div class="page">
+<header class="slim">
+<div class="kicker"><b>Technical</b><span>Signal Sheets · Working with AI · AGENTS.md</span></div>
+<h1>Writing one that works: <em>an analytics example</em></h1>
+<img class="badge" src="../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="even">
+<section class="stack">
+<div><h2>What belongs in it</h2>
+<table class="tight"><tr><th>Section</th><th>What to write</th></tr>
+<tr><td><b>Overview</b></td><td>Two sentences: what the project does and who uses the output.</td></tr>
+<tr><td><b>Commands</b></td><td>The exact commands to set up, test, lint and run. Agents copy them verbatim.</td></tr>
+<tr><td><b>Layout</b></td><td>Where code, SQL, tests and outputs live.</td></tr>
+<tr><td><b>Conventions</b></td><td>Naming, style, preferred libraries, SQL formatting.</td></tr>
+<tr><td><b>Data rules</b></td><td>Which sources are allowed, what's sensitive, how to query rather than copy.</td></tr>
+<tr><td><b>Git</b></td><td>Branch names, commit size, what a pull request needs.</td></tr>
+<tr><td><b>Boundaries</b></td><td>What to never do without asking.</td></tr></table></div>
+<div><h2>What stays out</h2>
+<ul class="dont"><li>Secrets, passwords, connection strings. The file is committed and sent to the model.</li><li>Rules a tool already enforces. Let ruff police formatting.</li><li>Essays and history. The agent needs instructions, not backstory.</li><li>Wishes. “Write clean code” changes nothing.</li><li>Anything stale. A wrong rule is worse than no rule.</li></ul></div>
+<div><h2>Write rules it can follow</h2>
+<table class="tight"><tr><th>Vague</th><th>Specific</th></tr>
+<tr><td>Write good tests</td><td>Run <code>uv run pytest</code> before every commit. All tests pass.</td></tr>
+<tr><td>Be careful with data</td><td>Never print more than 10 rows of a query result.</td></tr>
+<tr><td>Keep SQL tidy</td><td>Uppercase keywords, one clause per line, CTEs over subqueries.</td></tr>
+<tr><td>Don't break things</td><td>Never edit <code>sql/prod/</code>. Propose changes in a new file.</td></tr></table>
+</div>
+<div class="panel"><h2>Check that it's loading</h2>
+<div class="prompt">Before we start: what rules are you following in this project?</div>
+<p>If the answer doesn't include your prime directive, the file isn't being read. Check its name, its location and your tool's settings before you blame the model.</p></div>
+</section>
+<section class="stack">
+<div><h2>A full example</h2>
+<pre><span class="c"># AGENTS.md: monthly delinquency report</span>
+
+<span class="k">## Overview</span>
+Builds the monthly delinquency report from
+the warehouse. Output goes to reports/ as
+delinq_YYYY_MM.xlsx for collections leadership.
+
+<span class="k">## Prime directive</span>
+Don't do anything you're unclear about. Ask me.
+
+<span class="k">## Commands</span>
+- setup: uv sync
+- test:  uv run pytest
+- lint:  uv run ruff check . &amp;&amp; uv run ty check
+- run:   uv run python -m delinq --month 2026-11
+
+<span class="k">## Layout</span>
+- src/delinq/  Python package
+- sql/         one query per file, by step
+- tests/       pytest; fixtures in conftest.py
+
+<span class="k">## Conventions</span>
+- Use uv add LIB. Never edit pyproject.toml.
+- TDD: failing test first, then the code.
+- SQL: uppercase keywords, CTEs, no SELECT *.
+- Use logging, not print.
+- Don't hide or wrap errors.
+
+<span class="k">## Data rules</span>
+- Query the warehouse live. No CSV extracts.
+- Credentials come from .env. Never echo them.
+- Never print more than 10 rows of real data.
+
+<span class="k">## Ask first before</span>
+- pushing to main, or adding a dependency
+- changing sql/prod/ or deleting anything</pre>
+<p>Under forty lines, and every one replaces a guess.</p></div>
+<div class="panel"><h2>Prompts for upkeep</h2>
+<div class="prompt">Read AGENTS.md. Which rules are unclear, contradictory or already enforced by a tool?</div>
+<div class="prompt">Update AGENTS.md with what we learned this session. Keep it under 60 lines.</div></div>
+</section>
+<div class="full panel dark" style="display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:12px;align-items:start;font-size:8.4pt"><h2 style="margin:0">Where tools<br>look</h2>
+<div><h3 style="margin:0">Codex · OpenCode · Cursor</h3>AGENTS.md at the root, plus each tool's own optional rules files.</div>
+<div><h3 style="margin:0">Claude Code</h3>CLAUDE.md first. AGENTS.md if there's no CLAUDE.md, or import it with @AGENTS.md.</div>
+<div><h3 style="margin:0">Subfolders</h3>A nested AGENTS.md adds rules for that folder. The nearest file wins.</div>
+<div><h3 style="margin:0">Your chat</h3>What you type outranks every file. Use it for one-off exceptions.</div></div>
+</main>
+<footer><span>AGENTS.md is guidance, not a guarantee. Agents follow it well but not perfectly, so you still verify.</span><span>Signal Sheets · Evan W. Appel · v0.1 · 2 of 2</span></footer>
+</div>
+</body></html>
