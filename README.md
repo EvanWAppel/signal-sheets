@@ -11,18 +11,31 @@ Printable one-pagers for data analysts. Each topic comes in two editions:
 | Git | `sheets/git-technical.html` | `sheets/git-executive.html` |
 | Python: getting started | `sheets/python-technical.html` | `sheets/python-executive.html` |
 | SQL | `sheets/sql-technical.html` | `sheets/sql-executive.html` |
+| Agentic AI: terms and concepts | `sheets/agentic-technical.html` | `sheets/agentic-executive.html` |
+| Agile project management | `sheets/agile-technical.html` | `sheets/agile-executive.html` |
+| SDLC | `sheets/sdlc-technical.html` | `sheets/sdlc-executive.html` |
+
+Technical-only two-pagers, printed front and back:
+
+| Topic | Sheet |
+|---|---|
+| REVL, with a worked example | `sheets/revl-technical-2p.html` |
+| Regex for analysts | `sheets/regex-technical.html` |
+| The command line (bash front, PowerShell back) | `sheets/command-line-technical.html` |
+| AGENTS.md, explained | `sheets/agents-md-technical.html` |
+| Notebooks vs. scripts for agent-assisted coding | `sheets/notebooks-vs-scripts-technical.html` |
 
 ## Layout
 
 - `sheets/`: one HTML file per sheet, sized for US Letter, sharing `sheet.css`.
-- `pdf/`: rendered PDFs, ready to print.
+- `pdf/`: rendered PDFs, ready to print. `pdf/duplex/` pairs each technical sheet with its executive back; `pdf/signal-sheets-all.pdf` has every sheet.
 - `sources/`: source material the sheets draw on, with company-specific details removed.
 - `brand/`: logo drafts.
 
 ## Build
 
 ```bash
-./build.sh   # renders every sheet in sheets/ to pdf/ with headless Chrome
+./build.sh   # renders every sheet to pdf/ with headless Chrome, then builds the duplex and combined PDFs (needs pypdf)
 ```
 
 Palette: charcoal `#22252A`, electric blue `#2D6CDF` (technical accent), light slate `#EEF1F5`, coral `#FF6B5A` (executive accent). Type: Outfit for headings, Inter for body text, JetBrains Mono for code.

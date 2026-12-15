@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Agile — Technical edition</title><link rel="stylesheet" href="sheet.css"></head>
+<body><div class="page" style="font-size:9.35pt">
+<header>
+<div class="kicker"><b>Technical</b><span>Signal Sheets · Agile project management</span></div>
+<h1 style="max-width:none">Agile: <em>short loops, honest feedback</em></h1>
+<p class="dek">Agile is a road trip with GPS instead of a printed map. You still choose a destination, but you check your position every few miles and reroute when a road is closed. In practice: small slices of working output, shown to the people who'll use them, every few weeks.</p>
+</header>
+<main class="two">
+<section class="stack">
+<div><h2><span class="n">1</span>The four values <span style="font:500 8.5pt Inter;color:var(--mute)">· Agile Manifesto, 2001</span></h2>
+<table class="tight"><tr><td><b>Individuals and interactions</b></td><td>over processes and tools</td></tr>
+<tr><td><b>Working software</b></td><td>over comprehensive documentation</td></tr>
+<tr><td><b>Customer collaboration</b></td><td>over contract negotiation</td></tr>
+<tr><td><b>Responding to change</b></td><td>over following a plan</td></tr></table>
+<p>The fine print: “while there is value in the items on the right, we value the items on the left more.” Agile doesn't mean no plan.</p></div>
+<div class="panel"><h2><span class="n">2</span>Scrum in one picture</h2>
+<svg viewBox="0 0 340 120" width="100%" role="img" aria-label="Product backlog, sprint planning, sprint with daily scrum, increment, sprint review and retrospective, then back to the backlog">
+<defs><marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22252A"/></marker></defs>
+<g font-family="Outfit" font-weight="700" font-size="11" text-anchor="middle">
+<rect x="0" y="34" width="66" height="40" rx="7" fill="#22252A"/><text x="33" y="51" fill="#fff">Product</text><text x="33" y="64" fill="#fff">backlog</text>
+<rect x="84" y="34" width="62" height="40" rx="7" fill="#fff" stroke="#2D6CDF" stroke-width="2"/><text x="115" y="51" fill="#22252A">Sprint</text><text x="115" y="64" fill="#22252A">planning</text>
+<circle cx="190" cy="54" r="30" fill="#2D6CDF"/><text x="190" y="51" fill="#fff">Sprint</text><text x="190" y="64" fill="#fff" font-size="9" font-weight="500">1–4 weeks</text>
+<rect x="236" y="34" width="62" height="40" rx="7" fill="#fff" stroke="#2D6CDF" stroke-width="2"/><text x="267" y="51" fill="#22252A">Review</text><text x="267" y="64" fill="#22252A">+ retro</text>
+<rect x="306" y="34" width="34" height="40" rx="7" fill="#22252A"/><text x="323" y="58" fill="#fff" font-size="9">Ship</text></g>
+<g stroke="#22252A" stroke-width="1.8" fill="none" marker-end="url(#ag)"><path d="M66 54 L82 54"/><path d="M146 54 L158 54"/><path d="M220 54 L234 54"/><path d="M298 54 L304 54"/><path d="M267 76 Q267 114 150 114 Q33 114 33 78"/></g>
+<path d="M178 22 A16 12 0 1 1 202 22" fill="none" stroke="#2D6CDF" stroke-width="1.8" marker-end="url(#ag)"/>
+<g font-size="8.6" fill="#5b6270" text-anchor="middle"><text x="240" y="16">daily scrum</text><text x="150" y="100">what we learned reorders the backlog</text></g>
+</svg></div>
+<div><h2><span class="n">3</span>Who, when and what</h2>
+<table class="tight"><tr><th colspan="2">Accountabilities</th></tr>
+<tr><td><b>Product Owner</b></td><td>Decides what gets built, and in what order</td></tr>
+<tr><td><b>Scrum Master</b></td><td>Coaches the process, clears obstacles</td></tr>
+<tr><td><b>Developers</b></td><td>Decide how, and do the work. Analysts count.</td></tr>
+<tr><th colspan="2">Events</th></tr>
+<tr><td><b>Sprint planning</b></td><td>Pick a Sprint Goal and the items that serve it.</td></tr>
+<tr><td><b>Daily scrum</b></td><td>15 minutes on the goal. Not a status report.</td></tr>
+<tr><td><b>Sprint review</b></td><td>Demo working output, then adjust</td></tr>
+<tr><td><b>Retrospective</b></td><td>Improve how the team works. Pick one change.</td></tr>
+<tr><th colspan="2">Artifacts and their commitments</th></tr>
+<tr><td><b>Product backlog</b></td><td>Everything wanted, in order → Product Goal</td></tr>
+<tr><td><b>Sprint backlog</b></td><td>This sprint's items and plan → Sprint Goal</td></tr>
+<tr><td><b>Increment</b></td><td>Usable output that meets → the Definition of Done</td></tr></table></div>
+</section>
+<section class="stack">
+<div><h2><span class="n">4</span>Write a ticket someone can finish</h2>
+<pre><span class="k">Story</span>
+As a collections manager,
+I want delinquency by region each Monday,
+so that I can staff the right queues.
+
+<span class="k">Acceptance criteria</span>
+Given the warehouse load finished Sunday,
+When the job runs Monday at 6 a.m.,
+Then the report shows 30/60/90-day buckets
+  by region, and totals match the ledger.</pre>
+<p>The story says who and why. The criteria say how you'll know it's done. Good stories are <b>INVEST</b>: Independent, Negotiable, Valuable, Estimable, Small and Testable.</p></div>
+<div><h2><span class="n">5</span>Sizing and unknowns</h2>
+<p><b>Story points</b> are relative effort, not hours. Teams often use 1, 2, 3, 5, 8, 13. Anything over 8 is two stories wearing one coat. Split it.</p>
+<p style="margin-top:4px"><b>A spike</b> is a time-boxed research task for an unknown (“Can we get claims data from the new vendor?”). Its output is an answer, not a feature.</p>
+<p style="margin-top:4px"><b>Velocity</b> is points finished per sprint. Use it to plan your own team's next sprint, never to compare teams.</p></div>
+<div class="panel"><h2><span class="n">6</span>Scrum or Kanban?</h2>
+<p><b>Scrum</b> fits project work with a goal, like a migration. <b>Kanban</b> fits a stream of requests, like ad hoc pulls. It drops sprints and limits work in progress.</p>
+<svg viewBox="0 0 330 46" width="100%" role="img" aria-label="Kanban board: To do, Doing (limit 3), Review (limit 2), Done">
+<g font-family="Inter" font-size="9.5" font-weight="600"><rect x="0" y="0" width="78" height="46" rx="5" fill="#fff"/><text x="8" y="14" fill="#22252A">To do</text>
+<rect x="84" y="0" width="78" height="46" rx="5" fill="#fff"/><text x="92" y="14" fill="#22252A">Doing · max 3</text>
+<rect x="168" y="0" width="78" height="46" rx="5" fill="#fff"/><text x="176" y="14" fill="#22252A">Review · max 2</text>
+<rect x="252" y="0" width="78" height="46" rx="5" fill="#fff"/><text x="260" y="14" fill="#22252A">Done</text></g>
+<g fill="#2D6CDF"><rect x="8" y="22" width="28" height="16" rx="3"/><rect x="40" y="22" width="28" height="16" rx="3" opacity=".5"/><rect x="92" y="22" width="20" height="16" rx="3"/><rect x="116" y="22" width="20" height="16" rx="3"/><rect x="176" y="22" width="28" height="16" rx="3"/><rect x="260" y="22" width="20" height="16" rx="3" fill="#22252A"/><rect x="284" y="22" width="20" height="16" rx="3" fill="#22252A"/><rect x="308" y="22" width="16" height="16" rx="3" fill="#22252A"/></g></svg>
+<p>The limit is the point. Finish something before you start something.</p></div>
+</section>
+<div class="full panel dark" style="display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:12px;align-items:start;font-size:8.4pt"><h2 style="margin:0">Agile for<br>analysts</h2>
+<div><h3 style="margin:0">Thin slices</h3>One region, one metric, end to end, before the full dashboard.</div>
+<div><h3 style="margin:0">Demo real numbers</h3>Show the output, not slides about the output.</div>
+<div><h3 style="margin:0">Define done</h3>Tested, reviewed, documented, and in Git.</div>
+<div><h3 style="margin:0">Spike the data</h3>Prove the source exists before you promise the report.</div>
+<div><h3 style="margin:0">REVL fits inside</h3>Each ticket is a small Requirements, Execute, Verify, Loop.</div></div>
+</main>
+<footer><span>Roles, events and artifacts follow the 2020 Scrum Guide, the current edition from Schwaber and Sutherland.</span><span>Signal Sheets · v0.1</span></footer>
+</div></body></html>
