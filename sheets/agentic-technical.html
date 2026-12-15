@@ -24,6 +24,7 @@
 <tr><td><b>Harness</b></td><td>The car: tools, permissions, the loop.</td></tr>
 <tr><td><b>Tools and MCP</b></td><td>The wheels: files, shell, databases.</td></tr>
 <tr><td><b>Instructions</b></td><td>The route: AGENTS.md, skills, prompts.</td></tr>
+<tr><td><b>Gateway</b></td><td>The fuel pump: one meter for every model.</td></tr>
 <tr><td><b>Tokens</b></td><td>The fuel. Usage is the tachometer.</td></tr>
 <tr><td><b>You</b></td><td>The driver. Accountable for the trip.</td></tr></table></div>
 <div class="full"><h2><span class="n">1</span>The core terms</h2>
@@ -32,7 +33,7 @@
 <div><b>Token</b>The unit models read, write and bill by, roughly three-quarters of a word. Input and output both count.</div>
 <div><b>Context window</b>Everything the model can see at once: rules, chat, files, tool results. When it fills, old material gets summarized.</div>
 <div><b>Prompt · system prompt</b>Your message · the standing instructions the harness sets before you type a word.</div>
-<div><b>Harness</b>The program that runs the model with tools and a loop: Claude Code, Codex, Copilot, Cursor.</div>
+<div><b>Harness</b>The program that runs the model with tools and a loop: Claude Code, Codex, OpenCode, Copilot, Cursor.</div>
 <div><b>Agent</b>A model running in a loop with tools, working toward a goal over many steps without you typing each one.</div>
 <div><b>Tool call</b>The model asks the harness to do something (read a file, run a query) and gets the result back as text.</div>
 <div><b>Hallucination</b>Fluent, confident and wrong. An invented column, function or fact. The reason Verify exists.</div>
@@ -45,8 +46,8 @@
 <div><b>Subagent</b>A helper the main agent starts with a fresh context for a side task. It returns a summary, not its whole transcript.</div>
 <div><b>Hook</b>A script the harness runs at set moments, like after every edit. A rule the model can't forget, because it isn't the model's job.</div>
 <div><b>Compaction</b>Summarizing a long session to free up context. It keeps you going, but details can fall out of the summary.</div>
-<div><b>Permission mode</b>What the agent may do without asking: read only, edit files, run commands. Start narrow and widen as trust grows.</div>
-<div><b>Sandbox</b>An isolated machine or container where the agent's commands can't reach what they shouldn't.</div>
+<div><b>Permissions · sandbox</b>What the agent may do without asking, and an isolated machine its commands can't escape. Start narrow; widen as trust grows.</div>
+<div><b>AI gateway</b>A proxy between your tools and every provider: one set of keys, routing, budgets, logs and guardrails. TrueFoundry, LiteLLM, Portkey.</div>
 </div></div>
 <div class="full panel dark" style="display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));gap:12px;align-items:start;font-size:8.4pt"><h2 style="margin:0">Rules of<br>the road</h2>
 <div><h3 style="margin:0">Plan first</h3>Have it write the plan before it writes code.</div>
@@ -55,5 +56,5 @@
 <div><h3 style="margin:0">Data stays put</h3>Have it write queries. Don't paste tables into the chat.</div>
 <div><h3 style="margin:0">Read the diff</h3>Every change, before it's committed. You own it.</div></div>
 </main>
-<footer><span>Product names change monthly. The concepts on this sheet have held steady across all of them.</span><span>Signal Sheets · v0.1</span></footer>
+<footer><span>Product names change monthly. The concepts on this sheet have held steady across all of them.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
 </div></body></html>
