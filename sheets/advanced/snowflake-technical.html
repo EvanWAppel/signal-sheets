@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Snowflake — Technical edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><b class="adv">Advanced</b><span>Signal Sheets · Data platforms · Snowflake</span></div>
+<h1>Snowflake: <em>pay by the minute</em></h1>
+<p class="dek">Picture a library: one shared stack of books, as many reading rooms as you like. Books are storage, rooms are virtual warehouses, and a room costs money only while its lights are on.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="two">
+<section class="stack">
+<div class="panel"><h2>Three layers</h2>
+<svg viewBox="0 0 360 128" width="100%" role="img" aria-label="Cloud services on top, virtual warehouses in the middle, shared storage at the bottom">
+<g font-family="Inter" font-size="10">
+<rect x="0" y="0" width="360" height="30" rx="6" fill="#22252A"/>
+<text x="10" y="19" fill="#fff" font-weight="700">Cloud services</text><text x="128" y="19" fill="#c3c9d4">logins, query planning, metadata, cache</text>
+<g fill="#2D6CDF"><rect x="0" y="40" width="84" height="40" rx="6"/><rect x="92" y="40" width="84" height="40" rx="6"/><rect x="184" y="40" width="84" height="40" rx="6"/><rect x="276" y="40" width="84" height="40" rx="6"/></g>
+<g fill="#fff" text-anchor="middle" font-weight="700"><text x="42" y="58">ANALYST_WH</text><text x="134" y="58">BI_WH</text><text x="226" y="58">ETL_WH</text><text x="318" y="58">DS_WH</text></g>
+<g fill="#dbe6fb" text-anchor="middle" font-size="9"><text x="42" y="72">XS, on</text><text x="134" y="72">S, on</text><text x="226" y="72">M, suspended</text><text x="318" y="72">L, suspended</text></g>
+<rect x="0" y="90" width="360" height="36" rx="6" fill="#EEF1F5" stroke="#22252A"/>
+<text x="10" y="112" fill="#22252A" font-weight="700">Storage</text><text x="66" y="112" fill="#5b6270">compressed columnar micro-partitions, shared by all</text>
+</g></svg>
+<p style="margin-top:4px">Warehouses never fight over data, and they're billed per second while running (one-minute minimum). Each size up doubles the credits per hour.</p></div>
+<div><h2><span class="n">1</span>Set your context</h2>
+<pre><span class="k">USE ROLE</span> analyst;
+<span class="k">USE WAREHOUSE</span> analyst_wh;
+<span class="k">USE SCHEMA</span> analytics.payments;   <span class="c">-- database.schema</span></pre>
+<p>Most "does not exist" errors are really the wrong role or schema.</p></div>
+<div><h2><span class="n">2</span>Dialect worth knowing</h2>
+<pre><span class="c">-- Latest row per account, no subquery</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> payments
+<span class="k">QUALIFY ROW_NUMBER() OVER</span> (
+    <span class="k">PARTITION BY</span> acct_id <span class="k">ORDER BY</span> paid_at <span class="k">DESC</span>) = 1;
+<span class="c">-- Semi-structured JSON lives in VARIANT columns</span>
+<span class="k">SELECT</span> e.raw:customer.id::STRING <span class="k">AS</span> cust_id,
+       i.value:sku::STRING          <span class="k">AS</span> sku
+<span class="k">FROM</span> events e,
+     <span class="k">LATERAL FLATTEN</span>(input =&gt; e.raw:items) i;</pre></div>
+<div><h2><span class="n">3</span>Undo buttons</h2>
+<pre><span class="k">SELECT</span> * <span class="k">FROM</span> payments <span class="k">AT</span>(OFFSET =&gt; -3600); <span class="c">-- 1h ago</span>
+<span class="k">UNDROP TABLE</span> payments;
+<span class="k">CREATE TABLE</span> payments_dev <span class="k">CLONE</span> payments;</pre>
+<p><b>Time Travel</b> keeps old versions (a day by default, up to 90 on Enterprise). A <b>zero-copy clone</b> is free until you change it: test on a clone, not production.</p></div>
+<div><h2><span class="n">4</span>Load a file</h2>
+<pre><span class="k">PUT</span> file://payments.csv @~;       <span class="c">-- your user stage</span>
+<span class="k">COPY INTO</span> payments <span class="k">FROM</span> @~
+  FILE_FORMAT = (TYPE = CSV SKIP_HEADER = 1);</pre></div>
+</section>
+<section class="stack">
+<div><h2>From Python</h2>
+<pre><span class="k">import</span> snowflake.connector <span class="k">as</span> sf
+conn = sf.connect(connection_name=<span class="c">"analyst"</span>)
+sql = <span class="c">"SELECT * FROM payments WHERE id = %s"</span>
+cur = conn.cursor().execute(sql, (acct,))
+df = cur.fetch_pandas_all()</pre>
+<p>Keep credentials in <code>~/.snowflake/connections.toml</code> or SSO, never in code. For DataFrame-style work that runs <i>inside</i> Snowflake, use <b>Snowpark</b>: it's lazy, so nothing moves until you call <code>.collect()</code> or <code>.to_pandas()</code>.</p></div>
+<div class="panel"><h2>Keep the bill small</h2>
+<table class="tight"><tr><td style="width:38%">Auto-suspend: 60s</td><td>Lights off after a minute idle</td></tr>
+<tr><td>Start at XS</td><td>Size up when the profile says so</td></tr>
+<tr><td>Result cache</td><td>Same query, same data: free, 24h</td></tr>
+<tr><td>Filter on dates</td><td>Skips whole micro-partitions</td></tr>
+<tr><td>No <code>SELECT *</code></td><td>Columnar: reads only what you name</td></tr>
+<tr><td>Resource monitors</td><td>Hard credit caps, set by admins</td></tr></table>
+<p class="note">Read the <b>Query Profile</b> before resizing. "Bytes spilled to remote storage" means the warehouse is too small.</p></div>
+<div><h2>AI functions in SQL</h2>
+<pre><span class="k">SELECT</span> ticket_id,
+  <span class="k">AI_CLASSIFY</span>(body,
+    [<span class="c">'billing'</span>, <span class="c">'fraud'</span>, <span class="c">'other'</span>]):labels[0]
+    <span class="k">AS</span> topic
+<span class="k">FROM</span> support_tickets;</pre>
+<p><b>Cortex AI</b> functions such as <code>AI_COMPLETE</code>, <code>AI_CLASSIFY</code> and <code>AI_FILTER</code> run models next to the data. They bill per token, so test on a <code>LIMIT 100</code> first.</p></div>
+<div><h2>Glossary</h2>
+<table class="tight"><tr><td style="width:34%"><b>Credit</b></td><td>The unit of compute billing</td></tr>
+<tr><td><b>Stage</b></td><td>A landing zone for files to load</td></tr>
+<tr><td><b>Dynamic table</b></td><td>A query Snowflake keeps refreshed</td></tr>
+<tr><td><b>Task / stream</b></td><td>Scheduled SQL / a table's change log</td></tr>
+<tr><td><b>Masking policy</b></td><td>Hides a column's values by role</td></tr></table></div>
+</section>
+</main>
+<footer><span>Feature names, editions and limits change. Check docs.snowflake.com for your account's edition.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

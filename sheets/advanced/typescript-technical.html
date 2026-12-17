@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>TypeScript — Technical edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><b class="adv">Advanced</b><span>Signal Sheets · Beyond Python · TypeScript</span></div>
+<h1>TypeScript: <em>JS with a seatbelt</em></h1>
+<p class="dek">JavaScript runs in every browser and forgives almost anything, which is the problem. TypeScript adds types checked before the code runs, then compiles back to plain JavaScript.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="two">
+<section class="stack">
+<div><h2><span class="n">1</span>Start a project</h2>
+<pre>npm init -y
+npm install --save-dev typescript @types/node
+npx tsc --init          <span class="c"># writes tsconfig.json</span>
+npx tsc --noEmit        <span class="c"># type check only</span>
+node src/main.ts        <span class="c"># Node 22.18+ runs .ts</span></pre>
+<p>Keep <code>"strict": true</code> in <code>tsconfig.json</code>. It's on by default for a reason. <b>Bun</b> and <b>Deno</b> also run TypeScript with no setup.</p></div>
+<div><h2><span class="n">2</span>The language in one screen</h2>
+<pre><span class="k">type</span> Status = <span class="c">"POSTED"</span> | <span class="c">"REVERSED"</span>;    <span class="c">// a union</span>
+
+<span class="k">interface</span> Payment {
+  acctId: string;
+  amount: number;              <span class="c">// one type for all</span>
+  status: Status;
+  memo?: string;               <span class="c">// optional</span>
+}
+
+<span class="k">const</span> posted = (ps: Payment[]): number =&gt;
+  ps.filter(p =&gt; p.status === <span class="c">"POSTED"</span>)
+    .reduce((sum, p) =&gt; sum + p.amount, 0);
+
+<span class="k">function</span> first&lt;T&gt;(xs: T[]): T | undefined {
+  <span class="k">return</span> xs[0];                <span class="c">// generics</span>
+}
+
+<span class="k">async function</span> load(url: string): Promise&lt;Payment[]&gt; {
+  <span class="k">const</span> res = <span class="k">await</span> fetch(url);
+  <span class="k">if</span> (!res.ok) <span class="k">throw new</span> Error(`HTTP ${res.status}`);
+  <span class="k">return</span> res.json();
+}</pre></div>
+<div><h2><span class="n">3</span>Narrowing: the checker follows your ifs</h2>
+<pre><span class="k">const</span> p = first(payments);
+console.log(p.memo);   <span class="c">// error: maybe undefined</span>
+<span class="k">if</span> (p) console.log(p.memo ?? <span class="c">"(none)"</span>); <span class="c">// fine</span></pre>
+<p>Inside the <code>if</code>, the checker knows <code>p</code> exists. The same works for <code>typeof x === "string"</code> and for checking a union's <code>status</code> field.</p></div>
+</section>
+<section class="stack">
+<div><h2>From Python</h2>
+<table class="code tight"><tr><th>TypeScript</th><th>Python</th></tr>
+<tr><td>const / let</td><td>a name you won't / will reassign</td></tr>
+<tr><td>x === y</td><td><code>x == y</code>. Never use <code>==</code> in TS.</td></tr>
+<tr><td>null, undefined</td><td><code>None</code>, twice over</td></tr>
+<tr><td>a ?? b</td><td><code>b if a is None else a</code></td></tr>
+<tr><td>a?.b</td><td><code>a.b if a else None</code></td></tr>
+<tr><td>xs.map(f)</td><td><code>[f(x) for x in xs]</code></td></tr>
+<tr><td>for (const x of xs)</td><td><code>for x in xs</code>; TS <code>in</code> gives keys</td></tr>
+<tr><td>try {} catch (e) {}</td><td><code>try:</code> / <code>except:</code></td></tr>
+<tr><td>`Hi ${name}`</td><td><code>f"Hi {name}"</code></td></tr>
+<tr><td>Record&lt;K, V&gt;</td><td><code>dict[K, V]</code></td></tr>
+<tr><td>interface</td><td><code>TypedDict</code> or <code>Protocol</code></td></tr>
+<tr><td>npm, package.json</td><td><code>uv</code>, <code>pyproject.toml</code></td></tr></table></div>
+<div class="panel"><h2>Where analysts meet it</h2>
+<ul><li>Dashboards and data apps (React, Svelte, Observable)</li><li>Charts with D3, Vega-Lite or ECharts</li><li>MCP servers and agent tools</li><li>VS Code extensions and Office add-ins</li><li>Serverless functions on AWS Lambda or Cloudflare</li></ul></div>
+<div><h2>Traps</h2>
+<ul class="dont"><li><b>Types vanish at run time.</b> Like Python hints, they don't check API data. Validate it with <b>Zod</b>.</li><li><b><code>any</code> turns the checker off.</b> Use <code>unknown</code> and narrow it.</li><li><b>Every number is a float.</b> Money in cents, or use a decimal library.</li><li><b>Dates are painful.</b> Prefer ISO strings and a library.</li></ul></div>
+<div class="panel dark"><h2>Toolbelt</h2>
+<table class="tight" style="color:#e8ecf2"><tr><td style="width:36%"><b>Format, lint</b></td><td>Prettier, ESLint or Biome</td></tr>
+<tr><td><b>Test</b></td><td>Vitest</td></tr>
+<tr><td><b>Validate</b></td><td>Zod</td></tr>
+<tr><td><b>Data</b></td><td>Arquero, DuckDB-Wasm</td></tr></table></div>
+</section>
+</main>
+<footer><span>TypeScript is a superset of JavaScript: any valid JavaScript file is already valid TypeScript.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

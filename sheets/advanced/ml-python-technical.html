@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Machine learning with Python — Technical edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><b class="adv">Advanced</b><span>Signal Sheets · Machine learning · Python and scikit-learn</span></div>
+<h1>Machine learning, <em>done honestly</em></h1>
+<p class="dek">A model is a student cramming from past exams. The danger isn't that it learns too little but that it memorizes the answer key. Every habit here keeps the final exam sealed.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="two">
+<div class="full phases">
+<div><b>Frame</b><i>One target</i><span>What, for whom, at what moment?</span></div>
+<div><b>Split</b><i>Seal the test set</i><span>By time when time matters</span></div>
+<div><b>Baseline</b><i>The bar to beat</i><span>Last value, mean, a rule</span></div>
+<div><b>Pipeline</b><i>Prep + model</i><span>One object, fit on train only</span></div>
+<div><b>Validate</b><i>Cross-validate</i><span>Tune here, on train folds</span></div>
+<div><b>Test</b><i>Once</i><span>Open the sealed exam</span></div>
+<div class="end"><b>Monitor</b><i>In production</i><span>Watch for drift</span></div>
+</div>
+<section class="stack">
+<div><h2><span class="n">1</span>Split first, before you look</h2>
+<pre><span class="k">from</span> sklearn.model_selection <span class="k">import</span> train_test_split
+X, y = df.drop(columns=<span class="c">"defaulted"</span>), df[<span class="c">"defaulted"</span>]
+X_tr, X_te, y_tr, y_te = train_test_split(
+    X, y, test_size=0.2, stratify=y, random_state=42)</pre>
+<p><code>stratify</code> keeps the rare class's share equal in both halves. Predicting the future? Split by date instead.</p></div>
+<div><h2><span class="n">2</span>Put every step in one pipeline</h2>
+<pre><span class="k">from</span> sklearn.pipeline <span class="k">import</span> make_pipeline
+<span class="k">from</span> sklearn.compose <span class="k">import</span> make_column_transformer
+<span class="k">from</span> sklearn.preprocessing <span class="k">import</span> OneHotEncoder
+<span class="k">from</span> sklearn.ensemble <span class="k">import</span> (
+    HistGradientBoostingClassifier <span class="k">as</span> HGB)
+onehot = OneHotEncoder(handle_unknown=<span class="c">"ignore"</span>)
+prep = make_column_transformer(
+    (onehot, [<span class="c">"state"</span>, <span class="c">"tier"</span>]),
+    remainder=<span class="c">"passthrough"</span>)
+model = make_pipeline(prep, HGB())</pre>
+<p>Encoders and scalers learn from data. In a pipeline, they learn from training rows only.</p></div>
+<div><h2><span class="n">3</span>Validate, then test once</h2>
+<pre><span class="k">from</span> sklearn.model_selection <span class="k">import</span> cross_val_score
+scores = cross_val_score(model, X_tr, y_tr, cv=5,
+                         scoring=<span class="c">"average_precision"</span>)
+print(scores.mean(), scores.std())   <span class="c"># mean and spread</span>
+model.fit(X_tr, y_tr)
+model.score(X_te, y_te)              <span class="c"># the sealed exam</span></pre>
+<p>Tune on the training folds. Open the test set once. Peek and tune again, and it stops being a test.</p></div>
+<div><h2><span class="n">4</span>Read the mistakes, not just the score</h2>
+<pre><span class="k">from</span> sklearn.metrics <span class="k">import</span> classification_report
+preds = model.predict(X_te)
+print(classification_report(y_te, preds))</pre>
+<p>Then read twenty rows it got wrong. The pattern there is your next feature.</p></div>
+</section>
+<section class="stack">
+<div class="panel"><h2>Leakage: the silent killer</h2>
+<p>Leakage is any path for the answer to reach the model in training. The tell: a score too good to be true.</p>
+<ul class="dont"><li>A feature recorded <b>after</b> the outcome (a collections flag predicting default)</li><li>Scaling or imputing on all rows before the split</li><li>The same customer in both train and test</li><li>A random split on data that changes over time</li></ul></div>
+<div><h2>Pick the metric before the model</h2>
+<table class="tight"><tr><th>Problem</th><th>Use</th></tr>
+<tr><td>Balanced classes</td><td>Accuracy, ROC AUC</td></tr>
+<tr><td>Rare events (fraud)</td><td>Precision, recall, PR AUC</td></tr>
+<tr><td>Ranking for review</td><td>Precision at the top <i>k</i></td></tr>
+<tr><td>Predicting amounts</td><td>MAE; RMSE punishes big misses</td></tr>
+</table>
+<p class="note">With 1% fraud, "never fraud" is 99% accurate and worthless.</p></div>
+<div><h2>The library map</h2>
+<table class="tight"><tr><td style="width:40%"><b>pandas, Polars</b></td><td>Load and shape the data</td></tr>
+<tr><td><b>scikit-learn</b></td><td>Pipelines, models, metrics. Start here.</td></tr>
+<tr><td><b>XGBoost, LightGBM</b></td><td>Boosted trees for tables</td></tr>
+<tr><td><b>statsmodels</b></td><td>Inference: coefficients, p-values</td></tr>
+<tr><td><b>SHAP</b></td><td>Explain individual predictions</td></tr>
+<tr><td><b>PyTorch</b></td><td>Deep learning: text, images</td></tr>
+<tr><td><b>MLflow</b></td><td>Track runs, version models</td></tr></table></div>
+<div class="panel dark"><h2>Habits</h2>
+<ul class="do" style="color:#e8ecf2"><li>Beat a dumb baseline before celebrating</li><li>Set <code>random_state</code> so runs repeat</li><li>Save the pipeline, not just the model</li><li>List what the model must never see</li></ul></div>
+</section>
+</main>
+<footer><span>On tabular data, gradient-boosted trees usually beat neural networks. Start there.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

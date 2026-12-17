@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Programming languages compared — Technical edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><b class="adv">Advanced</b><span>Signal Sheets · Beyond Python · Languages compared</span></div>
+<h1>Languages: <em>tools, not tribes</em></h1>
+<p class="dek">A carpenter doesn't argue hammer versus saw. Each language was built for a job and is clumsy outside it. Learn the job and you'll know when to reach for it.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="even">
+<div class="full"><table class="cmp"><tr><th style="width:13%">Language</th><th style="width:33%">Best at</th><th style="width:27%">Bad at</th><th style="width:11%">Typing</th><th>Runs as</th></tr>
+<tr><th colspan="5">Data and analysis</th></tr>
+<tr><td>Python</td><td>Analysis, ML, automation, glue</td><td>Raw speed in loops; mobile apps</td><td>Dynamic*</td><td>Interpreted</td></tr>
+<tr><td>SQL</td><td>Questions of tables, at any scale</td><td>Anything that isn't a set of rows</td><td>Schema</td><td>The database</td></tr>
+<tr><td>R</td><td>Statistics, research methods, ggplot2</td><td>General software, services</td><td>Dynamic</td><td>Interpreted</td></tr>
+<tr><td>Julia</td><td>Numerical computing at near-C speed</td><td>Small ecosystem; slow first run</td><td>Dynamic*</td><td>JIT compiled</td></tr>
+<tr><th colspan="5">Web and apps</th></tr>
+<tr><td>JavaScript</td><td>The only language every browser runs</td><td>Surprises: <code>"2" + 2</code> is <code>"22"</code></td><td>Dynamic</td><td>JIT (V8)</td></tr>
+<tr><td>TypeScript</td><td>JavaScript at team scale</td><td>Types vanish at run time</td><td>Static*</td><td>Compiled to JS</td></tr>
+<tr><td>Swift</td><td>iPhone, iPad and Mac apps</td><td>Anything off Apple platforms</td><td>Static</td><td>Native</td></tr>
+<tr><td>Kotlin</td><td>Android; modern JVM services</td><td>Tiny scripts; slow builds</td><td>Static</td><td>JVM, native</td></tr>
+<tr><th colspan="5">Enterprise and systems</th></tr>
+<tr><td>Java</td><td>Big back ends, Spark and Kafka</td><td>Ceremony; quick scripts</td><td>Static</td><td>JVM bytecode</td></tr>
+<tr><td>Scala</td><td>Spark's native tongue; functional JVM</td><td>Steep curve; shrinking community</td><td>Static</td><td>JVM bytecode</td></tr>
+<tr><td>C#</td><td>Windows and .NET shops, Unity games</td><td>Less common in data science</td><td>Static</td><td>.NET runtime</td></tr>
+<tr><td>Go</td><td>Network services, CLIs, cloud tools</td><td>Data science; abstractions</td><td>Static</td><td>Native binary</td></tr>
+<tr><td>Rust</td><td>Fast and memory-safe: engines, CLIs</td><td>Learning curve; prototypes</td><td>Static</td><td>Native binary</td></tr>
+<tr><td>C / C++</td><td>Operating systems, every fast library</td><td>Memory safety; developer time</td><td>Static</td><td>Native binary</td></tr>
+<tr><th colspan="5">Glue</th></tr>
+<tr><td>Bash, PowerShell</td><td>Gluing commands, quick automation</td><td>Anything past about 100 lines</td><td>Strings</td><td>Interpreted</td></tr></table></div>
+<section class="stack">
+<div class="panel"><h2>Four axes that explain the table</h2>
+<table class="tight"><tr><td style="width:30%"><b>Compiled or interpreted</b></td><td>Compiled turns code into machine instructions ahead of time: fast to run, slower to iterate. Interpreted runs line by line: quick to try, slower to run.</td></tr>
+<tr><td><b>Static or dynamic types</b></td><td>Static checks types before it runs, catching bugs early. Dynamic checks as it goes, so it's quicker to write and riskier to change.</td></tr>
+<tr><td><b>Memory</b></td><td>A garbage collector cleans up for you (Python, Java, Go). Rust proves cleanup at compile time. C makes you do it yourself.</td></tr>
+<tr><td><b>Ecosystem</b></td><td>Libraries, hiring pool and answers online. Often the deciding factor.</td></tr></table></div>
+</section>
+<section class="stack">
+<div><h2>Choosing, honestly</h2>
+<ol><li><b>Use what the platform demands.</b> Browser: JS or TS. iPhone: Swift. Warehouse: SQL.</li><li><b>Use what the team can maintain.</b> The best language nobody else reads is the wrong one.</li><li><b>Go faster only when you've measured.</b> Profile the Python first. The slow part is usually I/O or a loop that should be vectorized.</li><li><b>Mix them.</b> SQL to filter, Python to model, a little Bash to schedule it. That's normal.</li><li><b>Let the agent translate, then verify.</b> AI is good at porting code between languages. Tests prove the port is right.</li></ol></div>
+<div class="panel dark"><h2>For a Python analyst, next steps</h2>
+<ul class="do" style="color:#e8ecf2"><li><b>SQL</b> deeper: you'll use it daily</li><li><b>TypeScript</b> for dashboards and web tools</li><li><b>Rust</b> to see what's under Polars and uv</li><li><b>Java or Kotlin</b> if your stack runs on the JVM</li></ul></div>
+</section>
+</main>
+<footer><span>* Gradual: Python hints, Julia annotations and TypeScript types are optional. Generalizations, not laws.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

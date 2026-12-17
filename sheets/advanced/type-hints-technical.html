@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Python type hints — Technical edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><b class="adv">Advanced</b><span>Signal Sheets · Craft · Type hints in Python</span></div>
+<h1>Type hints: <em>labels on the wires</em></h1>
+<p class="dek">An electrician labels every wire so the next person doesn't have to trace it by touch. Type hints do the same for data: they say what goes in and what comes out, and a type checker reads them and finds the bug before you run anything.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="two">
+<section class="stack">
+<div><h2><span class="n">1</span>The bug a hint catches</h2>
+<pre><span class="k">def</span> find_account(accounts: dict[str, Account],
+                 acct_id: str) -&gt; Account | <span class="k">None</span>:
+    <span class="k">return</span> accounts.get(acct_id)
+
+acct = find_account(accounts, <span class="c">"A-1042"</span>)
+print(acct.balance)
+<span class="c"># checker: "None" has no attribute "balance"</span></pre>
+<p>Without hints this runs for months, until an ID goes missing and the job dies at 2 a.m. With hints, the checker flags it as you save.</p>
+<pre><span class="k">if</span> acct <span class="k">is</span> <span class="k">None</span>:
+    <span class="k">raise</span> KeyError(acct_id)
+print(acct.balance)       <span class="c"># now proven safe</span></pre></div>
+<div><h2><span class="n">2</span>The syntax you'll use daily</h2>
+<pre>count: int = 0
+names: list[str] = []
+totals: dict[str, float] = {}
+maybe: str | <span class="k">None</span> = <span class="k">None</span>        <span class="c"># Python 3.10+</span>
+
+<span class="k">from</span> typing <span class="k">import</span> Literal
+Grade = Literal[<span class="c">"A"</span>, <span class="c">"B"</span>, <span class="c">"C"</span>]  <span class="c"># only these</span>
+
+<span class="k">from</span> dataclasses <span class="k">import</span> dataclass
+<span class="k">@dataclass</span>(frozen=<span class="k">True</span>)
+<span class="k">class</span> Account:
+    acct_id: str
+    balance: float
+    credit_limit: float
+
+<span class="k">def</span> first[T](items: list[T]) -&gt; T:  <span class="c"># generic, 3.12+</span>
+    <span class="k">return</span> items[0]</pre></div>
+<div><h2><span class="n">3</span>Run a checker</h2>
+<pre>uv add --dev mypy        <span class="c"># the original checker</span>
+uv run mypy src/
+uvx ty check             <span class="c"># Astral's fast newcomer</span></pre>
+<p>Pyright powers VS Code's Pylance, so you already see its warnings as squiggles. Pick one checker for the project and run it in CI.</p>
+<p class="note">Meta's <b>Pyrefly</b> is another fast option. All of them read the same hints, so switching later is cheap.</p></div>
+</section>
+<section class="stack">
+<div class="panel"><h2>Why bother, in four lines</h2>
+<table class="tight"><tr><td style="width:30%"><b>Bugs, early</b></td><td>Whole classes of error caught at save time, not run time</td></tr>
+<tr><td><b>Docs that can't rot</b></td><td>The signature says what it takes. The checker keeps it honest.</td></tr>
+<tr><td><b>Better tools</b></td><td>Autocomplete, go-to-definition and safe renames all lean on types</td></tr>
+<tr><td><b>Better agents</b></td><td>An agent reads hints as a spec, and the checker is a free Verify step in REVL</td></tr></table></div>
+<div><h2>What hints are not</h2>
+<p>Python ignores hints at run time. <code>def f(x: int)</code> will happily accept <code>"seven"</code>. Hints are a promise the checker audits, not a guard at the door. At the edges, where data comes in from files, APIs and users, validate it for real:</p>
+<pre><span class="k">from</span> pydantic <span class="k">import</span> BaseModel
+
+<span class="k">class</span> Payment(BaseModel):
+    acct_id: str
+    amount: float   <span class="c"># "12.50" -&gt; 12.5</span>
+
+<span class="c"># raises ValidationError on bad data</span>
+Payment.model_validate(row)</pre>
+<p class="note">For DataFrames, <b>pandera</b> checks column names, types and value ranges the same way.</p></div>
+<div><h2>Adopt it gradually</h2>
+<ol><li>Hint every <b>new</b> function's arguments and return.</li><li>Run the checker in CI, failing on new errors only.</li><li>Add hints to old code when you touch it.</li><li>Turn on <code>strict</code> for new modules once the team is used to it.</li></ol></div>
+<div class="panel dark"><h2>Rules of thumb</h2>
+<ul class="do" style="color:#e8ecf2"><li>Accept broad types, return specific ones</li><li><code>X | None</code> means you must check for <code>None</code></li><li>Avoid <code>Any</code>. It switches the checker off.</li></ul></div>
+</section>
+</main>
+<footer><span>Hints need Python 3.5+. The <code>X | None</code> syntax needs 3.10+, and the <code>[T]</code> generic syntax needs 3.12+.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

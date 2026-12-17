@@ -3,12 +3,14 @@
 # duplex sets (technical front, executive back), one combined PDF and the
 # technical and executive reader packages.
 set -euo pipefail
-cd "$(dirname "$0")"; mkdir -p pdf/duplex
-for f in sheets/*.html; do
-  n=$(basename "$f" .html)
+cd "$(dirname "$0")"; mkdir -p pdf/duplex pdf/advanced
+render() {  # render <html> <pdf>
   google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
-    --virtual-time-budget=8000 --print-to-pdf="pdf/$n.pdf" "file://$PWD/$f" 2>/dev/null
-done
+    --virtual-time-budget=8000 --print-to-pdf="$2" "file://$PWD/$1" 2>/dev/null
+}
+for f in sheets/*.html; do render "$f" "pdf/$(basename "$f" .html).pdf"; done
+# The advanced category lives in its own folders.
+for f in sheets/advanced/*.html; do render "$f" "pdf/advanced/$(basename "$f" .html).pdf"; done
 # Needs pypdf: `uv run --with pypdf ./build.sh` or `pip install pypdf`.
 python3 - <<'PY'
 from pathlib import Path
@@ -20,16 +22,17 @@ def merge(parts, out):
         w.append(str(p))
     w.write(str(out))
 # Duplex: technical one-pager on the front, executive on the back.
-for tech in sorted(pdf.glob("*-technical.pdf")):
-    topic = tech.name.removesuffix("-technical.pdf")
-    execv = pdf / f"{topic}-executive.pdf"
-    if execv.exists():
-        merge([tech, execv], pdf / "duplex" / f"{topic}-duplex.pdf")
+adv = pdf / "advanced"
+for folder in (pdf, adv):
+    for tech in sorted(folder.glob("*-technical.pdf")):
+        topic = tech.name.removesuffix("-technical.pdf")
+        execv = folder / f"{topic}-executive.pdf"
+        if execv.exists():
+            merge([tech, execv], pdf / "duplex" / f"{topic}-duplex.pdf")
 # Everything, in reading order.
 order = ["revl", "git", "python", "sql", "agentic", "agile", "sdlc"]
 parts = [pdf / f"{t}-{e}.pdf" for t in order for e in ("technical", "executive")]
 parts += [pdf / f"{t}-technical.pdf" for t in ("regex", "command-line", "agents-md", "notebooks-vs-scripts")]
-merge([p for p in parts if p.exists()], pdf / "signal-sheets-all.pdf")
 
 # Reader packages, ordered like an inverted pyramid: AI first, then how the
 # work moves through a team, then the tools. A blank page is added where
@@ -38,6 +41,8 @@ def package(names, out):
     w = PdfWriter()
     for n in names:
         part = pdf / f"{n}.pdf"
+        if not part.exists():
+            part = adv / f"{n}.pdf"
         pages = len(PdfReader(str(part)).pages)
         if pages == 2 and len(w.pages) % 2 == 1:
             w.add_blank_page(width=612, height=792)
@@ -50,5 +55,17 @@ package(["package-technical-cover", "agentic-technical", "revl-technical-2p",
          "command-line-technical", "regex-technical"], "signal-sheets-technical.pdf")
 package(["package-executive-cover", "agentic-executive", "revl-executive",
          "agile-executive", "sdlc-executive", "git-executive", "python-executive",
-         "sql-executive"], "signal-sheets-executive.pdf")
+         "sql-executive", "coding-practices-executive", "ml-python-executive",
+         "snowflake-executive", "aws-executive", "languages-executive"],
+        "signal-sheets-executive.pdf")
+# Advanced: craft first, then machine learning, data platforms, other languages.
+ADV = ["coding-practices", "type-hints", "data-structures", "ml-python",
+       "feature-selection", "snowflake", "aws", "languages", "typescript",
+       "java", "kotlin", "rust"]
+package(["package-advanced-cover"] + [f"{t}-technical" for t in ADV],
+        "signal-sheets-advanced.pdf")
+# The combined PDF gets the advanced sheets too.
+extra = [adv / f"{t}-{e}.pdf" for t in ADV for e in ("technical", "executive")]
+merge([p for p in parts if p.exists()] + [p for p in extra if p.exists()],
+      pdf / "signal-sheets-all.pdf")
 PY
