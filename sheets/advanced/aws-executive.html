@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>AWS for analytics — Executive edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body class="exec"><div class="page">
+<header>
+<div class="kicker"><b>Executive</b><b class="adv">Advanced</b><span>Signal Sheets · Data platforms · AWS for analytics</span></div>
+<h1>AWS for analytics: <em>a toolbox, not a product</em></h1>
+<p class="dek">AWS rents out building blocks (storage, compute, databases, AI), and nothing arrives assembled. That's the point, and it's why cost and security depend on how your team builds.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="even">
+<div class="full"><h2>The services, by the job they do</h2>
+<table><tr><th style="width:19%">Business need</th><th style="width:24%">AWS service</th><th>In plain terms</th></tr>
+<tr><td><b>Keep data</b></td><td>S3</td><td>Cheap, durable storage for any file: the data lake's floor</td></tr>
+<tr><td><b>Ask questions</b></td><td>Athena, Redshift</td><td>SQL over files (Athena) or a full warehouse (Redshift)</td></tr>
+<tr><td><b>Move and clean</b></td><td>Glue, Step Functions</td><td>Scheduled jobs that load, transform and catalog data</td></tr>
+<tr><td><b>Show results</b></td><td>Quick Sight</td><td>Dashboards and plain-English questions</td></tr>
+<tr><td><b>Predict</b></td><td>SageMaker</td><td>Notebooks, SQL and machine learning in one studio</td></tr>
+<tr><td><b>Generative AI</b></td><td>Bedrock</td><td>Access to leading AI models, with data kept in your account</td></tr>
+<tr><td><b>Control access</b></td><td>IAM, Lake Formation</td><td>Who can see and do what, down to the row and column</td></tr></table></div>
+<div class="panel"><h2>Shared responsibility</h2>
+<svg viewBox="0 0 330 120" width="100%" role="img" aria-label="AWS secures the cloud itself; you secure what you put in it">
+<g font-family="Inter">
+<rect x="0" y="0" width="330" height="54" rx="8" fill="#FF6B5A"/>
+<text x="12" y="22" font-family="Outfit" font-weight="700" font-size="14" fill="#22252A">You: security IN the cloud</text>
+<text x="12" y="42" font-size="11" fill="#22252A">data, access, settings, encryption choices</text>
+<rect x="0" y="64" width="330" height="54" rx="8" fill="#22252A"/>
+<text x="12" y="86" font-family="Outfit" font-weight="700" font-size="14" fill="#fff">AWS: security OF the cloud</text>
+<text x="12" y="106" font-size="11" fill="#c3c9d4">buildings, hardware, network, core services</text>
+</g></svg>
+<p style="margin-top:6px">Most cloud breaches are customer settings, such as a storage bucket left open to the internet.</p></div>
+<div class="panel"><h2>Cost controls worth setting</h2>
+<ul class="do"><li><b>Budgets and alerts</b> on every account, before any work starts.</li><li><b>Tags</b> for owner and project on every resource.</li><li><b>Shut-down rules</b> for idle notebooks and clusters.</li><li><b>Columnar files</b> (Parquet), because Athena bills by data scanned.</li><li><b>A monthly review</b> in Cost Explorer.</li></ul></div>
+<div class="panel"><h2>Policies worth setting</h2>
+<ul class="do"><li>Sign-in through single sign-on, not stored keys</li><li>Least privilege: read-only by default</li><li>Public access blocked on storage by default</li><li>Secrets in Secrets Manager, never in code</li></ul></div>
+<div class="panel"><h2>Risks to watch</h2>
+<ul class="dont"><li><b>Bill shock:</b> pay as you go, pay as you forget</li><li><b>Public buckets:</b> one setting from a data breach</li><li><b>Leaked keys:</b> found and abused within minutes</li><li><b>Sprawl:</b> resources no one owns or remembers</li></ul></div>
+<div class="full"><h2>Four questions for your cloud team</h2>
+<div class="figs" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+<div class="fig"><b>What did we spend?</b>By team, by project, last month?</div>
+<div class="fig"><b>What's public?</b>Is any storage open to the internet?</div>
+<div class="fig"><b>Who has keys?</b>Are long-lived access keys retired?</div>
+<div class="fig"><b>What's running?</b>Is anything on that nobody uses?</div></div></div>
+</main>
+<footer><span>Azure and Google Cloud offer matching services under other names. The principles carry over.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

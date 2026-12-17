@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Data structures — Technical edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><b class="adv">Advanced</b><span>Signal Sheets · Craft · Data structures</span></div>
+<h1>Data structures: <em>the right container</em></h1>
+<p class="dek">A kitchen has a stack of plates, a labeled spice rack and a guest list on the fridge, each shaped for one job. Pick the right one and an hour-long loop becomes a second.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="even">
+<div class="full"><h2>The core four, and their cousins</h2>
+<table class="tight"><tr><th style="width:15%">Structure</th><th style="width:16%">Python</th><th style="width:15%">Kitchen</th><th style="width:16%">Find an item</th><th>Use it when</th></tr>
+<tr><td><b>Array / list</b></td><td><code>[1, 2, 3]</code></td><td>Row of jars</td><td>By position: instant</td><td>Order matters; you walk it start to end</td></tr>
+<tr><td><b>Hash map</b></td><td><code>{"id": row}</code></td><td>Spice rack</td><td>By key: instant</td><td>Lookups by ID or name. The workhorse.</td></tr>
+<tr><td><b>Set</b></td><td><code>{"A", "B"}</code></td><td>Guest list</td><td>Membership: instant</td><td>"Seen it?" checks, de-duping, overlaps</td></tr>
+<tr><td><b>Tuple / record</b></td><td><code>@dataclass</code></td><td>Recipe card</td><td>By field name</td><td>A fixed bundle of fields about one thing</td></tr>
+<tr><td><b>Queue / deque</b></td><td><code>deque()</code></td><td>Ticket rail</td><td>Ends only: instant</td><td>First in, first out: jobs, buffers</td></tr>
+<tr><td><b>Stack</b></td><td><code>list.append/pop</code></td><td>Plate stack</td><td>Top only: instant</td><td>Last in, first out: undo, nested parsing</td></tr>
+<tr><td><b>Heap</b></td><td><code>heapq</code></td><td>Triage desk</td><td>Smallest: instant</td><td>Top-N, priority queues, streaming minimums</td></tr>
+<tr><td><b>Tree</b></td><td>nested dicts, JSON</td><td>Org chart</td><td>Follow the branches</td><td>Hierarchies: categories, folders, JSON</td></tr>
+<tr><td><b>Graph</b></td><td><code>networkx</code></td><td>Subway map</td><td>Follow the edges</td><td>Networks: referrals, transfers, dependencies</td></tr></table></div>
+<section class="stack">
+<div><h2><span class="n">1</span>The one fix that pays most</h2>
+<pre>bad_ids = load_bad_ids()             <span class="c"># 50,000 ids</span>
+<span class="c"># Slow: "in" on a list scans every item</span>
+flagged = [t <span class="k">for</span> t <span class="k">in</span> txns <span class="k">if</span> t.id <span class="k">in</span> bad_ids]
+
+<span class="c"># Fast: a set answers in one step</span>
+bad = set(bad_ids)
+flagged = [t <span class="k">for</span> t <span class="k">in</span> txns <span class="k">if</span> t.id <span class="k">in</span> bad]</pre>
+<p>A million transactions against 50,000 IDs: 50 billion comparisons with a list, a million lookups with a set.</p></div>
+<div><h2><span class="n">2</span>The standard library's power tools</h2>
+<pre><span class="k">from</span> collections <span class="k">import</span> Counter, defaultdict
+<span class="k">import</span> heapq
+Counter(t.merchant <span class="k">for</span> t <span class="k">in</span> txns).most_common(5)
+
+by_acct = defaultdict(list)          <span class="c"># no KeyError</span>
+<span class="k">for</span> t <span class="k">in</span> txns:
+    by_acct[t.acct_id].append(t)
+
+heapq.nlargest(10, txns, key=<span class="k">lambda</span> t: t.amount)</pre></div>
+<div><h2><span class="n">3</span>Graphs find what tables hide</h2>
+<pre><span class="k">import</span> networkx <span class="k">as</span> nx
+G = nx.from_pandas_edgelist(df, <span class="c">"src"</span>, <span class="c">"dst"</span>)
+nx.shortest_path(G, <span class="c">"A-1"</span>, <span class="c">"A-9"</span>)  <span class="c"># the chain</span>
+list(nx.connected_components(G))  <span class="c"># clusters</span></pre>
+<p>Here <code>df</code> holds one row per transfer. A self-join finds one hop. A graph finds chains of any length.</p></div>
+</section>
+<section class="stack">
+<div class="panel"><h2>Big-O, without the math</h2>
+<p>How the work grows as the data grows:</p>
+<table class="tight" style="margin-top:4px"><tr><td style="width:30%"><code>O(1)</code></td><td>Straight to the labeled slot.</td></tr>
+<tr><td><code>O(log n)</code></td><td>Halve it each time, like a phone book.</td></tr>
+<tr><td><code>O(n)</code></td><td>Linear. Read every name in order.</td></tr>
+<tr><td><code>O(n log n)</code></td><td>A good sort. Fine at scale.</td></tr>
+<tr><td><code>O(n²)</code></td><td>A loop inside a loop. The one that hangs.</td></tr></table></div>
+<div><h2>Where DataFrames fit</h2>
+<p>A DataFrame is a set of <b>columnar arrays</b> sharing an index. Whole-column math runs in compiled code. Looping with <code>iterrows()</code> throws that away.</p>
+<pre>df[<span class="c">"util"</span>] = df.balance / df.limit    <span class="c"># fast</span>
+df = df.merge(rates, on=<span class="c">"tier"</span>)     <span class="c"># a hash join</span></pre>
+<p class="note">A merge, like a SQL join, is a dict lookup in disguise.</p></div>
+<div class="panel dark"><h2>Choosing, quickly</h2>
+<ul class="do" style="color:#e8ecf2"><li>Look up by key? <b>dict</b></li><li>Ask "is it in there?" <b>set</b></li><li>Need order or position? <b>list</b></li><li>Fixed fields? <b>dataclass</b></li><li>Top N? <b>heapq</b> · Counting? <b>Counter</b></li><li>Things linked to things? <b>graph</b></li></ul></div>
+</section>
+</main>
+<footer><span>Dicts keep insertion order since Python 3.7. Sets don't promise any order.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

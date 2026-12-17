@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Good coding practices — Technical edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><b class="adv">Advanced</b><span>Signal Sheets · Craft · Good coding practices</span></div>
+<h1>Write code for <em>the next reader</em></h1>
+<p class="dek">Code is read far more often than it's written, usually by you in six months or by an agent with no memory of today. Write it like a recipe card someone else will cook from.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="two">
+<section class="stack">
+<div><h2><span class="n">1</span>Name things for what they mean</h2>
+<pre><span class="c"># Before: a puzzle</span>
+<span class="k">def</span> calc(d, t=0.8):
+    <span class="k">return</span> [x <span class="k">for</span> x <span class="k">in</span> d <span class="k">if</span> x[2] / x[3] &gt; t]
+
+<span class="c"># After: a sentence</span>
+HIGH_UTILIZATION = 0.8
+<span class="k">def</span> over_limit(accounts, cutoff=HIGH_UTILIZATION):
+    <span class="k">return</span> [a <span class="k">for</span> a <span class="k">in</span> accounts
+            <span class="k">if</span> a.balance / a.credit_limit &gt; cutoff]</pre>
+<p>Functions are verbs, variables are nouns, booleans read as questions (<code>is_active</code>, <code>has_balance</code>). A magic number gets a name in capitals.</p></div>
+<div><h2><span class="n">2</span>One function, one job</h2>
+<pre><span class="k">def</span> load(path):  ...   <span class="c"># read: touches the disk</span>
+<span class="k">def</span> clean(df):   ...   <span class="c"># transform: pure</span>
+<span class="k">def</span> summarize(df): ... <span class="c"># compute: pure</span>
+<span class="k">def</span> main():            <span class="c"># wire it up, write it out</span>
+    summarize(clean(load(RAW))).to_parquet(OUT)</pre>
+<p>If you need "and" to describe a function, split it. Keep disk and network at the edges and the logic in pure functions: same input, same output. Those are the easy ones to test.</p></div>
+<div><h2><span class="n">3</span>Fail loud, fail early</h2>
+<pre><span class="k">if</span> df.empty:
+    <span class="k">raise</span> ValueError(f<span class="c">"No payments in {path}"</span>)
+<span class="k">try</span>:
+    rate = float(raw_rate)
+<span class="k">except</span> ValueError:  <span class="c"># catch what you expect</span>
+    log.error(<span class="c">"Bad rate: %r"</span>, raw_rate)
+    <span class="k">raise</span>              <span class="c"># don't swallow it</span></pre>
+<p>Never write a bare <code>except:</code>. An error you hide doesn't go away. It turns up later as a wrong number in a report.</p></div>
+<div><h2><span class="n">4</span>Test the thing that would hurt</h2>
+<pre><span class="c"># tests/test_clean.py · run: uv run pytest</span>
+<span class="k">def</span> test_clean_drops_reversals():
+    raw = pd.DataFrame({
+        <span class="c">"amount"</span>: [100, -100, 50],
+        <span class="c">"status"</span>: [<span class="c">"POSTED"</span>, <span class="c">"REVERSED"</span>, <span class="c">"POSTED"</span>]})
+    <span class="k">assert</span> clean(raw)[<span class="c">"amount"</span>].sum() == 150</pre></div>
+</section>
+<section class="stack">
+<div class="panel"><h2>Principles, in one line each</h2>
+<table class="tight"><tr><td style="width:27%"><b>DRY</b></td><td>Don't repeat yourself. But wait for the third copy before you abstract.</td></tr>
+<tr><td><b>YAGNI</b></td><td>You aren't gonna need it. Build today's requirement, not next year's guess.</td></tr>
+<tr><td><b>KISS</b></td><td>Keep it simple. Clever code is a loan your reviewer pays back.</td></tr>
+<tr><td><b>Small diffs</b></td><td>A 50-line pull request gets a real review. A 2,000-line one gets a rubber stamp.</td></tr></table></div>
+<div><h2>Smells and their fixes</h2>
+<table class="tight"><tr><th>You notice</th><th>Try</th></tr>
+<tr><td>A function longer than a screen</td><td>Extract named helper functions</td></tr>
+<tr><td>Copy-pasted blocks with one change</td><td>A function with a parameter</td></tr>
+<tr><td>Comments explaining <i>what</i></td><td>Better names; keep comments for <i>why</i></td></tr>
+<tr><td>Deep nesting</td><td>Return early with guard clauses</td></tr>
+<tr><td>Flags like <code>mode=3</code></td><td>An <code>Enum</code> or separate functions</td></tr>
+<tr><td>Paths and passwords in code</td><td>A config file and <code>.env</code></td></tr>
+<tr><td>Commented-out code</td><td>Delete it. Git remembers.</td></tr></table></div>
+<div><h2>Let the machines nag</h2>
+<table class="code tight"><tr><th>Command</th><th>Job</th></tr>
+<tr><td>ruff format</td><td>One house style, no debates</td></tr>
+<tr><td>ruff check --fix</td><td>Lint: spell-check for code</td></tr>
+<tr><td>mypy . <span style="font-family:Inter">or</span> ty check</td><td>Type check (see the type hints sheet)</td></tr>
+<tr><td>pytest</td><td>Tests prove it still works</td></tr>
+<tr><td>pre-commit install</td><td>Runs the above before every commit</td></tr></table></div>
+<div class="panel dark"><h2>Before you open a pull request</h2>
+<ul class="do" style="color:#e8ecf2"><li>Formatted, lint-clean and type-checked</li><li>Tests pass, and a new test covers the change</li><li>No secrets, no data files, no stray prints</li><li>You read your own diff, top to bottom</li></ul></div>
+</section>
+</main>
+<footer><span>These rules apply just as much to code an agent writes. Put them in AGENTS.md so it follows them too.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

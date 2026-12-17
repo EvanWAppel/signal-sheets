@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Kotlin — Technical edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><b class="adv">Advanced</b><span>Signal Sheets · Beyond Python · Kotlin</span></div>
+<h1>Kotlin: <em>Java, minus the paperwork</em></h1>
+<p class="dek">Kotlin runs on Java's engine and uses every Java library, but reads closer to Python. Its headline feature: the compiler won't let you forget a value might be missing.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="two">
+<section class="stack">
+<div><h2><span class="n">1</span>Get started</h2>
+<pre>gradle init --type kotlin-application   <span class="c"># a project</span>
+./gradlew run
+./gradlew test</pre>
+<p>IntelliJ IDEA (made by JetBrains, Kotlin's creator) is the natural editor. Kotlin notebooks in IntelliJ, and <code>.main.kts</code> script files, give you a quick place to try things.</p></div>
+<div><h2><span class="n">2</span>The language in one screen</h2>
+<pre><span class="k">enum class</span> Status { POSTED, REVERSED }
+<span class="k">data class</span> Payment(
+    <span class="k">val</span> acct: String,
+    <span class="k">val</span> amount: Double,
+    <span class="k">val</span> status: Status,
+    <span class="k">val</span> memo: String? = <span class="k">null</span>,   <span class="c">// ? means nullable</span>
+)
+
+<span class="k">fun</span> main() {
+    <span class="k">val</span> payments = listOf(
+        Payment(<span class="c">"A-1"</span>, 100.0, Status.POSTED),
+        Payment(<span class="c">"A-1"</span>, -40.0, Status.REVERSED),
+        Payment(<span class="c">"B-7"</span>, 55.0, Status.POSTED, <span class="c">"refund"</span>),
+    )
+    <span class="k">val</span> byAcct = payments
+        .filter { it.status == Status.POSTED }
+        .groupBy({ it.acct }, { it.amount })
+        .mapValues { it.value.sum() }
+    println(byAcct)  <span class="c">// {A-1=100.0, B-7=55.0}</span>
+
+    <span class="k">for</span> (p <span class="k">in</span> payments) {
+        <span class="k">val</span> note = p.memo?.uppercase() ?: <span class="c">"(none)"</span>
+        <span class="k">val</span> size = <span class="k">when</span> {
+            p.amount &lt; 0   -&gt; <span class="c">"credit"</span>
+            p.amount &lt; 100 -&gt; <span class="c">"small"</span>
+            <span class="k">else</span>           -&gt; <span class="c">"large"</span>
+        }
+        println(<span class="c">"${p.acct}: $size, $note"</span>)
+    }
+}</pre></div>
+<div><h2><span class="n">3</span>Extension functions</h2>
+<pre><span class="k">fun</span> Double.asDollars() = <span class="c">"$%,.2f"</span>.format(<span class="k">this</span>)
+1234.5.asDollars()            <span class="c">// "$1,234.50"</span></pre>
+<p>Add a method to a type you don't own, without subclassing it.</p></div>
+</section>
+<section class="stack">
+<div><h2>From Python</h2>
+<table class="code tight"><tr><th>Kotlin</th><th>Python</th></tr>
+<tr><td>val / var</td><td>a name you can't / can reassign</td></tr>
+<tr><td>String?</td><td><code>str | None</code>, enforced</td></tr>
+<tr><td>a?.b</td><td><code>a.b if a else None</code></td></tr>
+<tr><td>a ?: b</td><td><code>a if a is not None else b</code></td></tr>
+<tr><td>data class</td><td><code>@dataclass</code></td></tr>
+<tr><td>{ it * 2 }</td><td><code>lambda x: x * 2</code></td></tr>
+<tr><td>when { }</td><td><code>match</code>, or <code>if/elif</code></td></tr>
+<tr><td>"$name"</td><td><code>f"{name}"</code></td></tr>
+<tr><td>1..10</td><td><code>range(1, 11)</code>: inclusive!</td></tr>
+<tr><td>suspend fun</td><td><code>async def</code></td></tr></table></div>
+<div class="panel"><h2>Where analysts meet it</h2>
+<ul><li><b>Android apps</b>, where Google made it the preferred language</li><li><b>Server code</b> in Spring Boot or Ktor</li><li><b>Gradle build scripts</b> (<code>build.gradle.kts</code>)</li><li><b>Data work</b> with Kotlin DataFrame and Kotlin notebooks</li><li><b>Shared code</b> across Android, iOS and web, with Kotlin Multiplatform</li></ul></div>
+<div><h2>Traps</h2>
+<ul class="dont"><li><b><code>!!</code></b> says "trust me, it's not null" and crashes when it is. Treat each one as a code smell.</li><li><b>Java interop</b> returns "platform types" whose nullability Kotlin can't know. Check them.</li><li><b><code>==</code> vs <code>===</code>:</b> the first compares values, the second identity. Mostly you want <code>==</code>.</li><li><b>Build times</b> grow fast. Let Gradle's cache and daemon do their job.</li></ul></div>
+<div class="panel dark"><h2>Kotlin or Java?</h2>
+<p style="color:#e8ecf2">For a new JVM project, Kotlin is usually the friendlier choice and calls Java libraries freely. In a large Java codebase, match the house language. Both compile to the same bytecode, so they can share a project.</p></div>
+</section>
+</main>
+<footer><span>Kotlin 2.x ships the K2 compiler. Coroutines (<code>kotlinx.coroutines</code>) handle async work.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

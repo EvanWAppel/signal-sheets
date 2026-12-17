@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Snowflake — Executive edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body class="exec"><div class="page">
+<header>
+<div class="kicker"><b>Executive</b><b class="adv">Advanced</b><span>Signal Sheets · Data platforms · Snowflake</span></div>
+<h1>Snowflake: <em>pay for the questions you ask</em></h1>
+<p class="dek">Snowflake bills like a utility. Storing data is cheap and steady. Computing on it is metered by the second, like leaving the lights on. Most budget surprises come from rooms nobody switched off.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="even">
+<div class="full"><svg viewBox="0 0 720 170" width="100%" role="img" aria-label="Teams use separate compute warehouses over one shared copy of the data">
+<g font-family="Inter">
+<rect x="0" y="120" width="720" height="48" rx="10" fill="#22252A"/>
+<text x="360" y="141" text-anchor="middle" font-family="Outfit" font-weight="700" font-size="17" fill="#fff">One governed copy of the data</text>
+<text x="360" y="158" text-anchor="middle" font-size="11.5" fill="#c3c9d4">storage: billed per terabyte per month</text>
+<g fill="#FF6B5A"><rect x="0" y="20" width="160" height="58" rx="8"/><rect x="186" y="20" width="160" height="58" rx="8"/><rect x="372" y="20" width="160" height="58" rx="8"/></g>
+<rect x="560" y="20" width="160" height="58" rx="8" fill="#EEF1F5" stroke="#FF6B5A" stroke-dasharray="4 3" stroke-width="1.5"/>
+<g text-anchor="middle" font-family="Outfit" font-weight="700" font-size="14" fill="#22252A"><text x="80" y="45">Analysts</text><text x="266" y="45">Dashboards</text><text x="452" y="45">Data loads</text><text x="640" y="45">Data science</text></g>
+<g text-anchor="middle" font-size="11" fill="#22252A"><text x="80" y="64">running</text><text x="266" y="64">running</text><text x="452" y="64">runs nightly</text><text x="640" y="64">suspended: $0</text></g>
+<g stroke="#22252A" stroke-width="2"><line x1="80" y1="78" x2="80" y2="118"/><line x1="266" y1="78" x2="266" y2="118"/><line x1="452" y1="78" x2="452" y2="118"/><line x1="640" y1="78" x2="640" y2="118" stroke-dasharray="4 3"/></g>
+<text x="0" y="12" font-size="11.5" font-weight="700" fill="#5b6270">COMPUTE "WAREHOUSES": BILLED PER SECOND WHILE RUNNING</text>
+</g></svg></div>
+<div class="full figs" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+<div class="fig"><b>No fighting</b>Each team gets its own compute, so a heavy data load never slows the CEO's dashboard.</div>
+<div class="fig"><b>No copies</b>Teams and even partner companies share the same data without exporting files.</div>
+<div class="fig"><b>An undo button</b>Time Travel restores dropped or changed tables, for a day by default and longer on higher editions.</div></div>
+<div class="panel"><h2>Controls worth setting</h2>
+<ul class="do"><li><b>Auto-suspend</b> every warehouse after a minute or so idle.</li><li><b>Resource monitors</b> that alert, then stop, at a credit limit.</li><li><b>Start small.</b> Each size up doubles the hourly cost.</li><li><b>Tag spend</b> by team so every credit has an owner.</li><li><b>Roles and masking</b> so sensitive columns show only to those who need them.</li></ul></div>
+<div class="panel"><h2>Risks to watch</h2>
+<ul class="dont"><li><b>Idle compute:</b> a warehouse left running all weekend</li><li><b>Oversizing:</b> a large warehouse for small queries</li><li><b>Runaway queries:</b> no timeout on a bad join</li><li><b>Role sprawl:</b> everyone granted admin "just for now"</li><li><b>AI functions:</b> billed per token, and easy to run over millions of rows</li></ul></div>
+<div class="full"><h2>Four questions for your data team</h2>
+<div class="figs" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+<div class="fig"><b>Who spends?</b>Can we see credits by team and by warehouse?</div>
+<div class="fig"><b>What's idle?</b>Which warehouses run with no one querying?</div>
+<div class="fig"><b>What's capped?</b>Do resource monitors stop runaway spend?</div>
+<div class="fig"><b>Who sees what?</b>Are sensitive columns masked by role?</div></div></div>
+</main>
+<footer><span>Snowflake runs on AWS, Azure and Google Cloud. Pricing depends on edition, region and contract.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

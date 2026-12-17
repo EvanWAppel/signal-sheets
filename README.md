@@ -25,11 +25,30 @@ Technical-only two-pagers, printed front and back:
 | AGENTS.md, explained | `sheets/agents-md-technical.html` |
 | Notebooks vs. scripts for agent-assisted coding | `sheets/notebooks-vs-scripts-technical.html` |
 
+## Advanced
+
+A third category for analysts past the basics. Sheets live in `sheets/advanced/`, render to `pdf/advanced/`, and are collected in `pdf/packages/signal-sheets-advanced.pdf`. Topics marked with an executive edition also get a duplex print and a place in the executive package.
+
+| Topic | Technical | Executive |
+|---|---|---|
+| Good coding practices | `coding-practices-technical.html` | `coding-practices-executive.html` |
+| Why type hints matter in Python | `type-hints-technical.html` | |
+| Data structures | `data-structures-technical.html` | |
+| Machine learning with Python | `ml-python-technical.html` | `ml-python-executive.html` |
+| Feature selection | `feature-selection-technical.html` | |
+| Snowflake | `snowflake-technical.html` | `snowflake-executive.html` |
+| AWS services for data analysts | `aws-technical.html` | `aws-executive.html` |
+| Programming languages compared | `languages-technical.html` | `languages-executive.html` |
+| TypeScript | `typescript-technical.html` | |
+| Java | `java-technical.html` | |
+| Kotlin | `kotlin-technical.html` | |
+| Rust | `rust-technical.html` | |
+
 ## Layout
 
 - `sheets/`: one HTML file per sheet, sized for US Letter, sharing `sheet.css`.
 - `pdf/`: rendered PDFs, ready to print. `pdf/duplex/` pairs each technical sheet with its executive back; `pdf/signal-sheets-all.pdf` has every sheet.
-- `pdf/packages/`: a technical package and an executive package, each with a cover and contents. Both are ordered like an inverted pyramid: AI first, then how work moves through a team, then the tools.
+- `pdf/packages/`: a technical package, an executive package and an advanced package, each with a cover and contents. Both are ordered like an inverted pyramid: AI first, then how work moves through a team, then the tools.
 - `sources/`: source material the sheets draw on, with company-specific details removed.
 - `brand/`: logo drafts.
 

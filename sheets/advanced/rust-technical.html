@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Rust — Technical edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><b class="adv">Advanced</b><span>Signal Sheets · Beyond Python · Rust</span></div>
+<h1>Rust: <em>fast, safe, and strict about it</em></h1>
+<p class="dek">Rust's compiler is a strict librarian: many readers or one writer, never both. Fussy at first, but it's why Rust runs as fast as C without C's crashes.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="two">
+<section class="stack">
+<div><h2><span class="n">1</span>Install and run</h2>
+<pre>curl https://sh.rustup.rs -sSf | sh  <span class="c"># rustup</span>
+cargo new payments &amp;&amp; cd payments
+cargo run      <span class="c"># build and run</span>
+cargo test     <span class="c"># run tests</span>
+cargo clippy   <span class="c"># lint; read its advice</span>
+cargo add csv  <span class="c"># like uv add</span></pre></div>
+<div><h2><span class="n">2</span>The language in one screen</h2>
+<pre><span class="k">#[derive(PartialEq)]</span>
+<span class="k">enum</span> Status { Posted, Reversed }
+<span class="k">struct</span> Payment { acct: String, amt: f64, st: Status }
+
+<span class="k">fn</span> posted_total(ps: &amp;[Payment]) -&gt; f64 {
+    ps.iter()                <span class="c">// borrows</span>
+        .filter(|p| p.st == Status::Posted)
+        .map(|p| p.amt)
+        .sum()               <span class="c">// no ; = returned</span>
+}
+
+<span class="k">fn</span> parse_amount(s: &amp;str) -&gt; Result&lt;f64, String&gt; {
+    s.trim().parse::&lt;f64&gt;()
+        .map_err(|e| format!(<span class="c">"bad {s:?}: {e}"</span>))
+}
+
+<span class="k">fn</span> main() -&gt; Result&lt;(), String&gt; {
+    <span class="k">let</span> amt = parse_amount(<span class="c">" -12.50 "</span>)?;
+    <span class="k">let</span> kind = <span class="k">match</span> amt {
+        x <span class="k">if</span> x &lt; 0.0 =&gt; <span class="c">"credit"</span>,
+        _ =&gt; <span class="c">"debit"</span>,
+    };
+    println!(<span class="c">"{kind}: {amt:.2}"</span>);   <span class="c">// credit: -12.50</span>
+    Ok(())
+}</pre></div>
+<div><h2><span class="n">3</span>Ownership, in three rules</h2>
+<ol><li>Every value has exactly one owner. When the owner goes out of scope, the value is freed. No garbage collector needed.</li><li>You can lend it out: many <code>&amp;</code> readers <i>or</i> one <code>&amp;mut</code> writer at a time.</li><li>A loan can't outlive the owner. The borrow checker proves it at compile time.</li></ol><p>Rust also has no <code>null</code>. A missing value is an <code>Option</code> and a failure is a <code>Result</code>, so the compiler makes you deal with both.</p></div>
+</section>
+<section class="stack">
+<div><h2>From Python</h2>
+<table class="code tight"><tr><th>Rust</th><th>Python</th></tr>
+<tr><td>let / let mut</td><td>a name; opt in to change</td></tr>
+<tr><td>Option&lt;T&gt;</td><td><code>T | None</code>, must be handled</td></tr>
+<tr><td>Result&lt;T, E&gt;</td><td>a return value <i>or</i> an exception</td></tr>
+<tr><td>?</td><td>re-raise if it failed</td></tr>
+<tr><td>match</td><td><code>match</code>, but must cover every case</td></tr>
+<tr><td>Vec&lt;T&gt;</td><td><code>list[T]</code></td></tr>
+<tr><td>HashMap&lt;K, V&gt;</td><td><code>dict[K, V]</code></td></tr>
+<tr><td>struct + impl</td><td>a class: data, then methods</td></tr>
+<tr><td>trait</td><td><code>Protocol</code>: behavior a type promises</td></tr>
+<tr><td>cargo, Cargo.toml</td><td><code>uv</code>, <code>pyproject.toml</code></td></tr></table></div>
+<div class="panel"><h2>You already use Rust</h2>
+<p>Much of the modern Python toolchain is Rust underneath: <b>uv</b>, <b>Ruff</b>, <b>ty</b>, <b>Polars</b> and <b>pydantic-core</b>. That's why they're so fast.</p>
+<p>With <b>PyO3</b> and <b>maturin</b> you can write the one slow function in Rust and import it from Python like any module:</p>
+<pre class="sm">maturin new --bindings pyo3 fastlib
+maturin develop          <span class="c"># build it</span>
+python -c "import fastlib"</pre></div>
+<div><h2>Traps</h2>
+<ul class="dont"><li><b>Borrow-checker fights.</b> <code>.clone()</code> to get unstuck, then learn why.</li><li><b><code>.unwrap()</code></b> crashes on <code>None</code> or <code>Err</code>. Fine in a sketch, a smell in real code.</li><li><b><code>String</code> vs <code>&amp;str</code>:</b> owned text versus borrowed text. Take <code>&amp;str</code> in function arguments.</li><li><b>Slow builds.</b> <code>cargo check</code> is quicker.</li></ul></div>
+<div class="panel dark"><h2>When to reach for it</h2>
+<ul class="do" style="color:#e8ecf2"><li>A hot loop Python can't vectorize</li><li>A fast, single-file command-line tool</li><li>Code that must never crash or leak memory</li></ul></div>
+</section>
+</main>
+<footer><span>Learn from "The Book": doc.rust-lang.org/book. Rust 2024 is the current edition.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

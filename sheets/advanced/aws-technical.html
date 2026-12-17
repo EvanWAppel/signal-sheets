@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>AWS for data analysts — Technical edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><b class="adv">Advanced</b><span>Signal Sheets · Data platforms · AWS for data analysts</span></div>
+<h1>AWS for analysts: <em>the short list</em></h1>
+<p class="dek">AWS has more than two hundred services, the way a hardware store has forty aisles. An analyst needs about a dozen of them, and most days only four: S3, Glue, Athena and IAM.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="two">
+<div class="full panel"><h2>A data lake, end to end</h2>
+<svg viewBox="0 0 720 96" width="100%" role="img" aria-label="Files land in S3, Glue catalogs them, Athena and Redshift query them, Quick Sight and SageMaker consume the results">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22252A"/></marker></defs>
+<g font-family="Outfit" font-weight="700" font-size="13" text-anchor="middle">
+<rect x="0" y="22" width="110" height="46" rx="8" fill="#22252A"/><text x="55" y="44" fill="#fff">S3</text>
+<rect x="150" y="22" width="120" height="46" rx="8" fill="#2D6CDF"/><text x="210" y="44" fill="#fff">Glue Catalog</text>
+<rect x="310" y="0" width="120" height="40" rx="8" fill="#2D6CDF"/><text x="370" y="25" fill="#fff">Athena</text>
+<rect x="310" y="52" width="120" height="40" rx="8" fill="#2D6CDF"/><text x="370" y="77" fill="#fff">Redshift</text>
+<rect x="470" y="0" width="120" height="40" rx="8" fill="#22252A"/><text x="530" y="25" fill="#fff">Quick Sight</text>
+<rect x="470" y="52" width="120" height="40" rx="8" fill="#22252A"/><text x="530" y="77" fill="#fff">SageMaker</text></g>
+<g font-family="Inter" font-size="9.5" fill="#c3c9d4" text-anchor="middle"><text x="55" y="60">files: Parquet, CSV</text><text x="210" y="60">tables over files</text></g>
+<g stroke="#22252A" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M110 45H148"/><path d="M270 40L308 22"/><path d="M270 52L308 70"/><path d="M430 20H468"/><path d="M430 72H468"/><path d="M430 26L468 66"/></g>
+<g font-family="Inter" font-size="10" fill="#22252A"><text x="610" y="18">dashboards</text><text x="610" y="34" fill="#5b6270">reports, Q&amp;A</text><text x="610" y="70">notebooks,</text><text x="610" y="86" fill="#5b6270">models, ML</text></g>
+</svg></div>
+<section class="stack">
+<div><h2>The services that matter</h2>
+<table class="tight"><tr><th style="width:29%">Service</th><th>What it is, in one line</th></tr>
+<tr><th colspan="2">Store</th></tr>
+<tr><td><b>S3</b></td><td>Files in buckets. The floor everything stands on.</td></tr>
+<tr><td><b>Redshift</b></td><td>AWS's data warehouse. Serverless or provisioned.</td></tr>
+<tr><td><b>RDS, Aurora</b></td><td>Managed Postgres and MySQL for apps</td></tr>
+<tr><th colspan="2">Catalog and move</th></tr>
+<tr><td><b>Glue</b></td><td>Data Catalog, crawlers, Spark ETL jobs</td></tr>
+<tr><td><b>Lake Formation</b></td><td>Row- and column-level lake permissions</td></tr>
+<tr><td><b>Step Functions</b></td><td>Chains jobs into a workflow with retries</td></tr>
+<tr><td><b>EMR</b></td><td>Managed Spark for very big jobs</td></tr>
+<tr><td><b>Lambda</b></td><td>A small function run on an event</td></tr>
+<tr><th colspan="2">Query, see, predict</th></tr>
+<tr><td><b>Athena</b></td><td>SQL over S3 files, billed per byte scanned</td></tr>
+<tr><td><b>Quick Sight</b></td><td>Dashboards; formerly QuickSight</td></tr>
+<tr><td><b>SageMaker</b></td><td>Unified Studio: notebooks, SQL, ML</td></tr>
+<tr><td><b>Bedrock</b></td><td>Foundation models behind one API</td></tr>
+<tr><th colspan="2">Guard and watch</th></tr>
+<tr><td><b>IAM</b></td><td>Who can do what. Every "AccessDenied".</td></tr>
+<tr><td><b>Secrets Manager</b></td><td>Passwords and keys, fetched at run time</td></tr>
+<tr><td><b>CloudWatch</b></td><td>Logs, metrics and alarms</td></tr></table></div>
+<div class="panel dark"><h2>Never do</h2>
+<ul class="dont" style="color:#e8ecf2"><li>Paste access keys into code or notebooks</li><li>Make a bucket public to "share a file"</li><li>Leave a cluster or notebook running overnight</li><li>Copy production data to your laptop</li></ul></div>
+</section>
+<section class="stack">
+<div><h2><span class="n">1</span>Sign in from the terminal</h2>
+<pre>aws configure sso          <span class="c"># once, per profile</span>
+aws sso login --profile analytics
+export AWS_PROFILE=analytics    <span class="c"># or set it per call</span>
+aws s3 ls s3://acme-lake/raw/</pre></div>
+<div><h2><span class="n">2</span>Query the lake from Python</h2>
+<pre><span class="k">import</span> awswrangler <span class="k">as</span> wr  <span class="c"># AWS SDK for pandas</span>
+df = wr.athena.read_sql_query(
+    <span class="c">"SELECT * FROM payments LIMIT 100"</span>,
+    database=<span class="c">"lake"</span>)
+wr.s3.to_parquet(df, <span class="c">"s3://acme-lake/out/"</span>,
+    dataset=<span class="k">True</span>, partition_cols=[<span class="c">"dt"</span>])</pre>
+<p class="note">For anything else, <code>boto3</code> is the low-level SDK.</p></div>
+<div><h2><span class="n">3</span>Make Athena cheap</h2>
+<ul class="do"><li><b>Parquet, not CSV:</b> compressed columns scan less.</li><li><b>Partition by date</b> and filter on it to skip folders.</li><li><b>Name columns.</b> <code>SELECT *</code> scans them all.</li><li><b>Set a workgroup limit</b> on bytes scanned per query.</li></ul></div>
+<div class="panel"><h2>IAM in four ideas</h2>
+<table class="tight"><tr><td style="width:31%"><b>User</b></td><td>A person. Use SSO, not stored keys.</td></tr>
+<tr><td><b>Role</b></td><td>A hat worn for a while: temporary keys</td></tr>
+<tr><td><b>Policy</b></td><td>JSON allowing or denying actions</td></tr>
+<tr><td><b>Least privilege</b></td><td>Read-only on what you need</td></tr></table></div>
+<div><h2>Know your bill</h2>
+<p><b>Cost Explorer</b> shows spend by service and tag; check it weekly. Storage is cheap. Compute left running is not.</p></div>
+</section>
+</main>
+<footer><span>Before you build: tag resources with an owner and set an AWS Budgets alert.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

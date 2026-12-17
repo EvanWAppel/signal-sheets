@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Java — Technical edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><b class="adv">Advanced</b><span>Signal Sheets · Beyond Python · Java</span></div>
+<h1>Java: <em>the enterprise workhorse</em></h1>
+<p class="dek">Java is a draft horse: not flashy, not quick off the line, and still pulling the plow thirty years on. Banks, Spark and Kafka run on it. Modern Java has also shed much of the ceremony it was mocked for.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="two">
+<section class="stack">
+<div><h2><span class="n">1</span>Install and run</h2>
+<pre>java -version              <span class="c"># 21 or 25 are LTS</span>
+java Hello.java            <span class="c"># one file, no build</span>
+jshell                     <span class="c"># a REPL, like python</span></pre>
+<p>Get a JDK from Adoptium (Temurin) or SDKMAN!. Real projects use <b>Maven</b> (<code>pom.xml</code>) or <b>Gradle</b> to fetch libraries, compile, test and package. IntelliJ IDEA is the usual editor.</p></div>
+<div><h2><span class="n">2</span>Modern Java, one screen</h2>
+<pre><span class="c">// A record: an immutable data class in one line</span>
+<span class="k">record</span> Payment(String acct, <span class="k">double</span> amt, Status s) {}
+<span class="k">enum</span> Status { POSTED, REVERSED }
+
+<span class="k">void</span> main() {          <span class="c">// Java 25: no class</span>
+    <span class="k">var</span> payments = List.of(
+        <span class="k">new</span> Payment(<span class="c">"A-1"</span>, 100.0, Status.POSTED),
+        <span class="k">new</span> Payment(<span class="c">"A-1"</span>, -40.0, Status.REVERSED),
+        <span class="k">new</span> Payment(<span class="c">"B-7"</span>,  55.0, Status.POSTED));
+
+    <span class="k">var</span> byAcct = payments.stream()
+        .filter(p -&gt; p.s() == Status.POSTED)
+        .collect(Collectors.groupingBy(
+            Payment::acct,
+            Collectors.summingDouble(Payment::amt)));
+
+    String size = <span class="k">switch</span> (payments.size()) {
+        <span class="k">case</span> 0 -&gt; <span class="c">"none"</span>;
+        <span class="k">case</span> 1, 2 -&gt; <span class="c">"few"</span>;
+        <span class="k">default</span> -&gt; <span class="c">"many"</span>;
+    };
+    IO.println(size + <span class="c">" "</span> + byAcct);
+    <span class="c">// many {A-1=100.0, B-7=55.0}</span>
+}</pre>
+<p>A stream is a pipeline, like chained pandas methods: <code>filter</code>, <code>map</code>, then <code>collect</code> into a result.</p></div>
+<div><h2><span class="n">3</span>Talk to a database</h2>
+<pre><span class="k">var</span> sql = <span class="c">"SELECT amt FROM payments WHERE acct = ?"</span>;
+<span class="k">try</span> (<span class="k">var</span> conn = DriverManager.getConnection(url);
+     <span class="k">var</span> ps = conn.prepareStatement(sql)) {
+    ps.setString(1, acct);          <span class="c">// parameterized</span>
+    <span class="k">var</span> rs = ps.executeQuery();
+}                       <span class="c">// both auto-closed</span></pre></div>
+</section>
+<section class="stack">
+<div><h2>From Python</h2>
+<table class="code tight"><tr><th>Java</th><th>Python</th></tr>
+<tr><td>var x = 1;</td><td><code>x = 1</code>, but typed forever</td></tr>
+<tr><td>List.of(1, 2)</td><td><code>[1, 2]</code>, read-only</td></tr>
+<tr><td>Map&lt;K, V&gt;</td><td><code>dict[K, V]</code></td></tr>
+<tr><td>record</td><td><code>@dataclass(frozen=True)</code></td></tr>
+<tr><td>x -&gt; x * 2</td><td><code>lambda x: x * 2</code></td></tr>
+<tr><td>try (res) { }</td><td><code>with res:</code></td></tr>
+<tr><td>Optional&lt;T&gt;</td><td><code>T | None</code>, made explicit</td></tr>
+<tr><td>a.equals(b)</td><td><code>a == b</code> for objects</td></tr>
+<tr><td>Maven Central</td><td>PyPI</td></tr></table></div>
+<div class="panel"><h2>Where analysts meet it</h2>
+<ul><li><b>Spark, Kafka, Flink, Trino:</b> the big-data engines are JVM programs. Stack traces in PySpark errors are Java.</li><li><b>JDBC drivers:</b> how DBeaver and many BI tools reach a database</li><li><b>Enterprise back ends:</b> the services whose APIs you call</li></ul></div>
+<div><h2>Traps</h2>
+<ul class="dont"><li><b><code>==</code> on strings</b> compares identity, not text. Use <code>.equals()</code>.</li><li><b>NullPointerException.</b> Any object can be <code>null</code>. Return <code>Optional</code> instead.</li><li><b>Checked exceptions</b> must be caught or declared. Don't swallow them with an empty <code>catch</code>.</li><li><b><code>double</code> for money</b> rounds. Use <code>BigDecimal</code>.</li><li><b>Integer overflow</b> wraps silently. <code>int</code> tops out near 2.1 billion.</li></ul></div>
+<div class="panel dark"><h2>Versions</h2>
+<p style="color:#e8ecf2">Use a long-term support (LTS) release: <b>21</b> or <b>25</b>. Records (16), pattern matching for <code>switch</code> (21), virtual threads (21) and compact source files (25) are the features that make Java feel modern.</p></div>
+</section>
+</main>
+<footer><span>Java and JavaScript are unrelated. The name was a 1995 marketing decision.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

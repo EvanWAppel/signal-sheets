@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Good coding practices — Executive edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body class="exec"><div class="page">
+<header>
+<div class="kicker"><b>Executive</b><b class="adv">Advanced</b><span>Signal Sheets · Craft · Good coding practices</span></div>
+<h1>Code quality is <em>a loan with interest</em></h1>
+<p class="dek">Every shortcut in code is borrowed time. Ship it messy and you pay interest on every later change, as slower delivery and more defects. Good practice is how a team keeps that debt small enough to keep moving.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="even">
+<div class="full"><svg viewBox="0 0 720 190" width="100%" role="img" aria-label="Without good practice, each change costs more over time. With it, the cost stays flat.">
+<g font-family="Inter">
+<line x1="40" y1="160" x2="700" y2="160" stroke="#22252A" stroke-width="1.5"/><line x1="40" y1="10" x2="40" y2="160" stroke="#22252A" stroke-width="1.5"/>
+<text font-size="11" fill="#5b6270" transform="translate(28 150) rotate(-90)">effort per change</text>
+<text x="600" y="180" font-size="11" fill="#5b6270">months of work →</text>
+<path d="M40 140 C220 135 380 110 520 60 S660 18 700 12" fill="none" stroke="#FF6B5A" stroke-width="4"/>
+<path d="M40 128 C240 126 460 124 700 120" fill="none" stroke="#22252A" stroke-width="4"/>
+<text x="200" y="45" font-size="13" font-weight="700" fill="#FF6B5A">Shortcuts: each change costs more</text>
+<text x="420" y="145" font-size="13" font-weight="700" fill="#22252A">Good practice: cost stays flat</text>
+<text x="60" y="110" font-size="11.5" fill="#5b6270">Shortcuts look faster</text><text x="60" y="124" font-size="11.5" fill="#5b6270">for the first few weeks</text>
+</g></svg></div>
+<div class="full figs" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+<div class="fig"><b>Readable</b>Someone other than the author can follow it, so the team isn't hostage to one person.</div>
+<div class="fig"><b>Tested</b>Automated checks prove it still works after every change.</div>
+<div class="fig"><b>Reviewed</b>A second person reads every change before it reaches production.</div>
+<div class="fig"><b>Automated</b>Formatting, linting and tests run by machine, not by memory.</div></div>
+<div class="panel"><h2>Policies worth setting</h2>
+<ul class="do"><li>No change reaches production without review and passing tests.</li><li>Small changes, merged often. Big-bang releases hide risk.</li><li>A shared style guide, enforced by tools rather than debate.</li><li>The same rules apply to code written by AI agents.</li><li>Budget time each quarter to pay down debt.</li></ul></div>
+<div class="panel"><h2>Warning signs</h2>
+<ul class="dont"><li><b>"Only Sam can touch that."</b> Knowledge is trapped in one head.</li><li><b>Fixes break other things.</b> Tests are missing or ignored.</li><li><b>Estimates keep growing</b> for work that sounds simple.</li><li><b>Passwords in code</b>, or data copied to laptops.</li></ul></div>
+<div class="full"><h2>Measure delivery, not activity</h2>
+<table><tr><th style="width:26%">Watch this</th><th>Why it matters</th><th style="width:30%">Not this</th></tr>
+<tr><td><b>Lead time</b></td><td>How long from an idea to working code in use</td><td class="note">Lines of code written</td></tr>
+<tr><td><b>Change failure rate</b></td><td>Share of releases that cause a problem</td><td class="note">Number of commits</td></tr>
+<tr><td><b>Time to restore</b></td><td>How fast the team recovers when something breaks</td><td class="note">Hours logged</td></tr>
+<tr><td><b>Deploy frequency</b></td><td>Small, frequent releases are safer releases</td><td class="note">Test coverage alone</td></tr></table></div>
+</main>
+<footer><span>The four delivery measures are the DORA metrics (DevOps Research and Assessment).</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>
