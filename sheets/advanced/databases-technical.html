@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Databases compared — Technical edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><b class="adv">Advanced</b><span>Signal Sheets · Data platforms · Databases compared</span></div>
+<h1>Databases: <em>pick by the question</em></h1>
+<p class="dek">A cash register takes a thousand small sales a minute. A ledger answers "how did we do this year?" Databases split the same way, so start from the questions it must answer.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="even">
+<div class="full"><table class="cmp"><tr><th style="width:13%">Family</th><th style="width:22%">Examples</th><th style="width:25%">Best at</th><th style="width:24%">Bad at</th><th>Query with</th></tr>
+<tr><th colspan="5">Tables and SQL</th></tr>
+<tr><td>Relational</td><td>Postgres, SQL Server, MySQL</td><td>Small, safe transactions (OLTP)</td><td>Scanning billions of rows</td><td>SQL</td></tr>
+<tr><td>Warehouse</td><td>Snowflake, BigQuery, Redshift</td><td>Big analytical scans (OLAP)</td><td>Row-by-row app updates</td><td>SQL</td></tr>
+<tr><td>Embedded</td><td>SQLite, DuckDB</td><td>A database in a file, no server</td><td>Many writers at once</td><td>SQL</td></tr>
+<tr><td>Lakehouse</td><td>Iceberg, Delta Lake on S3</td><td>Open tables many engines share</td><td>Low-latency lookups</td><td>Spark, Trino, SQL</td></tr>
+<tr><th colspan="5">NoSQL: other shapes</th></tr>
+<tr><td>Document</td><td>MongoDB, Cosmos DB</td><td>Nested JSON records that vary</td><td>Joins across collections</td><td>Its own API</td></tr>
+<tr><td>Key-value</td><td>Redis, DynamoDB</td><td>Lookups by key in milliseconds</td><td>Any question not by key</td><td>get / put</td></tr>
+<tr><td>Wide-column</td><td>Cassandra, Bigtable</td><td>Huge write volumes, always on</td><td>Ad hoc queries</td><td>CQL, API</td></tr>
+<tr><td>Graph</td><td>Neo4j, Neptune</td><td>Paths and connections</td><td>Aggregates over everything</td><td>Cypher, GQL</td></tr>
+<tr><th colspan="5">Specialists</th></tr>
+<tr><td>Search</td><td>Elasticsearch, OpenSearch</td><td>Full-text search, logs</td><td>Being the source of truth</td><td>Query DSL</td></tr>
+<tr><td>Time series</td><td>TimescaleDB, InfluxDB</td><td>Metrics stamped by time</td><td>Everything else</td><td>SQL, Flux</td></tr>
+<tr><td>Vector</td><td>pgvector, Pinecone</td><td>"Find similar" for AI retrieval</td><td>Exact filters and totals</td><td>Similarity search</td></tr></table></div>
+<section class="stack">
+<div class="panel"><h2>Rows or columns: the big split</h2>
+<svg viewBox="0 0 330 104" width="100%" role="img" aria-label="Row storage keeps each record together; column storage keeps each column together">
+<g font-family="Inter" font-size="10">
+<text x="0" y="11" font-weight="700" fill="#22252A">Row store (OLTP)</text>
+<g fill="#2D6CDF"><rect x="0" y="18" width="150" height="16" rx="3"/><rect x="0" y="38" width="150" height="16" rx="3"/><rect x="0" y="58" width="150" height="16" rx="3"/></g>
+<g fill="#fff" font-size="9"><text x="6" y="30">id · name · balance · date</text><text x="6" y="50">id · name · balance · date</text><text x="6" y="70">id · name · balance · date</text></g>
+<text x="0" y="92" fill="#5b6270">Fetch or update one record: fast</text>
+<text x="180" y="11" font-weight="700" fill="#22252A">Column store (OLAP)</text>
+<g fill="#22252A"><rect x="180" y="18" width="30" height="56" rx="3"/><rect x="216" y="18" width="36" height="56" rx="3"/><rect x="258" y="18" width="36" height="56" rx="3"/><rect x="300" y="18" width="30" height="56" rx="3"/></g>
+<g fill="#fff" font-size="8.5" text-anchor="middle"><text x="195" y="50">id</text><text x="234" y="50">name</text><text x="276" y="50">bal</text><text x="315" y="50">date</text></g>
+<text x="180" y="92" fill="#5b6270">SUM one column: reads 1 of 4</text>
+</g></svg></div>
+<div><h2>Guarantees, in plain words</h2>
+<table class="tight"><tr><td style="width:32%"><b>ACID</b></td><td>A transaction happens completely or not at all, even mid-crash. Relational databases promise it.</td></tr>
+<tr><td><b>Eventual consistency</b></td><td>Copies agree soon, not instantly. Many NoSQL stores trade this for speed and uptime.</td></tr>
+<tr><td><b>Schema</b></td><td>Enforced on write (relational) or read on the fly (documents, lakes). Someone pays the cost either way.</td></tr></table></div>
+</section>
+<section class="stack">
+<div><h2>Choosing, quickly</h2>
+<ol><li>An app's own data? <b>Postgres</b>, unless you have a reason.</li><li>Reporting and analytics? The <b>warehouse</b> or lakehouse.</li><li>Local analysis of files? <b>DuckDB</b>.</li><li>Need it in milliseconds by key? <b>Redis</b> or <b>DynamoDB</b>.</li><li>The question is about connections? A <b>graph</b>.</li><li>"Find similar" for an AI? Try <b>pgvector</b> first.</li></ol></div>
+<div><h2>DuckDB: the analyst's pocketknife</h2>
+<pre><span class="k">import</span> duckdb
+duckdb.sql(<span class="c">"""
+  SELECT state, AVG(balance)
+  FROM 'accounts/*.parquet'
+  GROUP BY state"""</span>).df()</pre>
+<p class="note">SQL straight over CSV and Parquet files. No server.</p></div>
+<div class="panel dark"><h2>Fewer is better</h2>
+<p style="color:#e8ecf2">Postgres alone covers relational, JSON documents, full-text search, vectors (pgvector) and time series (TimescaleDB). Every new database is another thing to secure, back up and staff.</p></div>
+</section>
+</main>
+<footer><span>Most products blur these lines. Treat the families as starting points, not borders.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

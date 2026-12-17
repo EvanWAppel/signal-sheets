@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>MCP — Technical edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><b class="adv">Advanced</b><span>Signal Sheets · AI engineering · Model Context Protocol</span></div>
+<h1>MCP: <em>one plug for every tool</em></h1>
+<p class="dek">The Model Context Protocol is USB-C for AI. Write a server for your data once, and any MCP-aware agent can plug into it, from Claude Code to VS Code.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="two">
+<div class="full panel"><h2>How the pieces connect</h2>
+<svg viewBox="0 0 720 92" width="100%" role="img" aria-label="A host app runs MCP clients, each connected to one MCP server, which reaches a database, files or an API">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22252A"/></marker></defs>
+<g font-family="Outfit" font-weight="700" font-size="13" text-anchor="middle">
+<rect x="0" y="6" width="180" height="80" rx="8" fill="#22252A"/><text x="90" y="30" fill="#fff">Host</text>
+<rect x="14" y="40" width="72" height="34" rx="6" fill="#2D6CDF"/><text x="50" y="62" fill="#fff" font-size="11.5">client</text>
+<rect x="94" y="40" width="72" height="34" rx="6" fill="#2D6CDF"/><text x="130" y="62" fill="#fff" font-size="11.5">client</text>
+<rect x="250" y="0" width="150" height="40" rx="8" fill="#2D6CDF"/><text x="325" y="25" fill="#fff">MCP server: SQL</text>
+<rect x="250" y="50" width="150" height="40" rx="8" fill="#2D6CDF"/><text x="325" y="75" fill="#fff">MCP server: Jira</text>
+<rect x="470" y="0" width="110" height="40" rx="8" fill="#EEF1F5" stroke="#22252A"/><text x="525" y="25" fill="#22252A">Warehouse</text>
+<rect x="470" y="50" width="110" height="40" rx="8" fill="#EEF1F5" stroke="#22252A"/><text x="525" y="75" fill="#22252A">Jira API</text></g>
+<g stroke="#22252A" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M86 52 L248 20"/><path d="M166 64 L248 70"/><path d="M400 20H468"/><path d="M400 70H468"/></g>
+<g font-family="Inter" font-size="10" fill="#5b6270"><text x="186" y="90">stdio or HTTP</text><text x="600" y="18">Host: Claude Code,</text><text x="600" y="32">Claude Desktop,</text><text x="600" y="46">VS Code, Cursor.</text><text x="600" y="66">One client per</text><text x="600" y="80">server connection.</text></g>
+</svg></div>
+<section class="stack">
+<div><h2><span class="n">1</span>Build a server in Python</h2>
+<pre><span class="c"># server.py · uv add "mcp[cli]"</span>
+<span class="k">from</span> mcp.server <span class="k">import</span> MCPServer
+
+mcp = MCPServer(<span class="c">"analytics"</span>)
+
+<span class="k">@mcp.tool()</span>
+<span class="k">def</span> spend(acct: str, months: int = 3) -&gt; list[dict]:
+    <span class="c">"""Posted spend per month for one account,
+    newest first. Use for spending trends."""</span>
+    <span class="k">return</span> run_query(SPEND_SQL, (acct, months))
+
+<span class="k">@mcp.resource</span>(<span class="c">"schema://{table}"</span>)
+<span class="k">def</span> schema(table: str) -&gt; str:
+    <span class="c">"""Columns and types for a table."""</span>
+    <span class="k">return</span> describe(table)
+
+<span class="k">if</span> __name__ == <span class="c">"__main__"</span>:
+    mcp.run()                      <span class="c"># stdio by default</span></pre>
+<p>The type hints become the tool's input schema, and the docstring is what the model reads to decide when to call it. Write it for the model.</p></div>
+<div><h2><span class="n">2</span>Test it, then plug it in</h2>
+<pre>uv run mcp dev server.py          <span class="c"># MCP Inspector</span>
+claude mcp add analytics -- uv run server.py</pre>
+<p>Or commit a <code>.mcp.json</code> so the whole team gets it:</p>
+<pre>{<span class="c">"mcpServers"</span>: {<span class="c">"analytics"</span>: {<span class="c">"command"</span>: <span class="c">"uv"</span>,
+  <span class="c">"args"</span>: [<span class="c">"run"</span>, <span class="c">"server.py"</span>]}}}</pre></div>
+<div><h2>Two transports</h2>
+<table class="tight"><tr><td style="width:30%"><b>stdio</b></td><td>A local subprocess. Nothing on the network.</td></tr>
+<tr><td><b>Streamable HTTP</b></td><td>A shared server at a URL, behind OAuth</td></tr></table></div>
+</section>
+<section class="stack">
+<div><h2>Three things a server offers</h2>
+<table class="tight"><tr><th style="width:26%">Primitive</th><th>Who decides to use it</th></tr>
+<tr><td><b>Tools</b></td><td>The model. Actions: run a query, create a ticket.</td></tr>
+<tr><td><b>Resources</b></td><td>The app. Read-only context: files, schemas, docs.</td></tr>
+<tr><td><b>Prompts</b></td><td>The user. Templates, often slash commands.</td></tr></table></div>
+<div class="panel"><h2>Designing good tools</h2>
+<ul class="do"><li><b>Few and specific.</b> <code>spend</code> beats a raw <code>run_sql</code>.</li><li><b>Small results.</b> Summarize or paginate. Every row costs tokens.</li><li><b>Helpful errors.</b> "Unknown account; IDs look like A-1234" lets the agent retry.</li><li><b>Read-only first.</b> Add write tools only when you need them.</li></ul></div>
+<div class="panel dark"><h2>Security: an open door</h2>
+<ul class="dont" style="color:#e8ecf2"><li><b>Prompt injection.</b> Text a tool returns can carry instructions. Treat it as data.</li><li><b>Third-party servers</b> run with your permissions. Read them before installing.</li><li><b>The lethal trifecta:</b> private data + untrusted content + a way out. Break one leg.</li><li><b>Credentials</b> from the environment; a read-only database user.</li></ul></div>
+</section>
+</main>
+<footer><span>The Python SDK v2 implements the 2026-07-28 spec. Earlier SDKs named the server class FastMCP. "Lethal trifecta" is Simon Willison's term.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>
