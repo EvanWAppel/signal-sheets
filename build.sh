@@ -3,6 +3,7 @@
 # duplex sets (technical front, executive back), one combined PDF and the
 # technical and executive reader packages.
 set -euo pipefail
+python3 "$(dirname "$0")/tools/make_index.py"   # regenerate the index sheet
 cd "$(dirname "$0")"; mkdir -p pdf/duplex pdf/advanced
 render() {  # render <html> <pdf>
   google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
@@ -58,14 +59,17 @@ package(["package-executive-cover", "agentic-executive", "revl-executive",
          "sql-executive", "coding-practices-executive", "ml-python-executive",
          "snowflake-executive", "aws-executive", "languages-executive"],
         "signal-sheets-executive.pdf")
-# Advanced: craft first, then machine learning, data platforms, other languages.
-ADV = ["coding-practices", "type-hints", "data-structures", "ml-python",
-       "feature-selection", "snowflake", "aws", "languages", "typescript",
-       "java", "kotlin", "rust"]
+# Advanced: craft, machine learning, AI engineering, data platforms, other languages.
+ADV = ["coding-practices", "type-hints", "data-structures", "big-o",
+       "ml-python", "feature-selection", "mcp", "langchain",
+       "databases", "snowflake", "aws", "graph-databases",
+       "languages", "typescript", "java", "kotlin", "rust"]
 package(["package-advanced-cover"] + [f"{t}-technical" for t in ADV],
         "signal-sheets-advanced.pdf")
 # The combined PDF gets the advanced sheets too.
 extra = [adv / f"{t}-{e}.pdf" for t in ADV for e in ("technical", "executive")]
-merge([p for p in parts if p.exists()] + [p for p in extra if p.exists()],
+# The index goes first. It's built from every sheet's headline.
+merge([pdf / "signal-sheets-index.pdf"] + [p for p in parts if p.exists()]
+      + [p for p in extra if p.exists()],
       pdf / "signal-sheets-all.pdf")
 PY

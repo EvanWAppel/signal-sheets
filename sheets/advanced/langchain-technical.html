@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>LangChain — Technical edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><b class="adv">Advanced</b><span>Signal Sheets · AI engineering · LangChain and LangGraph</span></div>
+<h1>LangChain: <em>parts for agents</em></h1>
+<p class="dek">LangChain is a box of standard parts: one interface for every model, plus tools and retrievers that snap together. LangGraph is the wiring underneath, for fixed steps and saved state.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="even">
+<section class="stack">
+<div><h2><span class="n">1</span>An agent in fifteen lines</h2>
+<pre><span class="c"># uv add langchain "langchain[anthropic]"</span>
+<span class="k">from</span> langchain.agents <span class="k">import</span> create_agent
+
+<span class="k">def</span> monthly_spend(acct_id: str) -&gt; str:
+    <span class="c">"""Posted spend by month for one account."""</span>
+    <span class="k">return</span> query_warehouse(acct_id)
+
+agent = create_agent(
+    model=<span class="c">"anthropic:claude-sonnet-5-5"</span>,
+    tools=[monthly_spend],
+    system_prompt=<span class="c">"You are a careful analyst."</span>,
+)
+ask = <span class="c">"Is A-1042 spending more?"</span>
+result = agent.invoke({<span class="c">"messages"</span>: [
+    {<span class="c">"role"</span>: <span class="c">"user"</span>, <span class="c">"content"</span>: ask}]})
+print(result[<span class="c">"messages"</span>][-1].content)</pre>
+<p>Swap the model string to <code>"openai:..."</code> or <code>"google_genai:..."</code> and nothing else changes. That portability is the main reason to use it.</p></div>
+<div><h2><span class="n">2</span>Get structured answers</h2>
+<pre><span class="k">from</span> pydantic <span class="k">import</span> BaseModel
+
+<span class="k">class</span> Verdict(BaseModel):
+    trend: str          <span class="c"># "up", "down" or "flat"</span>
+    reason: str
+
+agent = create_agent(model=..., tools=[...],
+                     response_format=Verdict)
+agent.invoke(msgs)[<span class="c">"structured_response"</span>]</pre></div>
+<div><h2><span class="n">3</span>LangGraph: when steps must be fixed</h2>
+<pre><span class="k">from</span> langgraph.graph <span class="k">import</span> StateGraph, START, END
+
+g = StateGraph(TicketState)
+g.add_node(<span class="c">"classify"</span>, classify)  <span class="c"># LLM call</span>
+g.add_node(<span class="c">"lookup"</span>, lookup)      <span class="c"># plain Python</span>
+g.add_edge(START, <span class="c">"classify"</span>)
+g.add_edge(<span class="c">"classify"</span>, <span class="c">"lookup"</span>)
+g.add_edge(<span class="c">"lookup"</span>, END)
+app = g.compile()</pre>
+<p>Each node reads and updates a shared state. Add a checkpointer and a run can pause for human approval, then resume.</p></div>
+</section>
+<section class="stack">
+<div><h2>The family</h2>
+<table class="tight"><tr><td style="width:34%"><b>langchain</b></td><td><code>create_agent</code>, models, tools, middleware</td></tr>
+<tr><td><b>langchain-core</b></td><td>The shared interfaces underneath</td></tr>
+<tr><td><b>Provider packages</b></td><td><code>langchain-anthropic</code> and the like</td></tr>
+<tr><td><b>LangGraph</b></td><td>Stateful graphs: steps, branches, loops, checkpoints</td></tr>
+<tr><td><b>LangSmith</b></td><td>Hosted tracing and evaluation. A separate product.</td></tr></table></div>
+<div><h2>Reuse your MCP servers</h2>
+<pre><span class="k">from</span> langchain_mcp_adapters.client <span class="k">import</span> (
+    MultiServerMCPClient)
+client = MultiServerMCPClient({<span class="c">"analytics"</span>: {
+    <span class="c">"command"</span>: <span class="c">"uv"</span>, <span class="c">"args"</span>: [<span class="c">"run"</span>, <span class="c">"server.py"</span>],
+    <span class="c">"transport"</span>: <span class="c">"stdio"</span>}})
+tools = <span class="k">await</span> client.get_tools()</pre></div>
+<div><h2>Retrieval: search your own documents</h2>
+<pre><span class="k">from</span> langchain_core.vectorstores <span class="k">import</span> (
+    InMemoryVectorStore)
+store = InMemoryVectorStore.from_texts(
+    policy_docs, embeddings)       <span class="c"># any provider</span>
+store.similarity_search(<span class="c">"late fees"</span>, k=3)</pre>
+<p class="note">Wrap the search in a tool and the agent can cite your policies instead of guessing.</p></div>
+<div class="panel"><h2>Use it, or skip it?</h2>
+<ul class="do"><li>You need to switch or compare model providers</li><li>You want retrieval or tool plumbing ready-made</li><li>A workflow needs saved state or human approval (LangGraph)</li></ul>
+<ul class="dont"><li>One prompt, one model: use the provider's SDK</li><li>A coding agent plus MCP already does the job</li></ul></div>
+<div class="panel dark"><h2>Habits</h2>
+<ul class="do" style="color:#e8ecf2"><li>Pin versions. The API moves fast.</li><li>Turn on tracing before you debug.</li><li>Ignore tutorials older than v1 (late 2025).</li></ul></div>
+</section>
+</main>
+<footer><span>Shown: LangChain and LangGraph v1, Python. A JavaScript version mirrors the same API.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

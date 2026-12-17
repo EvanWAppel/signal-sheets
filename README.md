@@ -43,6 +43,15 @@ A third category for analysts past the basics. Sheets live in `sheets/advanced/`
 | Java | `java-technical.html` | |
 | Kotlin | `kotlin-technical.html` | |
 | Rust | `rust-technical.html` | |
+| Big-O notation | `big-o-technical.html` | |
+| MCP (Model Context Protocol) | `mcp-technical.html` | |
+| LangChain and LangGraph | `langchain-technical.html` | |
+| Databases compared | `databases-technical.html` | |
+| Graph databases | `graph-databases-technical.html` | |
+
+## Index
+
+`sheets/signal-sheets-index.html` lists every sheet and edition. `tools/make_index.py` rebuilds it from each sheet's headline on every build, and it is the first page of `pdf/signal-sheets-all.pdf`.
 
 ## Layout
 

@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Graph databases — Technical edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><b class="adv">Advanced</b><span>Signal Sheets · Data platforms · Graph databases</span></div>
+<h1>Graph databases: <em>connections first</em></h1>
+<p class="dek">A table database is a filing cabinet. A graph database is a corkboard with string between the photos, built to ask who's connected to whom, and through how many hops.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="two">
+<div class="full panel" style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center">
+<svg viewBox="0 0 380 130" width="100%" role="img" aria-label="Two customers share a phone number and a device, which links their accounts">
+<g font-family="Inter" font-size="10">
+<g stroke="#8f99a8" stroke-width="1.6"><line x1="60" y1="35" x2="190" y2="25"/><line x1="60" y1="35" x2="190" y2="105"/><line x1="320" y1="35" x2="190" y2="25"/><line x1="320" y1="35" x2="190" y2="105"/><line x1="60" y1="35" x2="60" y2="105"/><line x1="320" y1="35" x2="320" y2="105"/></g>
+<g font-size="8.5" fill="#5b6270"><text x="88" y="20">HAS_PHONE</text><text x="242" y="20">HAS_PHONE</text><text x="98" y="80">USED</text><text x="262" y="80">USED</text><text x="64" y="74">OWNS</text><text x="290" y="74">OWNS</text></g>
+<circle cx="60" cy="35" r="22" fill="#2D6CDF"/><text x="60" y="38" fill="#fff" text-anchor="middle" font-weight="700">Ana</text>
+<circle cx="320" cy="35" r="22" fill="#2D6CDF"/><text x="320" y="38" fill="#fff" text-anchor="middle" font-weight="700">Ben</text>
+<rect x="150" y="12" width="80" height="26" rx="13" fill="#FF6B5A"/><text x="190" y="29" text-anchor="middle" font-weight="700" fill="#22252A">555-0142</text>
+<rect x="150" y="92" width="80" height="26" rx="13" fill="#FF6B5A"/><text x="190" y="109" text-anchor="middle" font-weight="700" fill="#22252A">device 7f3</text>
+<rect x="28" y="96" width="64" height="22" rx="5" fill="#22252A"/><text x="60" y="111" fill="#fff" text-anchor="middle">A-1042</text>
+<rect x="288" y="96" width="64" height="22" rx="5" fill="#22252A"/><text x="320" y="111" fill="#fff" text-anchor="middle">A-2210</text>
+</g></svg>
+<div><h2>The property graph model</h2>
+<p><b>Nodes</b> are things (a customer, an account). <b>Relationships</b> connect two nodes and have a type and direction (<code>OWNS</code>). Both carry <b>properties</b>, key-value pairs like <code>opened: 2025-03-01</code>.</p>
+<p>Two "unrelated" customers sharing a phone and a device is a fraud signal that's one query in a graph and a pile of self-joins in SQL.</p></div></div>
+<section class="stack">
+<div><h2><span class="n">1</span>Cypher: draw the pattern you want</h2>
+<pre><span class="c">// Customers linked to a flagged one, up to 3 hops</span>
+<span class="k">MATCH</span> (f:Customer {flagged: <span class="k">true</span>})
+      -[:HAS_PHONE|USED*1..3]-(c:Customer)
+<span class="k">WHERE</span> c &lt;&gt; f
+<span class="k">RETURN DISTINCT</span> c.name, c.id</pre>
+<p>Parentheses are nodes, brackets are relationships, <code>*1..3</code> is "one to three hops". The same question in SQL needs a recursive CTE and a lot of patience.</p></div>
+<div><h2><span class="n">2</span>The SQL it replaces</h2>
+<pre><span class="k">WITH RECURSIVE</span> linked(cust_id, depth) <span class="k">AS</span> (
+    <span class="k">SELECT</span> cust_id, 0 <span class="k">FROM</span> customers <span class="k">WHERE</span> flagged
+    <span class="k">UNION</span>
+    <span class="k">SELECT</span> b.cust_id, l.depth + 1
+    <span class="k">FROM</span> linked l
+    <span class="k">JOIN</span> identifiers a <span class="k">ON</span> a.cust_id = l.cust_id
+    <span class="k">JOIN</span> identifiers b <span class="k">ON</span> b.value = a.value
+    <span class="k">WHERE</span> l.depth &lt; 3
+)
+<span class="k">SELECT DISTINCT</span> cust_id <span class="k">FROM</span> linked;</pre>
+<p>It works, and it gets slower with every hop, because each one is another join.</p></div>
+<div><h2><span class="n">3</span>From Python</h2>
+<pre><span class="k">from</span> neo4j <span class="k">import</span> GraphDatabase
+<span class="k">with</span> GraphDatabase.driver(uri, auth=creds) <span class="k">as</span> db:
+    rows, _, _ = db.execute_query(
+        <span class="c">"MATCH (c:Customer {id: $id})--(x) RETURN x"</span>,
+        id=<span class="c">"C-17"</span>)          <span class="c"># a parameter</span></pre></div>
+</section>
+<section class="stack">
+<div><h2>Good fits</h2>
+<ul class="do"><li><b>Fraud rings</b>: shared devices, phones, addresses</li><li><b>Recommendations</b>: people who bought this</li><li><b>Org and product hierarchies</b> of unknown depth</li><li><b>Lineage</b>: which reports depend on this table?</li><li><b>Knowledge graphs</b> for AI retrieval (GraphRAG)</li></ul></div>
+<div><h2>Poor fits</h2>
+<ul class="dont"><li>Sums and averages over millions of rows: use the warehouse</li><li>Simple lookups by ID</li><li>Data with few real relationships</li></ul></div>
+<div class="panel"><h2>The landscape</h2>
+<table class="tight"><tr><td style="width:40%"><b>Neo4j</b></td><td>The best known; created Cypher</td></tr>
+<tr><td><b>Amazon Neptune</b></td><td>Managed, on AWS</td></tr>
+<tr><td><b>Memgraph</b></td><td>In-memory, Cypher-compatible</td></tr>
+<tr><td><b>TigerGraph</b></td><td>Large-scale analytics</td></tr>
+<tr><td><b>Apache AGE</b></td><td>Graph queries inside Postgres</td></tr>
+<tr><td><b>SQL/PGQ</b></td><td>Graph patterns in plain SQL (SQL:2023)</td></tr></table>
+<p class="note"><b>GQL</b> became an ISO standard graph query language in 2024, built largely on Cypher. RDF stores with SPARQL are the other, older graph family.</p></div>
+<div class="panel dark"><h2>Before you buy one</h2>
+<p style="color:#e8ecf2">Try <code>networkx</code> on an extract first. If the questions are about paths and neighborhoods, and they keep coming, a graph database earns its place.</p></div>
+</section>
+</main>
+<footer><span>Cypher examples run on Neo4j and Memgraph, and on Neptune with openCypher.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Big-O notation — Technical edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Technical</b><b class="adv">Advanced</b><span>Signal Sheets · Craft · Big-O notation</span></div>
+<h1>Big-O: <em>how work grows</em></h1>
+<p class="dek">Big-O doesn't say how long code takes. It says what happens when the data gets ten times bigger, like a recipe for four that you suddenly cook for four hundred.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="two">
+<div class="full"><table class="tight"><tr><th style="width:12%">Big-O</th><th style="width:13%">Name</th><th style="width:31%">Everyday picture</th><th style="width:28%">In your code</th><th>10× the data means</th></tr>
+<tr><td><code>O(1)</code></td><td>Constant</td><td>Grab the jar with your name on it</td><td><code>d[key]</code>, <code>x in some_set</code></td><td>Same time</td></tr>
+<tr><td><code>O(log n)</code></td><td>Logarithmic</td><td>Find a word in a dictionary by halving</td><td>Binary search, a B-tree index</td><td>A few more steps</td></tr>
+<tr><td><code>O(n)</code></td><td>Linear</td><td>Read every name on the list</td><td><code>x in some_list</code>, one loop, a full scan</td><td>10× the time</td></tr>
+<tr><td><code>O(n log n)</code></td><td>Linearithmic</td><td>Sort a deck by splitting and merging</td><td><code>sorted()</code>, <code>ORDER BY</code></td><td>A bit more than 10×</td></tr>
+<tr><td><code>O(n²)</code></td><td>Quadratic</td><td>Everyone at the party shakes everyone's hand</td><td>A loop inside a loop; a cross join</td><td style="color:#c0392b;font-weight:600">100× the time</td></tr>
+<tr><td><code>O(2ⁿ)</code></td><td>Exponential</td><td>Try every combination on a padlock</td><td>Brute-force subsets</td><td style="color:#c0392b;font-weight:600">Never finishes</td></tr></table></div>
+<section class="stack">
+<div class="panel"><h2>The curves</h2>
+<svg viewBox="0 0 360 170" width="100%" role="img" aria-label="Growth of n squared, n log n, n, log n and constant as n grows">
+<g font-family="Inter" font-size="10">
+<line x1="30" y1="150" x2="355" y2="150" stroke="#22252A"/><line x1="30" y1="5" x2="30" y2="150" stroke="#22252A"/>
+<text x="355" y="165" text-anchor="end" fill="#5b6270">size of the data (n) →</text>
+<text transform="translate(18 150) rotate(-90)" fill="#5b6270">work →</text>
+<path d="M30 150 Q150 148 205 5" fill="none" stroke="#FF6B5A" stroke-width="3"/><text x="212" y="16" fill="#FF6B5A" font-weight="700">n²</text>
+<path d="M30 150 Q120 110 340 22" fill="none" stroke="#22252A" stroke-width="2.5"/><text x="300" y="30" font-weight="700">n log n</text>
+<path d="M30 150 L340 60" fill="none" stroke="#2D6CDF" stroke-width="2.5"/><text x="322" y="80" fill="#2D6CDF" font-weight="700">n</text>
+<path d="M30 150 Q60 128 340 120" fill="none" stroke="#8f99a8" stroke-width="2.5"/><text x="300" y="114" fill="#5b6270" font-weight="700">log n</text>
+<path d="M30 140 L340 140" fill="none" stroke="#2D6CDF" stroke-width="2" stroke-dasharray="4 3"/><text x="320" y="136" fill="#2D6CDF" font-weight="700">1</text>
+</g></svg>
+<p class="note">At small n the lines bunch together, which is why slow code passes every test on a sample and dies on the full table.</p></div>
+<div><h2><span class="n">1</span>Spot the hidden n²</h2>
+<pre><span class="c"># O(n²): "in" on a list, inside a loop</span>
+<span class="k">for</span> t <span class="k">in</span> txns:               <span class="c"># n</span>
+    <span class="k">if</span> t.acct <span class="k">in</span> closed_list:   <span class="c"># × n</span>
+        flag(t)
+<span class="c"># O(n): build a set once, then look up</span>
+closed = set(closed_list)       <span class="c"># n, once</span>
+<span class="k">for</span> t <span class="k">in</span> txns:
+    <span class="k">if</span> t.acct <span class="k">in</span> closed:        <span class="c"># 1 each</span>
+        flag(t)</pre>
+<p>Other culprits: a lookup inside <code>df.apply</code>, string <code>+=</code> in a loop, <code>list.pop(0)</code>. Use <code>merge</code>, <code>"".join()</code>, <code>deque</code>.</p></div>
+<div><h2><span class="n">2</span>Measure, don't guess</h2>
+<pre>%timeit find_flags(txns[:1_000])     <span class="c"># notebook</span>
+%timeit find_flags(txns[:10_000])    <span class="c"># 10× data</span>
+python -m cProfile -s cumtime job.py <span class="c"># where?</span></pre>
+<p>Time it at two sizes. If 10× the data takes 100× the time, you've found an n².</p></div>
+</section>
+<section class="stack">
+<div><h2>Reading code for Big-O</h2>
+<table class="tight"><tr><td style="width:44%">Steps in sequence</td><td>Add them, keep the biggest: <code>O(n) + O(n²) = O(n²)</code></td></tr>
+<tr><td>A loop inside a loop</td><td>Multiply: <code>O(n × m)</code></td></tr>
+<tr><td>Halving each step</td><td><code>O(log n)</code></td></tr>
+<tr><td>Constants</td><td>Drop them: <code>O(3n)</code> is <code>O(n)</code></td></tr>
+</table></div>
+<div><h2>Python's costs, worth memorizing</h2>
+<table class="code tight"><tr><th>Operation</th><th>Cost</th></tr>
+<tr><td>list[i], list.append</td><td><code>O(1)</code></td></tr>
+<tr><td>list.insert(0, x), pop(0)</td><td><code>O(n)</code>: everything shifts</td></tr>
+<tr><td>x in list</td><td><code>O(n)</code></td></tr>
+<tr><td>x in set, dict[k]</td><td><code>O(1)</code> on average</td></tr>
+<tr><td>sorted(xs)</td><td><code>O(n log n)</code></td></tr>
+<tr><td>deque.appendleft</td><td><code>O(1)</code></td></tr>
+<tr><td>heapq.heappush</td><td><code>O(log n)</code></td></tr></table></div>
+<div><h2>In SQL and pandas</h2>
+<ul><li>Indexed filter: <code>O(log n)</code>. No index: a full scan, <code>O(n)</code>.</li><li>Hash join: about <code>O(n + m)</code>. A non-equality join can be <code>O(n × m)</code>.</li><li>Vectorized pandas is still <code>O(n)</code>, with a far smaller constant.</li></ul></div>
+<div class="panel dark"><h2>Rules of thumb</h2>
+<ul class="do" style="color:#e8ecf2"><li>Lookup inside a loop? Make it a set or dict.</li><li>Fix the algorithm before buying a bigger machine.</li></ul></div>
+</section>
+</main>
+<footer><span>Big-O describes the worst case as n grows. "Average" is noted where it differs, as with hash lookups.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>
