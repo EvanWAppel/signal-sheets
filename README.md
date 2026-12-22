@@ -20,6 +20,7 @@ Technical-only two-pagers, printed front and back:
 | Topic | Sheet |
 |---|---|
 | REVL, with a worked example | `sheets/revl-technical-2p.html` |
+| Claude Code for beginners, with a first REVL project | `sheets/claude-code-technical.html` |
 | Regex for analysts | `sheets/regex-technical.html` |
 | The command line (bash front, PowerShell back) | `sheets/command-line-technical.html` |
 | AGENTS.md, explained | `sheets/agents-md-technical.html` |
