@@ -6,7 +6,7 @@ def title(f):
     t=re.search(r'<h1[^>]*>(.*?)</h1>',(S/f).read_text(),re.S).group(1)
     return html.unescape(re.sub(r'<[^>]+>','',t.replace('<br>',' '))).strip()
 core=[("Agentic AI","agentic"),("REVL","revl"),("Agile","agile"),("SDLC","sdlc"),("Git","git"),("Python: getting started","python"),("SQL","sql")]
-two=[("REVL, worked example","revl-technical-2p"),("AGENTS.md","agents-md-technical"),("Notebooks vs. scripts","notebooks-vs-scripts-technical"),("Command line","command-line-technical"),("Regex","regex-technical")]
+two=[("REVL, worked example","revl-technical-2p"),("Claude Code, first steps","claude-code-technical"),("AGENTS.md","agents-md-technical"),("Notebooks vs. scripts","notebooks-vs-scripts-technical"),("Command line","command-line-technical"),("Regex","regex-technical")]
 adv=[("Good coding practices","coding-practices"),("Type hints","type-hints"),("Data structures","data-structures"),("Big-O notation","big-o"),
 ("Machine learning","ml-python"),("Feature selection","feature-selection"),("MCP","mcp"),("LangChain","langchain"),
 ("Databases compared","databases"),("Snowflake","snowflake"),("AWS for analysts","aws"),("Graph databases","graph-databases"),

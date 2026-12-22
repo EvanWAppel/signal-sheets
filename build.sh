@@ -33,7 +33,7 @@ for folder in (pdf, adv):
 # Everything, in reading order.
 order = ["revl", "git", "python", "sql", "agentic", "agile", "sdlc"]
 parts = [pdf / f"{t}-{e}.pdf" for t in order for e in ("technical", "executive")]
-parts += [pdf / f"{t}-technical.pdf" for t in ("regex", "command-line", "agents-md", "notebooks-vs-scripts")]
+parts += [pdf / f"{t}-technical.pdf" for t in ("claude-code", "regex", "command-line", "agents-md", "notebooks-vs-scripts")]
 
 # Reader packages, ordered like an inverted pyramid: AI first, then how the
 # work moves through a team, then the tools. A blank page is added where
@@ -51,7 +51,7 @@ def package(names, out):
     (pdf / "packages").mkdir(exist_ok=True)
     w.write(str(pdf / "packages" / out))
 package(["package-technical-cover", "agentic-technical", "revl-technical-2p",
-         "agents-md-technical", "notebooks-vs-scripts-technical", "agile-technical",
+         "claude-code-technical", "agents-md-technical", "notebooks-vs-scripts-technical", "agile-technical",
          "sdlc-technical", "git-technical", "python-technical", "sql-technical",
          "command-line-technical", "regex-technical"], "signal-sheets-technical.pdf")
 package(["package-executive-cover", "agentic-executive", "revl-executive",

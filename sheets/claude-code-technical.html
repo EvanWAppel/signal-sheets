@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Claude Code — Start here edition, two pages</title><link rel="stylesheet" href="sheet.css">
+<style>
+.door{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px 9px}
+.door h2{margin-bottom:2px}
+.door ol{margin-top:5px}
+.door pre{margin:3px 0 4px;font-size:7.7pt}
+.win{border-radius:7px;overflow:hidden;margin:7px 0 4px;border:1px solid var(--char);height:1.12in;font-size:7.5pt;line-height:1.4}
+.bar{background:var(--char);display:flex;gap:4px;align-items:center;padding:4px 7px;color:#b9c0cc;font-size:7pt;height:18px}
+.bar i{width:6px;height:6px;border-radius:50%;background:#6b7380}.bar span{margin-left:5px}
+.app{display:grid;grid-template-columns:.78in minmax(0,1fr);height:calc(100% - 18px)}
+.side{background:var(--slate);padding:6px;border-right:1px solid var(--line)}
+.side b,.side span{display:block;padding:1px 5px;border-radius:4px}.side b{background:var(--blue);color:#fff}
+.chat{padding:7px 9px;display:flex;flex-direction:column;justify-content:space-between}
+.box{border:1px solid #9aa3b2;border-radius:5px;padding:3px 6px;color:var(--mute)}
+.chips{display:flex;gap:4px;margin-top:4px}.chips span{background:var(--slate);border-radius:4px;padding:1px 6px;white-space:nowrap}.chips .on{background:var(--blue);color:#fff;font-weight:600}
+.term{background:#2c3037;color:#e8ecf2;height:calc(100% - 18px);padding:7px 9px;font:7.5pt/1.5 "JetBrains Mono",monospace}
+.term .k{color:#8fb4ff}.term .c{color:#a5aebb}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.modes>div{border-top:4px solid var(--line);padding-top:5px;font-size:8.6pt}.modes b{display:block;font:700 11pt/1.2 Outfit,sans-serif}
+.modes>.on{border-color:var(--blue)}
+.revl{display:grid;grid-template-columns:.95in minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.15fr);gap:0 13px}
+.revl>*{padding:8px 0;border-top:1px solid var(--line)}
+.revl>.hd{border:0;padding:0 0 4px;font:700 10pt Outfit,sans-serif}
+.revl .big{font:800 34pt/.9 Outfit,sans-serif;color:var(--blue)}.revl .big span{display:block;font:700 9.6pt/1.2 Outfit,sans-serif;color:var(--char);margin-top:5px}
+.revl .prompt{margin:0 0 5px}.revl .prompt:last-child{margin-bottom:0}
+.revl .you{background:var(--slate);padding-inline:10px;margin-right:0}
+.revl .hd.you{border-radius:8px 8px 0 0;padding:5px 10px 4px;margin-top:-5px}
+.diff{font:7.8pt/1.55 "JetBrains Mono",monospace;border-radius:6px;overflow:hidden;border:1px solid var(--line);margin:5px 0}
+.diff div{padding:1px 8px;white-space:pre}.diff .m{background:#fde4e1}.diff .p{background:#dfe9fb}
+</style></head>
+<body><div class="page">
+<header>
+<div class="kicker"><b>Start here</b><span>Signal Sheets · Working with AI · No coding experience needed</span></div>
+<h1>Claude Code: hand off the typing, <em>keep the judgment</em></h1>
+<p class="dek">Think of a brilliant new hire who types fast, has read everything, and started this morning. You bring the goal. Claude Code does the work in front of you.</p>
+<img class="badge" src="../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main style="gap:.15in">
+<section><h2>What's different from a chat window</h2>
+<p>A chat window hands you text to copy somewhere else. Claude Code works inside a folder on your computer: it opens the files, changes them, runs them and reports back.</p>
+<svg viewBox="0 0 720 124" width="100%" style="display:block;margin-top:7px" role="img" aria-label="You give Claude Code goals and approval in plain English. Claude Code reads, writes and runs files in your project folder.">
+<defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22252A"/></marker></defs>
+<rect x="1" y="6" width="156" height="112" rx="10" fill="#EEF1F5"/>
+<text x="79" y="34" text-anchor="middle" font-size="16" font-weight="700" style="font-family:Outfit" fill="#22252A">You</text>
+<g font-size="11.5" text-anchor="middle" fill="#22252A"><text x="79" y="57">set the goal</text><text x="79" y="75">answer questions</text><text x="79" y="93">check the work</text></g>
+<rect x="282" y="6" width="156" height="112" rx="10" fill="#2D6CDF"/>
+<text x="360" y="34" text-anchor="middle" font-size="16" font-weight="700" style="font-family:Outfit" fill="#fff">Claude Code</text>
+<g font-size="11.5" text-anchor="middle" fill="#fff"><text x="360" y="57">asks and plans</text><text x="360" y="75">writes the code</text><text x="360" y="93">runs it and tests it</text></g>
+<path d="M563 18a8 8 0 0 1 8-8h42l11 12h87a8 8 0 0 1 8 8v80a8 8 0 0 1-8 8H571a8 8 0 0 1-8-8z" fill="#22252A"/>
+<text x="641" y="44" text-anchor="middle" font-size="16" font-weight="700" style="font-family:Outfit" fill="#fff">Project folder</text>
+<g font-size="11.5" text-anchor="middle" fill="#e8ecf2"><text x="641" y="66">the plan</text><text x="641" y="84">the code</text><text x="641" y="102">the results</text></g>
+<g stroke="#22252A" stroke-width="2" marker-end="url(#a1)"><path d="M165 46H274"/><path d="M274 88H165"/><path d="M446 46H555"/><path d="M555 88H446"/></g>
+<g font-size="11" font-weight="600" text-anchor="middle" fill="#22252A"><text x="219" y="37">plain English</text><text x="219" y="105">questions, changes</text><text x="500" y="37">edits, runs</text><text x="500" y="105">files, errors</text></g>
+</svg></section>
+<section><h2>Two doors, same worker</h2>
+<p>Which one should you use? Either works. If you've never opened a terminal, take the first door.</p>
+<div class="even" style="display:grid;gap:13px;margin-top:7px">
+<div style="display:flex;flex-direction:column;gap:11px"><div class="door" style="flex:1"><h2><span class="n">A</span>The desktop app</h2>
+<div class="win"><div class="bar"><i></i><i></i><i></i><span>Claude</span></div><div class="app"><div class="side"><span>Chat</span><b>Code</b></div><div class="chat"><div>Which files should I combine?</div><div><div class="box">Type what you want, in plain English</div><div class="chips"><span>Local</span><span>first-project</span><span class="on">Manual</span></div></div></div></div></div>
+<ol><li>Download it from <b>claude.com/download</b>. Install it and sign in.</li><li>Make an empty folder named <code>first-project</code>.</li><li>In the app, click the <b>Code</b> tab.</li><li>By the prompt box, choose <b>Local</b>, then your folder.</li><li>Set the permission mode to <b>Manual</b>.</li><li>Type a message and press Enter. You're in.</li></ol></div>
+<div class="panel" style="font-size:8.7pt"><b>For either door:</b> you need a paid Claude plan, yours or your employer's. Claude can read what's in the folder, so only put files there that you're allowed to share with it.</div></div>
+<div class="door"><h2><span class="n">B</span>The terminal (the CLI)</h2>
+<div class="win"><div class="bar"><i></i><i></i><i></i><span>Terminal</span></div><div class="term"><span class="c">first-project $</span> claude<br><br>Which files should I combine?<br><span class="k">&gt;</span> Type what you want, in plain English<br><span class="c">manual mode on</span></div></div>
+<ol><li>Open <b>Terminal</b> (Mac) or <b>PowerShell</b> (Windows).</li><li>Paste the line for your system and press Enter:
+<pre><span class="c"># Mac or Linux</span>
+curl -fsSL https://claude.ai/install.sh | bash
+<span class="c"># Windows PowerShell</span>
+irm https://claude.ai/install.ps1 | iex</pre></li>
+<li>In a new window, run these one at a time, then sign in:
+<pre>mkdir first-project
+cd first-project
+claude</pre></li>
+<li>Press <b>Shift+Tab</b> until it says <b>manual mode on</b>.</li></ol></div>
+</div></section>
+<section><h2>Who says yes? Choose how much rope to give</h2>
+<div class="modes">
+<div class="on"><b>Manual <span class="tag">Start here</span></b>Asks before it edits a file or runs a command. Slow on purpose.</div>
+<div><b>Accept edits</b>Edits files freely, and still asks before most commands.</div>
+<div><b>Plan</b>Looks around and proposes an approach before changing files.</div>
+<div><b>Auto</b>Works without routine prompts. A background check blocks risky steps. The terminal often opens here.</div></div></section>
+</main>
+<footer><span>Windows drawn here are simplified. Steps checked December 2026 against code.claude.com/docs.</span><span>Signal Sheets · Evan W. Appel · v0.1 · 1 of 2</span></footer>
+</div>
+<div class="page">
+<header class="slim">
+<div class="kicker"><b>Start here</b><span>Signal Sheets · Working with AI · Claude Code</span></div>
+<h1>Your first project: <em>one trip around REVL</em></h1>
+<img class="badge" src="../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main style="gap:.15in">
+<section><p style="font-size:9.8pt"><b>REVL</b> stands for Requirements, Execute, Verify, Loop. It's how you'd manage any new hire: agree on the job, let them work, check it, then do the next piece better. Practice on made-up sales files first.</p></section>
+<section style="display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center"><h2 style="margin:0">First, set up</h2><div class="prompt" style="margin:0">Set up Git in this folder. Make three small sample files of monthly sales by region: January, February and March. Invent the numbers. Then commit.</div></section>
+<section class="revl">
+<div class="hd"></div><div class="hd">You type</div><div class="hd">Claude does</div><div class="hd you">Your job</div>
+<div class="big">R<span>Requirements</span></div>
+<div><div class="prompt">I want one summary of total sales by region from these files. Interview me, one question at a time, until the plan is clear. Then write it to PRD.md. Don't write any code yet.</div>
+<div class="prompt">Turn PRD.md into TASKS.md: small checkbox tasks, each with a test.</div></div>
+<div><p>Asks what you hadn't thought to say. What should the summary look like? What if a month is missing?</p><p>Writes your answers into <b>PRD.md</b>, the plan, and <b>TASKS.md</b>, the to-do list.</p></div>
+<div class="you"><p><b>Answer, then read.</b> "I don't know, what do you suggest?" is a fine answer.</p><p>Open both files from your folder. If the plan is wrong, say so now, while it's only words.</p></div>
+<div class="big">E<span>Execute</span></div>
+<div><div class="prompt">Do the first task in TASKS.md, then stop. Check it off and tell me what you did in plain English.</div></div>
+<div><p>Writes code and runs it. In Manual mode it shows you each change or command first, and waits for your yes.</p></div>
+<div class="you"><p><b>Read before you approve.</b> If you can't tell what a request does, say no and ask: "What does this do, and why do you need it?"</p></div>
+<div class="big">V<span>Verify</span></div>
+<div><div class="prompt">Run the tests and show me the results. Then walk me through what changed and what you assumed.</div></div>
+<div><p>Runs the checks, reports what passed or failed, and explains its work.</p></div>
+<div class="you"><p><b>Trust, but verify.</b> Add up one region by hand and compare. You don't need to read code to catch a wrong total.</p></div>
+<div class="big">L<span>Loop</span></div>
+<div><div class="prompt">Commit this. Update PRD.md with what we learned, and add any lasting rules to AGENTS.md.</div><div class="prompt">Do the next task in TASKS.md, then stop.</div></div>
+<div><p>Saves a version you can return to, and writes down the lesson. It reads <b>AGENTS.md</b> at the start of each session, so the rule carries over.</p></div>
+<div class="you"><p><b>Go around again,</b> one task at a time, until the boxes are checked. The first pass won't be perfect. It isn't supposed to be.</p></div>
+</section>
+<section class="even" style="display:grid;gap:.24in">
+<div><h2>How to read a change</h2>
+<p>Claude shows its edits as a <b>diff</b>, like tracked changes in a document. Minus is the old line, plus is the new one.</p>
+<div class="diff"><div>  # Add up sales for each region</div><div class="m">- months = ["January", "February"]</div><div class="p">+ months = ["January", "February", "March"]</div></div>
+<p>Ask two things of every diff. Is this what I asked for? Did it touch anything I didn't mention?</p></div>
+<div><h2>When something feels off</h2>
+<table class="tight"><tr><th style="width:42%">What you see</th><th>What to do</th></tr>
+<tr><td>It's off course</td><td>Press Esc or Stop, then correct it</td></tr>
+<tr><td>You've corrected it twice</td><td>New session, clearer prompt</td></tr>
+<tr><td>It made a mess</td><td><i>Take us back to the last commit</i></td></tr>
+<tr><td>An error full of red text</td><td><i>Explain this, then fix the cause</i></td></tr>
+<tr><td>You're lost</td><td><i>Read TASKS.md. Where are we?</i></td></tr></table></div>
+</section>
+<section class="panel dark"><h2>Words you'll hear</h2>
+<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px 13px;font-size:8.4pt;line-height:1.36">
+<div><h3 style="margin-top:0">Prompt</h3>What you type to Claude. Ordinary sentences work.</div>
+<div><h3 style="margin-top:0">Session</h3>One conversation. Your files stay when it ends.</div>
+<div><h3 style="margin-top:0">Git commit</h3>A saved version of the project you can return to.</div>
+<div><h3 style="margin-top:0">Test</h3>A small automatic check that the code does its job.</div>
+<div><h3 style="margin-top:0">.md file</h3>A plain text file. Any text editor opens it.</div>
+</div></section>
+</main>
+<footer><span><b>REVL</b> is adapted from RECL, taught by Matt Harrison at PyCon US 2026.</span><span>Signal Sheets · Evan W. Appel · v0.1 · 2 of 2</span></footer>
+</div></body></html>
