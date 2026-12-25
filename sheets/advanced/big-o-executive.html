@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Big-O notation — Executive edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body class="exec"><div class="page">
+<header>
+<div class="kicker"><b>Executive</b><b class="adv">Advanced</b><span>Signal Sheets · Craft · Big-O notation</span></div>
+<h1>Big-O: <em>will it survive ten times the data?</em></h1>
+<p class="dek">A recipe for four works fine until you cook it for four hundred. Some steps just take longer; others fall apart. Big-O is the shorthand engineers use to say which kind of step a piece of code is, before growth finds out for you.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="even">
+<div class="full"><svg viewBox="0 0 720 190" width="100%" role="img" aria-label="On a small sample all approaches look alike. At full size, the quadratic one runs away.">
+<g font-family="Inter">
+<rect x="41" y="10" width="90" height="150" fill="#EEF1F5"/>
+<text x="86" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#5b6270">the sample</text>
+<text x="86" y="44" text-anchor="middle" font-size="10.5" fill="#5b6270">all look fine</text>
+<line x1="40" y1="160" x2="700" y2="160" stroke="#22252A" stroke-width="1.5"/><line x1="40" y1="10" x2="40" y2="160" stroke="#22252A" stroke-width="1.5"/>
+<text font-size="11" fill="#5b6270" transform="translate(28 150) rotate(-90)">work →</text>
+<text x="700" y="178" text-anchor="end" font-size="11" fill="#5b6270">size of the data →</text>
+<path d="M40 160 C140 158 220 120 300 12" fill="none" stroke="#FF6B5A" stroke-width="4"/>
+<path d="M40 160 L700 70" fill="none" stroke="#22252A" stroke-width="3"/>
+<path d="M40 160 C56 140 160 134 700 126" fill="none" stroke="#5b6270" stroke-width="3" stroke-dasharray="6 4"/>
+<path d="M40 157 L700 154" fill="none" stroke="#5b6270" stroke-width="2"/>
+<g font-family="Outfit" font-weight="700" font-size="13">
+<text x="310" y="24" fill="#FF6B5A">Quadratic: a loop inside a loop</text>
+<text x="560" y="80" fill="#22252A">Linear: read it all once</text>
+<text x="520" y="120" fill="#5b6270">Logarithmic: halve it each time</text>
+<text x="520" y="150" fill="#5b6270">Constant: go straight to it</text></g>
+</g></svg></div>
+<div class="full"><table><tr><th style="width:14%">Big-O</th><th style="width:14%">Name</th><th>Everyday picture</th><th style="width:22%">10× the data means</th></tr>
+<tr><td><b>O(1)</b></td><td>Constant</td><td>Grab the jar with your name on it</td><td>Same time</td></tr>
+<tr><td><b>O(log n)</b></td><td>Logarithmic</td><td>Find a word in a dictionary by halving the pages</td><td>A few more steps</td></tr>
+<tr><td><b>O(n)</b></td><td>Linear</td><td>Read every name on the list</td><td>10× the time</td></tr>
+<tr><td><b>O(n log n)</b></td><td>Sorting</td><td>Sort a deck by splitting and merging</td><td>A bit more than 10×</td></tr>
+<tr><td><b>O(n²)</b></td><td>Quadratic</td><td>Everyone at the party shakes everyone's hand</td><td>100× the time</td></tr>
+<tr><td><b>O(2ⁿ)</b></td><td>Exponential</td><td>Try every combination on a padlock</td><td>Out of reach, fast</td></tr></table></div>
+<div class="panel"><h2>Why it reaches the budget</h2>
+<ul class="do"><li><b>Growth is the plan.</b> More customers means more data, and the code must keep up.</li><li><b>Cloud bills track work.</b> A quadratic step makes cost grow faster than the business.</li><li><b>Fix the method first.</b> A better approach usually beats a bigger machine, and it keeps paying.</li></ul></div>
+<div class="panel"><h2>Warning signs</h2>
+<ul class="dont"><li><b>"It passed every test."</b> Tests run on small samples, where every curve looks flat.</li><li><b>Run time outpaces data.</b> Ten times the rows, a hundred times the wait.</li><li><b>Hardware first:</b> a bigger server ordered before anyone found the slow step.</li></ul></div>
+<div class="full"><h2>Four questions for your data team</h2>
+<div class="figs" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+<div class="fig"><b>At 10×?</b>What happens to this job when the data is ten times bigger?</div>
+<div class="fig"><b>Measured?</b>Has it been timed at two sizes, not just one?</div>
+<div class="fig"><b>Where's the slow step?</b>Has it been found with a profiler?</div>
+<div class="fig"><b>Method or machine?</b>Have we tried a better approach before more hardware?</div></div></div>
+</main>
+<footer><span>Big-O describes how work grows, not raw speed. Two linear jobs can still differ greatly in run time.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

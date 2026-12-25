@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>LangChain — Executive edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body class="exec"><div class="page">
+<header>
+<div class="kicker"><b>Executive</b><b class="adv">Advanced</b><span>Signal Sheets · AI engineering · LangChain and LangGraph</span></div>
+<h1>LangChain: <em>a travel adapter for AI models</em></h1>
+<p class="dek">LangChain is an open-source toolkit for building AI apps. Like a travel adapter, it lets one app plug into Claude, GPT or Gemini, so switching providers is a setting, not a rebuild. Useful, and one more part to own.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="even">
+<div class="full"><svg viewBox="0 0 720 120" width="100%" role="img" aria-label="Your application talks to one LangChain layer, which connects to interchangeable AI models, your tools and your documents">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22252A"/></marker></defs>
+<g font-family="Inter">
+<rect x="0" y="29" width="150" height="60" rx="10" fill="#22252A"/>
+<text x="75" y="56" text-anchor="middle" font-family="Outfit" font-weight="700" font-size="16" fill="#fff">Your AI app</text>
+<text x="75" y="75" text-anchor="middle" font-size="11" fill="#c3c9d4">built once</text>
+<rect x="210" y="2" width="150" height="114" rx="10" fill="#FF6B5A"/>
+<text x="285" y="56" text-anchor="middle" font-family="Outfit" font-weight="700" font-size="16" fill="#22252A">LangChain</text>
+<text x="285" y="75" text-anchor="middle" font-size="11" fill="#22252A">one standard interface</text>
+<g fill="#EEF1F5" stroke="#22252A"><rect x="430" y="2" width="130" height="30" rx="7"/><rect x="430" y="44" width="130" height="30" rx="7"/><rect x="430" y="86" width="130" height="30" rx="7"/><rect x="590" y="23" width="130" height="30" rx="7"/><rect x="590" y="65" width="130" height="30" rx="7"/></g>
+<g font-size="12" fill="#22252A" text-anchor="middle"><text x="495" y="21">Claude</text><text x="495" y="63">GPT</text><text x="495" y="105">Gemini</text><text x="655" y="42">Your tools</text><text x="655" y="84">Your documents</text></g>
+<g stroke="#22252A" stroke-width="2" fill="none" marker-end="url(#a)"><path d="M150 59H208"/><path d="M360 17H428"/><path d="M360 59H428"/><path d="M360 101H428"/><path d="M360 38H588"/><path d="M360 80H588"/></g>
+<text x="655" y="113" text-anchor="middle" font-size="10.5" font-weight="700" fill="#5b6270">ONE APP, ANY MODEL</text>
+</g></svg></div>
+<div class="full figs" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+<div class="fig"><b>Less lock-in</b>Compare providers on price and quality, and move without a rewrite.</div>
+<div class="fig"><b>Ready-made parts</b>Document search, tool connections and structured answers, off the shelf.</div>
+<div class="fig"><b>Set workflows</b>LangGraph, its sibling, runs multi-step workflows that save their place and can pause for approval.</div></div>
+<div class="full"><h2>Use it, or skip it?</h2>
+<table><tr><th style="width:44%">It earns its place when</th><th>It is overhead when</th></tr>
+<tr><td>You need to compare or switch model providers</td><td>One prompt to one model: the provider's own kit is simpler</td></tr>
+<tr><td>The app searches company documents to answer questions</td><td>A coding agent with MCP connectors already does the job</td></tr>
+</table></div>
+<div class="panel"><h2>Policies worth setting</h2>
+<ul class="do"><li><b>Pin versions.</b> Upgrade on purpose, with tests, not by accident.</li><li><b>Tracing on</b> from day one, so every answer can be traced to its steps.</li><li><b>Approved models only</b>, routed through the company's AI gateway.</li><li><b>Spend limits</b> per app, since one request can trigger many model calls.</li></ul></div>
+<div class="panel"><h2>Risks to watch</h2>
+<ul class="dont"><li><b>Churn:</b> the library moves fast, and tutorials age in months</li><li><b>Hidden cost:</b> layers of calls behind one button</li><li><b>Data in traces:</b> LangSmith is a separate, hosted product; check where traces go</li><li><b>Key person risk:</b> one engineer who understands the wiring</li></ul></div>
+<div class="full"><h2>Four questions for your AI team</h2>
+<div class="figs" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+<div class="fig"><b>Why this?</b>What does it do that the provider's own kit can't?</div>
+<div class="fig"><b>Could we switch?</b>Have we tested a second model provider?</div>
+<div class="fig"><b>Cost per answer?</b>How many model calls sit behind one answer?</div>
+<div class="fig"><b>Where do logs go?</b>Do logs with customer data leave our systems?</div></div></div>
+</main>
+<footer><span>Describes LangChain and LangGraph v1 (late 2025). Both are open source; LangSmith is a hosted add-on with free and paid plans.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

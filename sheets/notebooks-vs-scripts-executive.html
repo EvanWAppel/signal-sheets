@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Notebooks vs scripts — Executive edition</title><link rel="stylesheet" href="sheet.css"></head>
+<body class="exec"><div class="page">
+<header>
+<div class="kicker"><b>Executive</b><span>Signal Sheets · Working with AI · Notebooks vs .py</span></div>
+<h1>Notebooks explore. <em>Scripts can be rerun.</em></h1>
+<p class="dek">A notebook is a workbench: tools out, parts everywhere, every result in view. A script is a recipe card that anyone can follow top to bottom and get the same dish. Analysts need both. The trouble starts when a number in a board deck comes off the workbench and nobody can make it again.</p>
+<img class="badge" src="../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="even">
+<div class="full"><h2>Explore, promote, keep it thin</h2>
+<svg viewBox="0 0 720 96" width="100%" role="img" aria-label="Explore in a notebook, promote repeatable work into tested scripts, keep the notebook as a thin dashboard on top">
+<defs><marker id="nb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22252A"/></marker></defs>
+<rect x="0" y="4" width="210" height="56" rx="10" fill="#EEF1F5"/>
+<rect x="255" y="4" width="210" height="56" rx="10" fill="#FF6B5A"/>
+<rect x="510" y="4" width="210" height="56" rx="10" fill="#22252A"/>
+<g font-family="Outfit" font-weight="700" font-size="17" text-anchor="middle"><text x="105" y="38" fill="#22252A">1 Explore</text><text x="360" y="38" fill="#22252A">2 Promote</text><text x="615" y="38" fill="#fff">3 Keep it thin</text></g>
+<g stroke="#22252A" stroke-width="2.5" marker-end="url(#nb)"><line x1="213" y1="32" x2="250" y2="32"/><line x1="468" y1="32" x2="505" y2="32"/></g>
+<g font-size="12" fill="#5b6270" text-anchor="middle"><text x="105" y="80">in a notebook, to learn the data</text><text x="360" y="80">anything run twice becomes a tested script</text><text x="615" y="80">the notebook just calls it and charts it</text></g>
+</svg></div>
+<section><h2>Side by side</h2>
+<table><tr><th></th><th>Notebook</th><th>Script</th></tr>
+<tr><td><b>Best for</b></td><td>Exploring, charts, teaching</td><td>Anything that runs twice</td></tr>
+<tr><td><b>Rerun by others</b></td><td>“Which cells, in what order?”</td><td>One command</td></tr>
+<tr><td><b>Tested</b></td><td>Awkward</td><td>Routinely</td></tr>
+<tr><td><b>Change history</b></td><td>Noisy</td><td>Clean, line by line</td></tr>
+<tr><td><b>AI agents</b></td><td>Struggle</td><td>Home turf</td></tr></table></section>
+<section><h2>Why agents struggle with notebooks</h2>
+<ul class="dont"><li><b>Hidden memory.</b> A notebook remembers steps the file no longer shows. The analyst knows them. The agent can't.</li><li><b>Not plain text.</b> Code comes wrapped in bookkeeping and saved images, which cost tokens to read.</li><li><b>Hard to review.</b> One rerun changes the file everywhere, burying the real edits.</li></ul></section>
+<div class="panel"><h2>When a notebook is right</h2>
+<ul class="do"><li>The first hour with an unfamiliar dataset</li><li>A one-off chart nobody will rerun</li><li>Teaching, demos and walkthroughs</li><li>An analyst steering the agent cell by cell</li></ul></div>
+<div class="panel"><h2>What to require</h2>
+<ul class="do"><li>Every reported number rebuilds with one command</li><li>Recurring work lives in tested scripts</li><li>No passwords or customer data saved in notebooks</li><li>“Restart and Run All” passes before sharing</li></ul></div>
+<div class="full"><h2>Three questions for your team</h2>
+<div class="figs" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+<div class="fig"><b>Can we redo it?</b>Could someone else rebuild the analysis behind this number from scratch?</div>
+<div class="fig"><b>Where's the logic?</b>Does the work that runs every month live in a notebook or in tested scripts?</div>
+<div class="fig"><b>What is the agent editing?</b>Is the AI working in plain scripts, or rewriting notebooks?</div></div></div>
+</main>
+<footer><span>Notebooks aren't wrong. Restart and Run All is their honesty test, and a script passes it every time it runs.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

@@ -3,11 +3,18 @@
 # duplex sets (technical front, executive back), one combined PDF and the
 # technical and executive reader packages.
 set -euo pipefail
-python3 "$(dirname "$0")/tools/make_index.py"   # regenerate the index sheet
+python3 "$(dirname "$0")/tools/make_index.py"         # regenerate the index sheet
+python3 "$(dirname "$0")/tools/make_exec_cover.py"    # and the executive package cover
 cd "$(dirname "$0")"; mkdir -p pdf/duplex pdf/advanced
-render() {  # render <html> <pdf>
-  google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
-    --virtual-time-budget=8000 --print-to-pdf="$2" "file://$PWD/$1" 2>/dev/null
+# Chrome: $CHROME, else google-chrome on PATH, else the macOS app.
+CHROME="${CHROME:-$(command -v google-chrome || echo "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")}"
+render() {  # render <html> <pdf>; headless Chrome on macOS crashes now and then, so retry
+  for try in 1 2 3; do
+    "$CHROME" --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
+      --virtual-time-budget=8000 --print-to-pdf="$2" "file://$PWD/$1" 2>/dev/null && return
+    echo "render $1 failed (try $try)" >&2
+  done
+  return 1
 }
 for f in sheets/*.html; do render "$f" "pdf/$(basename "$f" .html).pdf"; done
 # The advanced category lives in its own folders.
@@ -33,7 +40,9 @@ for folder in (pdf, adv):
 # Everything, in reading order.
 order = ["revl", "git", "python", "sql", "agentic", "agile", "sdlc"]
 parts = [pdf / f"{t}-{e}.pdf" for t in order for e in ("technical", "executive")]
-parts += [pdf / f"{t}-technical.pdf" for t in ("claude-code", "regex", "command-line", "agents-md", "notebooks-vs-scripts")]
+parts += [pdf / "revl-technical-2p.pdf"]
+parts += [pdf / f"{t}-{e}.pdf" for t in ("claude-code", "regex", "command-line", "agents-md", "notebooks-vs-scripts")
+          for e in ("technical", "executive")]
 
 # Reader packages, ordered like an inverted pyramid: AI first, then how the
 # work moves through a team, then the tools. A blank page is added where
@@ -54,11 +63,6 @@ package(["package-technical-cover", "agentic-technical", "revl-technical-2p",
          "claude-code-technical", "agents-md-technical", "notebooks-vs-scripts-technical", "agile-technical",
          "sdlc-technical", "git-technical", "python-technical", "sql-technical",
          "command-line-technical", "regex-technical"], "signal-sheets-technical.pdf")
-package(["package-executive-cover", "agentic-executive", "revl-executive",
-         "agile-executive", "sdlc-executive", "git-executive", "python-executive",
-         "sql-executive", "coding-practices-executive", "ml-python-executive",
-         "snowflake-executive", "aws-executive", "languages-executive"],
-        "signal-sheets-executive.pdf")
 # Advanced: craft, machine learning, AI engineering, data platforms, other languages.
 ADV = ["coding-practices", "type-hints", "data-structures", "big-o",
        "ml-python", "feature-selection", "mcp", "langchain",
@@ -66,6 +70,13 @@ ADV = ["coding-practices", "type-hints", "data-structures", "big-o",
        "languages", "typescript", "java", "kotlin", "rust"]
 package(["package-advanced-cover"] + [f"{t}-technical" for t in ADV],
         "signal-sheets-advanced.pdf")
+# Executive: the order lives in tools/make_exec_cover.py, so the cover's
+# page numbers always match.
+import sys; sys.path.insert(0, "tools")
+from make_exec_cover import order as exec_order
+package(["package-executive-cover"] + exec_order(), "signal-sheets-executive.pdf")
+n = len(PdfReader(str(pdf / "packages" / "signal-sheets-executive.pdf")).pages)
+assert n == 1 + len(exec_order()), f"executive package is {n} pages; the cover numbers one page per sheet"
 # The combined PDF gets the advanced sheets too.
 extra = [adv / f"{t}-{e}.pdf" for t in ADV for e in ("technical", "executive")]
 # The index goes first. It's built from every sheet's headline.

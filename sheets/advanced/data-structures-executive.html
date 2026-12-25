@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Data structures — Executive edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body class="exec"><div class="page">
+<header>
+<div class="kicker"><b>Executive</b><b class="adv">Advanced</b><span>Signal Sheets · Craft · Data structures</span></div>
+<h1>Data structures: <em>the shape decides the speed</em></h1>
+<p class="dek">A kitchen keeps plates in a stack, spices on a labeled rack and the guest list on the fridge. Each container fits one job. Software works the same way, and the right container can turn an hour-long job into seconds without new hardware.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="even">
+<div class="full"><svg viewBox="0 0 720 150" width="100%" role="img" aria-label="Checking a list means looking at every item. Checking a labeled set goes straight to the answer.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22252A"/></marker></defs>
+<g font-family="Inter">
+<text x="0" y="12" font-size="11.5" font-weight="700" fill="#5b6270">THE SAME QUESTION: "IS THIS ACCOUNT ON THE WATCHLIST?"</text>
+<text x="0" y="36" font-family="Outfit" font-weight="700" font-size="14" fill="#22252A">A row of jars (a list)</text>
+<g fill="#EEF1F5" stroke="#22252A" stroke-width="1.2"><rect x="0" y="46" width="34" height="40" rx="5"/><rect x="40" y="46" width="34" height="40" rx="5"/><rect x="80" y="46" width="34" height="40" rx="5"/><rect x="120" y="46" width="34" height="40" rx="5"/><rect x="160" y="46" width="34" height="40" rx="5"/><rect x="200" y="46" width="34" height="40" rx="5"/><rect x="240" y="46" width="34" height="40" rx="5"/><rect x="280" y="46" width="34" height="40" rx="5" fill="#FF6B5A"/></g>
+<path d="M4 96 H310" stroke="#22252A" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="0" y="116" font-size="11" fill="#22252A">Open every jar until you find it.</text>
+<text x="0" y="132" font-size="11" fill="#5b6270">Twice the data, twice the work, on every check.</text>
+<text x="400" y="36" font-family="Outfit" font-weight="700" font-size="14" fill="#22252A">A labeled rack (a set or map)</text>
+<g fill="#EEF1F5" stroke="#22252A" stroke-width="1.2"><rect x="400" y="46" width="70" height="18" rx="4"/><rect x="476" y="46" width="70" height="18" rx="4"/><rect x="552" y="46" width="70" height="18" rx="4"/><rect x="628" y="46" width="70" height="18" rx="4"/><rect x="400" y="68" width="70" height="18" rx="4"/><rect x="476" y="68" width="70" height="18" rx="4"/><rect x="552" y="68" width="70" height="18" rx="4" fill="#FF6B5A"/><rect x="628" y="68" width="70" height="18" rx="4"/></g>
+<path d="M587 106 V90" stroke="#22252A" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="400" y="116" font-size="11" fill="#22252A">Go straight to the labeled slot.</text>
+<text x="400" y="132" font-size="11" fill="#5b6270">About one step per check, however big it gets.</text>
+</g></svg></div>
+<div class="full"><table><tr><th style="width:17%">Container</th><th style="width:19%">Kitchen picture</th><th>What it's good for, in business terms</th></tr>
+<tr><td><b>List</b></td><td>Row of jars</td><td>Records kept in order and read start to finish</td></tr>
+<tr><td><b>Map</b></td><td>Spice rack</td><td>Look up a customer or account by its ID. The workhorse.</td></tr>
+<tr><td><b>Set</b></td><td>Guest list</td><td>"Have we seen it?" checks, watchlists, removing duplicates</td></tr>
+<tr><td><b>Queue</b></td><td>Ticket rail</td><td>Work handled first in, first out: jobs, requests, buffers</td></tr>
+<tr><td><b>Tree</b></td><td>Org chart</td><td>Hierarchies: product categories, folders, reporting lines</td></tr>
+<tr><td><b>Graph</b></td><td>Subway map</td><td>Things linked to things: referrals, money transfers, fraud rings</td></tr></table></div>
+<div class="panel"><h2>Why it reaches the budget</h2>
+<ul class="do"><li><b>Compute is billed by the time it runs.</b> A slow container is a recurring charge.</li><li><b>Speed is a feature.</b> A report that runs in seconds gets used; one that runs overnight gets skipped.</li><li><b>Graphs see what tables hide.</b> A chain of transfers across five accounts is one question to a graph.</li><li><b>Fix the design first.</b> It is usually cheaper than a bigger machine.</li></ul></div>
+<div class="panel"><h2>Warning signs</h2>
+<ul class="dont"><li><b>"It worked on the sample."</b> The full table is where a poor choice shows.</li><li><b>Run times grow faster than the data.</b> Double the rows, four times the wait.</li><li><b>Row-by-row loops</b> over tables built for whole-column math.</li><li><b>"We need a bigger server"</b> before anyone has measured where time goes.</li></ul></div>
+<div class="full"><h2>Four questions for your data team</h2>
+<div class="figs" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+<div class="fig"><b>How does it scale?</b>What happens to run time if the data doubles?</div>
+<div class="fig"><b>Tested at full size?</b>Or only on a sample?</div>
+<div class="fig"><b>Where's the time?</b>Has the slow step been measured, not guessed?</div>
+<div class="fig"><b>Is it a network?</b>Would a graph answer this better than a table?</div></div></div>
+</main>
+<footer><span>Names here are Python's. Every language has the same containers under other names.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

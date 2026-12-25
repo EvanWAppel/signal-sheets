@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Regex — Executive edition</title><link rel="stylesheet" href="sheet.css"></head>
+<body class="exec"><div class="page">
+<header>
+<div class="kicker"><b>Executive</b><span>Signal Sheets · Regex for analysts</span></div>
+<h1>Regular expressions: <em>search by shape, not by spelling</em></h1>
+<p class="dek">A regular expression, or regex, is a cookie cutter for text. Instead of naming the exact words to find, the analyst describes their shape, such as “two letters, then eight digits,” and the computer finds everything that fits. It's a small skill that cleans up a lot of messy data.</p>
+<img class="badge" src="../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="even">
+<div class="full"><svg viewBox="0 0 720 122" width="100%" role="img" aria-label="One pattern, two letters then eight digits, checked against four account numbers: two fit, two don't">
+<text x="0" y="11" font-size="11.5" font-weight="700" fill="#5b6270">THE CUTTER: AN ACCOUNT NUMBER IS…</text>
+<g font-family="Outfit" font-weight="700" font-size="15" text-anchor="middle">
+<rect x="0" y="18" width="80" height="36" rx="8" fill="#FF6B5A"/><text x="40" y="41" fill="#22252A">letter</text>
+<rect x="88" y="18" width="80" height="36" rx="8" fill="#FF6B5A"/><text x="128" y="41" fill="#22252A">letter</text>
+<rect x="176" y="18" width="200" height="36" rx="8" fill="#22252A"/><text x="276" y="41" fill="#fff">exactly 8 digits</text></g>
+<text x="400" y="33" font-size="12" fill="#5b6270">Written as a regex, this is about a dozen</text>
+<text x="400" y="49" font-size="12" fill="#5b6270">characters, and it runs over millions of rows.</text>
+<text x="0" y="75" font-size="11.5" font-weight="700" fill="#5b6270">WHAT THE DATA ACTUALLY CONTAINS</text>
+<g font-family="JetBrains Mono" font-size="13.5">
+<rect x="0" y="82" width="172" height="38" rx="8" fill="#EEF1F5"/><text x="12" y="106" fill="#22252A">TX40021877</text><text x="156" y="106" text-anchor="end" font-family="Inter" font-weight="700" fill="#FF6B5A">✓</text>
+<rect x="182" y="82" width="172" height="38" rx="8" fill="#EEF1F5"/><text x="194" y="106" fill="#22252A">acct NV00918273</text>
+<rect x="364" y="82" width="172" height="38" rx="8" fill="#fff" stroke="#d5dbe4"/><text x="376" y="106" fill="#5b6270">TX4002187</text><text x="520" y="106" text-anchor="end" font-family="Inter" font-weight="700" fill="#5b6270">✕</text>
+<rect x="546" y="82" width="174" height="38" rx="8" fill="#fff" stroke="#d5dbe4"/><text x="558" y="106" fill="#5b6270">4X40021877</text><text x="704" y="106" text-anchor="end" font-family="Inter" font-weight="700" fill="#5b6270">✕</text></g>
+<text x="342" y="106" text-anchor="end" font-family="Inter" font-weight="700" font-size="13.5" fill="#FF6B5A">✓</text>
+</svg></div>
+<div class="full figs" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+<div class="fig"><b>Clean</b>Strip the dashes, dots and brackets from phone numbers so they all look alike.</div>
+<div class="fig"><b>Extract</b>Pull account IDs, dates or dollar amounts out of free-text notes.</div>
+<div class="fig"><b>Validate</b>Flag every record whose ZIP code or ID has the wrong shape.</div>
+<div class="fig"><b>Search</b>Find every report and query that touches a given table.</div></div>
+<section><h2>Shape, not truth</h2>
+<p>A regex checks form, not facts. “2026-02-31” is a perfectly shaped date that doesn't exist, and a well-formed account number can still belong to nobody. Pair a shape check with a real lookup when it matters.</p>
+<p>It's the wrong tool for nested structure, like web pages or JSON. Those need a proper parser.</p></section>
+<div class="panel">
+<blockquote>“Some people, when confronted with a problem, think ‘I know, I'll use regular expressions.’ Now they have two problems.”<cite>Jamie Zawinski, Usenet, 1997</cite></blockquote>
+<p style="margin-top:8px">It's half true. On a short, well-defined shape, regex is precise. Stretched past that, it fails quietly.</p></div>
+<div class="panel"><h2>What to require</h2>
+<ul class="do"><li>A test list of hits and misses for every pattern</li><li>Patterns written in readable, commented form</li><li>A trial on a few rows before the whole table</li><li>Only made-up samples in online regex testers</li></ul></div>
+<div class="panel"><h2>Risks to watch</h2>
+<ul class="dont"><li><b>Silent misses:</b> too narrow, skips real records</li><li><b>False matches:</b> too loose, catches wrong ones</li><li><b>Write-only code:</b> one-liners nobody can read</li><li><b>Dialects:</b> each database differs slightly</li></ul></div>
+<div class="full"><h2>Why it matters with AI</h2>
+<p>AI agents write regular expressions quickly and confidently. Confidence isn't proof. Ask for every pattern with its test list attached. The list doubles as documentation, and it stops anyone, human or agent, from quietly breaking the pattern later. Ask it to explain each piece in plain English, too, so the person who approves it knows what it does.</p></div>
+</main>
+<footer><span>Python, Snowflake, BigQuery, PostgreSQL and most tools speak regex. The basics agree; the edges differ.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

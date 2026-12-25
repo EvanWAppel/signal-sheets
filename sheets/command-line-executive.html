@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>The command line — Executive edition</title><link rel="stylesheet" href="sheet.css"></head>
+<body class="exec"><div class="page">
+<header>
+<div class="kicker"><b>Executive</b><span>Signal Sheets · The command line</span></div>
+<h1>The command line: <em>work you can read, repeat and review</em></h1>
+<p class="dek">A point-and-click app is a menu with pictures: you can only order what's shown. The command line, or terminal, is talking to the chef. You ask for exactly what you want, write the order down, and place it again tomorrow. AI agents work here too, so it's where their requests get approved.</p>
+<img class="badge" src="../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="even">
+<section><h2>Pointing versus typing</h2>
+<table><tr><th></th><th>Point and click</th><th>Command line</th></tr>
+<tr><td><b>Repeat it</b></td><td>Click it all again</td><td>Rerun one saved line</td></tr>
+<tr><td><b>Record it</b></td><td>Memory, or a screenshot</td><td>The command is the record</td></tr>
+<tr><td><b>Scale it</b></td><td>One file at a time</td><td>A thousand files, same effort</td></tr>
+<tr><td><b>Review it</b></td><td>Watch over a shoulder</td><td>Read it, like a sentence</td></tr>
+<tr><td><b>Learn it</b></td><td>Minutes</td><td>A few weeks of habit</td></tr></table></section>
+<section><h2>Why it matters now</h2>
+<p>An AI agent doesn't click. It types commands, and a careful setup asks a person to approve each one before it runs. An analyst who can't read a command is approving it blind.</p>
+<p>The bar isn't fluency. It's being able to read a line and say what it will do, the way a manager reads an expense report without having to keep the books.</p></section>
+<div class="full"><h2>Pipes: an assembly line for text</h2>
+<svg viewBox="0 0 720 104" width="100%" role="img" aria-label="An assembly line: a loan file passes through stations that keep one column, sort, count and keep the top ten">
+<defs><marker id="pl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22252A"/></marker></defs>
+<g font-family="Outfit" font-weight="700" font-size="16" text-anchor="middle">
+<rect x="0" y="12" width="128" height="52" rx="10" fill="#22252A"/><text x="64" y="44" fill="#fff">Loan file</text>
+<rect x="148" y="12" width="128" height="52" rx="10" fill="#EEF1F5"/><text x="212" y="44" fill="#22252A">Keep region</text>
+<rect x="296" y="12" width="128" height="52" rx="10" fill="#EEF1F5"/><text x="360" y="44" fill="#22252A">Sort</text>
+<rect x="444" y="12" width="128" height="52" rx="10" fill="#EEF1F5"/><text x="508" y="44" fill="#22252A">Count</text>
+<rect x="592" y="12" width="128" height="52" rx="10" fill="#FF6B5A"/><text x="656" y="44" fill="#22252A">Top 10</text></g>
+<g stroke="#22252A" stroke-width="2.5" marker-end="url(#pl)"><line x1="129" y1="38" x2="145" y2="38"/><line x1="277" y1="38" x2="293" y2="38"/><line x1="425" y1="38" x2="441" y2="38"/><line x1="573" y1="38" x2="589" y2="38"/></g>
+<g font-size="12" fill="#5b6270" text-anchor="middle"><text x="64" y="82">a million rows</text><text x="212" y="82">one column</text><text x="360" y="82">in order</text><text x="508" y="82">rows per region</text><text x="656" y="82">the answer</text></g>
+<text x="360" y="101" text-anchor="middle" font-size="11.5" font-weight="600" fill="#22252A">Each station does one small job and hands its output on. The whole line is one typed command, saved and rerun.</text>
+</svg></div>
+<div class="panel"><h2>Risks to watch</h2>
+<ul class="dont"><li><b>No trash can:</b> deleted from the terminal is gone for good</li><li><b>Administrator rights</b> granted “just this once”</li><li><b>Unread scripts</b> downloaded and run in one line</li><li><b>Passwords typed</b> into commands land in the history</li></ul></div>
+<div class="panel"><h2>What to require</h2>
+<ul class="do"><li>Repeated steps saved as scripts in Git, not retyped</li><li>No secrets in commands; keep them in protected files</li><li>Script permissions on work machines decided with IT</li><li>Time set aside for analysts to learn the basics</li></ul></div>
+<div class="full"><h2>Questions to ask your team</h2>
+<ul style="columns:2;column-gap:.28in"><li>Can each analyst read a command an agent wants to run?</li><li>Which of our recurring tasks are still done by hand?</li><li>Where do the scripts for our monthly reports live?</li><li>Who on the team has administrator access, and why?</li></ul></div>
+</main>
+<footer><span>Mac and Linux use bash or zsh. Windows uses PowerShell, or bash through Git Bash or WSL.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>
