@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Python type hints — Executive edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body class="exec"><div class="page">
+<header>
+<div class="kicker"><b>Executive</b><b class="adv">Advanced</b><span>Signal Sheets · Craft · Type hints in Python</span></div>
+<h1>Type hints: <em>catch it at the desk, not at 2 a.m.</em></h1>
+<p class="dek">An electrician labels every wire so the next person doesn't have to trace it by hand. Type hints are those labels for data: what goes into each piece of code and what comes out. A program called a type checker reads them and flags mistakes before anything runs.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="even">
+<div class="full"><svg viewBox="0 0 720 150" width="100%" role="img" aria-label="The later a bug is caught, the more it costs. Type hints move the catch to the earliest stage.">
+<g font-family="Inter">
+<text x="0" y="12" font-size="11.5" font-weight="700" fill="#5b6270">WHERE A BUG GETS CAUGHT, AND WHAT IT COSTS</text>
+<g font-family="Outfit" font-weight="700" font-size="14" text-anchor="middle">
+<rect x="0" y="26" width="165" height="54" rx="8" fill="#FF6B5A"/><text x="82" y="50" fill="#22252A">While writing</text>
+<rect x="185" y="26" width="165" height="54" rx="8" fill="#EEF1F5" stroke="#22252A" stroke-width="1.2"/><text x="267" y="50" fill="#22252A">In review</text>
+<rect x="370" y="26" width="165" height="54" rx="8" fill="#EEF1F5" stroke="#22252A" stroke-width="1.2"/><text x="452" y="50" fill="#22252A">In testing</text>
+<rect x="555" y="26" width="165" height="54" rx="8" fill="#22252A"/><text x="637" y="50" fill="#fff">In production</text></g>
+<g font-size="11" text-anchor="middle"><text x="82" y="68" fill="#22252A">a squiggle, fixed on the spot</text><text x="267" y="68" fill="#22252A">a rework before merging</text><text x="452" y="68" fill="#22252A">a failed run to trace</text><text x="637" y="68" fill="#c3c9d4">a broken report, at 2 a.m.</text></g>
+<path d="M0 116 L720 96 L720 116 Z" fill="#FF6B5A" opacity=".35"/>
+<text x="720" y="134" text-anchor="end" font-size="11" fill="#5b6270">cost to fix, and how many people notice →</text>
+<text x="0" y="134" font-size="11" font-weight="700" fill="#FF6B5A">Type checker works here</text>
+</g></svg></div>
+<div class="full figs" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+<div class="fig"><b>Fewer outages</b>A whole family of mistakes, like using a value that might be missing, is flagged before the code ships.</div>
+<div class="fig"><b>Faster handovers</b>The labels say what each piece expects, so a new hire reads code instead of reverse-engineering it.</div>
+<div class="fig"><b>Safer AI code</b>Coding agents read hints as a spec, and the checker audits their work for free on every change.</div></div>
+<div class="panel"><h2>What to ask for</h2>
+<ul class="do"><li><b>Hints on every new function</b>: what goes in, what comes out.</li><li><b>One checker</b>, run automatically on every change, not by memory.</li><li><b>Fail on new errors only</b>, so old code never blocks today's work.</li><li><b>Real validation at the edges</b>, where files, APIs and users send data in.</li><li><b>Old code labeled when touched</b>, not in a big-bang project.</li></ul></div>
+<div class="panel"><h2>What hints are not</h2>
+<ul class="dont"><li><b>Not a guard at the door.</b> Python ignores hints while running. They are a promise the checker audits.</li><li><b>Not a substitute for tests.</b> A label says "number," not "the right number."</li><li><b>Not free if switched off.</b> A catch-all "anything goes" label silences the checker.</li><li><b>Not a rewrite.</b> They can be added one file at a time.</li></ul></div>
+<div class="full"><h2>Four questions for your data team</h2>
+<div class="figs" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+<div class="fig"><b>Is it checked?</b>Does a type checker run on every change, before it merges?</div>
+<div class="fig"><b>Is it growing?</b>Is the share of labeled code going up each quarter?</div>
+<div class="fig"><b>Is input verified?</b>Is data from outside checked when it arrives?</div>
+<div class="fig"><b>Any escape hatches?</b>How often is the checker told to look away?</div></div><p style="margin-top:8px"><b>Rule of thumb:</b> labels cost minutes when the code is written. Missing labels cost hours every time someone has to guess.</p></div>
+</main>
+<footer><span>Type hints are optional in Python. Common checkers include mypy, Pyright and ty.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

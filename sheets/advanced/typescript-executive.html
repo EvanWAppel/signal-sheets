@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>TypeScript — Executive edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body class="exec"><div class="page">
+<header>
+<div class="kicker"><b>Executive</b><b class="adv">Advanced</b><span>Signal Sheets · Beyond Python · TypeScript</span></div>
+<h1>TypeScript: <em>a proofreader for the web</em></h1>
+<p class="dek">Every web browser speaks JavaScript, a language that forgives almost anything, typos included. TypeScript proofreads the code before it ships, then hands the browser plain JavaScript.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="even">
+<div class="full"><svg viewBox="0 0 720 180" width="100%" role="img" aria-label="A mistake costs more to fix at each later stage. TypeScript catches many of them at the first stage, while the code is being written.">
+<g font-family="Inter">
+<line x1="0" y1="140" x2="720" y2="140" stroke="#22252A" stroke-width="1.5"/>
+<rect x="20" y="112" width="140" height="28" rx="5" fill="#FF6B5A"/>
+<rect x="200" y="92" width="140" height="48" rx="5" fill="#22252A"/>
+<rect x="380" y="64" width="140" height="76" rx="5" fill="#22252A"/>
+<rect x="560" y="26" width="140" height="114" rx="5" fill="#22252A"/>
+<g text-anchor="middle" font-family="Outfit" font-weight="700" font-size="14" fill="#22252A"><text x="90" y="160">While writing</text><text x="270" y="160">In review</text><text x="450" y="160">In testing</text><text x="630" y="160">In production</text></g>
+<g text-anchor="middle" font-size="11" fill="#5b6270"><text x="90" y="175">seconds, by the author</text><text x="270" y="175">a colleague's time</text><text x="450" y="175">a rebuild and retest</text><text x="630" y="175">customers, support, reputation</text></g>
+<text x="20" y="96" font-size="12" font-weight="700" fill="#FF6B5A">TypeScript flags it here</text>
+<text x="20" y="14" font-size="11.5" font-weight="700" fill="#5b6270">COST TO FIX A MISTAKE, BY WHEN IT IS FOUND</text>
+</g></svg></div>
+<div class="full figs" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+<div class="fig"><b>What it's for</b>Web apps, dashboards, internal tools, and connectors that let AI assistants use your systems.</div>
+<div class="fig"><b>Why teams adopt it</b>The editor spots wrong names, missing fields and mismatched data as people type.</div>
+<div class="fig"><b>Low-risk to start</b>Any JavaScript file is already valid TypeScript, so a team can convert one file at a time.</div></div>
+<div class="panel"><h2>What adopting it costs</h2>
+<ul><li><b>A build step:</b> code is checked and translated before it runs.</li><li><b>Learning time:</b> modest for JavaScript developers, steeper for analysts new to the web.</li><li><b>Type upkeep:</b> descriptions of the data must change when the data does.</li></ul></div>
+<div class="panel"><h2>Risks to watch</h2>
+<ul class="dont"><li><b>False confidence:</b> checks run before launch, not on live data, so outside data still needs validating.</li><li><b>The off switch:</b> one keyword, <code>any</code>, turns checking off. Count its uses.</li><li><b>Dependency sprawl:</b> every third-party package is a supply-chain risk.</li></ul></div>
+<div class="full panel dark" style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center"><h2 style="margin:0">When it fits</h2><p style="color:#e8ecf2">In the browser, TypeScript is the common default for anything a team will maintain. For analysis, Python and SQL still lead.</p></div>
+<div class="full"><h2>Four questions for your team</h2>
+<div class="figs" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+<div class="fig"><b>Is strict mode on?</b>The checker's full strength is a setting. Is it switched on?</div>
+<div class="fig"><b>Is input checked?</b>Is data from APIs and forms validated when it arrives?</div>
+<div class="fig"><b>What do we depend on?</b>Are packages scanned and kept up to date?</div>
+<div class="fig"><b>Who maintains it?</b>Can more than one person support this app?</div></div></div>
+</main>
+<footer><span>TypeScript is free and open source, from Microsoft.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

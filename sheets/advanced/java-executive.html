@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Java — Executive edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body class="exec"><div class="page">
+<header>
+<div class="kicker"><b>Executive</b><b class="adv">Advanced</b><span>Signal Sheets · Beyond Python · Java</span></div>
+<h1>Java: <em>boring on purpose</em></h1>
+<p class="dek">Java is the commercial building code of software: unglamorous, thoroughly documented, and trusted to hold up for decades. Banks, insurers and the big data engines run on it. The costs show up as upkeep, not surprises.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="even">
+<div class="full"><h2>Long-term support: a warranty with an end date</h2>
+<svg viewBox="0 0 720 112" width="100%" role="img" aria-label="Java long-term support releases: 8 in 2014, 11 in 2018, 17 in 2021, 21 in 2023, 25 in 2025">
+<g font-family="Inter">
+<line x1="10" y1="52" x2="710" y2="52" stroke="#22252A" stroke-width="2"/>
+<g fill="#22252A"><circle cx="40" cy="52" r="20"/><circle cx="200" cy="52" r="20"/><circle cx="340" cy="52" r="20"/></g>
+<g fill="#FF6B5A"><circle cx="480" cy="52" r="20"/><circle cx="620" cy="52" r="20"/></g>
+<g text-anchor="middle" font-family="Outfit" font-weight="800" font-size="16"><text x="40" y="58" fill="#fff">8</text><text x="200" y="58" fill="#fff">11</text><text x="340" y="58" fill="#fff">17</text><text x="480" y="58" fill="#22252A">21</text><text x="620" y="58" fill="#22252A">25</text></g>
+<g text-anchor="middle" font-size="11.5" fill="#5b6270"><text x="40" y="92">2014</text><text x="200" y="92">2018</text><text x="340" y="92">2021</text><text x="480" y="92">2023</text><text x="620" y="92">2025</text></g>
+<g text-anchor="middle" font-size="11" fill="#22252A"><text x="40" y="108">still common</text><text x="200" y="108">aging</text><text x="340" y="108">plan the move</text><text x="480" y="108">current</text><text x="620" y="108">newest</text></g>
+<text x="10" y="16" font-size="11.5" font-weight="700" fill="#5b6270">A NEW LONG-TERM SUPPORT (LTS) RELEASE ROUGHLY EVERY TWO YEARS; UPGRADE BETWEEN THEM</text>
+</g></svg></div>
+<div class="full figs" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+<div class="fig"><b>What it's for</b>Large, long-lived business systems: payments, policy and claims systems, and the services behind most enterprise APIs.</div>
+<div class="fig"><b>Where data teams meet it</b>Spark, Kafka and Trino run on the Java platform. So are the drivers many BI tools use to reach a database.</div>
+<div class="fig"><b>Why teams choose it</b>A deep hiring pool, mature tools, and code written years ago that still runs today.</div></div>
+<div class="panel"><h2>What adopting it costs</h2>
+<ul><li><b>Slower to prototype:</b> more structure up front than Python, for a quick analysis.</li><li><b>Build tooling:</b> projects need a build system and someone who understands it.</li><li><b>Upgrade work:</b> moving between support releases is a planned project, not a click.</li><li><b>Memory and servers:</b> Java services often need more memory than lighter languages.</li></ul></div>
+<div class="panel"><h2>Risks to watch</h2>
+<ul class="dont"><li><b>Version drift:</b> systems left on a release past its support window miss security fixes.</li><li><b>Licensing:</b> some vendor builds of Java carry fees for business use. Free builds of the same code exist.</li><li><b>Old libraries:</b> long-lived code collects outdated dependencies, some with known flaws.</li><li><b>Money in decimals:</b> the quick number type rounds. Financial code must use the exact one.</li></ul></div>
+<div class="full panel dark" style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center"><h2 style="margin:0">Rule of thumb</h2><p style="color:#e8ecf2">Analysts rarely need to write Java. They need to know it's there, because the platforms they depend on run on it and the teams that own those platforms speak it.</p></div>
+<div class="full"><h2>Four questions for your engineering partners</h2>
+<div class="figs" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+<div class="fig"><b>Which version?</b>Is every system on a supported LTS release?</div>
+<div class="fig"><b>Whose build?</b>Which vendor's Java do we run, and on what license?</div>
+<div class="fig"><b>What's outdated?</b>Are libraries scanned for known vulnerabilities?</div>
+<div class="fig"><b>What's next?</b>Is the next upgrade on the roadmap and funded?</div></div></div>
+</main>
+<footer><span>Support windows and license terms vary by vendor. Check your vendor's current policy.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

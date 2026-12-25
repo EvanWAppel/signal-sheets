@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Databases compared — Executive edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body class="exec"><div class="page">
+<header>
+<div class="kicker"><b>Executive</b><b class="adv">Advanced</b><span>Signal Sheets · Data platforms · Databases compared</span></div>
+<h1>Databases: <em>fewer, chosen on purpose</em></h1>
+<p class="dek">A delivery van and a freight train both move goods, and neither does the other's job well. Databases are the same: each is built for one kind of question. The mistake is not choosing the wrong one. It is collecting too many.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="even">
+<div class="full"><svg viewBox="0 0 720 128" width="100%" role="img" aria-label="Operational databases run the business; a copy flows to the analytics warehouse, which answers questions about the business">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22252A"/></marker></defs>
+<g font-family="Inter">
+<text x="0" y="12" font-size="11.5" font-weight="700" fill="#5b6270">RUN THE BUSINESS</text><text x="420" y="12" font-size="11.5" font-weight="700" fill="#5b6270">UNDERSTAND THE BUSINESS</text>
+<rect x="0" y="22" width="300" height="80" rx="10" fill="#FF6B5A"/>
+<text x="16" y="48" font-family="Outfit" font-weight="700" font-size="16" fill="#22252A">Operational: the cash register</text>
+<text x="16" y="68" font-size="11.5" fill="#22252A">Thousands of small, exact updates a minute</text>
+<text x="16" y="86" font-size="11.5" fill="#22252A">Apps and customers depend on it, live</text>
+<rect x="420" y="22" width="300" height="80" rx="10" fill="#22252A"/>
+<text x="436" y="48" font-family="Outfit" font-weight="700" font-size="16" fill="#fff">Analytics: the ledger</text>
+<text x="436" y="68" font-size="11.5" fill="#c3c9d4">A few huge questions over years of history</text>
+<text x="436" y="86" font-size="11.5" fill="#c3c9d4">Reports, dashboards, models</text>
+<path d="M300 62H418" stroke="#22252A" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="360" y="54" text-anchor="middle" font-size="11" fill="#22252A" font-weight="600">copied over</text>
+<text x="360" y="122" text-anchor="middle" font-size="11.5" fill="#22252A" font-weight="600">Heavy reporting runs on the copy, never on the system customers are using.</text>
+</g></svg></div>
+<div class="full"><h2>The main families, by the job they do</h2>
+<table><tr><th style="width:24%">Business need</th><th style="width:22%">Family</th><th style="width:27%">Common examples</th><th>Weak at</th></tr>
+<tr><td><b>Run an app safely</b></td><td>Relational</td><td>Postgres, SQL Server</td><td>Reporting over billions of rows</td></tr>
+<tr><td><b>Analyze history</b></td><td>Warehouse, lakehouse</td><td>Snowflake, BigQuery</td><td>Live, row-by-row app updates</td></tr>
+<tr><td><b>Instant lookups</b></td><td>Key-value</td><td>Redis, DynamoDB</td><td>Any question not asked by ID</td></tr>
+<tr><td><b>Flexible records</b></td><td>Document</td><td>MongoDB, Cosmos DB</td><td>Combining data across records</td></tr>
+<tr><td><b>Trace connections</b></td><td>Graph</td><td>Neo4j, Neptune</td><td>Totals over everything</td></tr>
+<tr><td><b>Search text and logs</b></td><td>Search</td><td>Elasticsearch</td><td>Being the official record</td></tr>
+<tr><td><b>Find similar, for AI</b></td><td>Vector</td><td>pgvector, Pinecone</td><td>Exact filters and totals</td></tr></table></div>
+<div class="panel"><h2>Why fewer is better</h2>
+<p>Every database is a small building to run. It needs security, backups, upgrades, monitoring and someone who knows it at 2 a.m.</p>
+<p>Postgres, a mature relational database, also handles documents, text search and AI vectors. Add a specialist only when the need is proven.</p></div>
+<div class="panel"><h2>Risks to watch</h2>
+<ul class="dont"><li><b>Reports on production:</b> a big query slows the app customers use</li><li><b>Sprawl:</b> a new database per project, each one half-maintained</li><li><b>Copies everywhere:</b> the same customer data in five places, secured five ways</li></ul></div>
+<div class="full"><h2>Four questions for your data team</h2>
+<div class="figs" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+<div class="fig"><b>How many?</b>Which databases do we run, and who owns each one?</div>
+<div class="fig"><b>Why this one?</b>What question does a new database answer that ours can't?</div>
+<div class="fig"><b>Can we restore?</b>When did we last test a restore from backup?</div>
+<div class="fig"><b>Where are copies?</b>Which systems hold sensitive customer data?</div></div></div>
+</main>
+<footer><span>Most products blur these lines. Treat the families as starting points, and the examples as common choices, not endorsements.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

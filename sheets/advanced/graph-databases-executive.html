@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Graph databases — Executive edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body class="exec"><div class="page">
+<header>
+<div class="kicker"><b>Executive</b><b class="adv">Advanced</b><span>Signal Sheets · Data platforms · Graph databases</span></div>
+<h1>Graph databases: <em>a map of who knows whom</em></h1>
+<p class="dek">Most databases store things in rows, like names in a phone book. A graph database stores the lines between them, like a subway map. When the question is how things connect, and through how many steps, that map answers in seconds.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="even">
+<div class="full panel" style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:center">
+<svg viewBox="0 0 380 130" width="100%" role="img" aria-label="Two customers who look unrelated share a phone number and a device, which links their accounts">
+<g font-family="Inter" font-size="10">
+<g stroke="#8f99a8" stroke-width="1.6"><line x1="60" y1="35" x2="190" y2="25"/><line x1="60" y1="35" x2="190" y2="105"/><line x1="320" y1="35" x2="190" y2="25"/><line x1="320" y1="35" x2="190" y2="105"/><line x1="60" y1="35" x2="60" y2="105"/><line x1="320" y1="35" x2="320" y2="105"/></g>
+<circle cx="60" cy="35" r="22" fill="#22252A"/><text x="60" y="39" fill="#fff" text-anchor="middle" font-weight="700" font-size="11">Ana</text>
+<circle cx="320" cy="35" r="22" fill="#22252A"/><text x="320" y="39" fill="#fff" text-anchor="middle" font-weight="700" font-size="11">Ben</text>
+<rect x="140" y="12" width="100" height="26" rx="13" fill="#FF6B5A"/><text x="190" y="29" text-anchor="middle" font-weight="700" fill="#22252A">same phone</text>
+<rect x="140" y="92" width="100" height="26" rx="13" fill="#FF6B5A"/><text x="190" y="109" text-anchor="middle" font-weight="700" fill="#22252A">same device</text>
+<rect x="24" y="96" width="72" height="22" rx="5" fill="#EEF1F5" stroke="#22252A"/><text x="60" y="111" fill="#22252A" text-anchor="middle">account</text>
+<rect x="284" y="96" width="72" height="22" rx="5" fill="#EEF1F5" stroke="#22252A"/><text x="320" y="111" fill="#22252A" text-anchor="middle">account</text>
+</g></svg>
+<div><h2>A fraud ring, found</h2>
+<p>Two customers with different names and addresses look unrelated. Draw the lines and they share a phone and a device.</p>
+<p>A graph finds that pattern in one question. Table databases can too, but each extra step of connection makes the query longer and slower.</p></div></div>
+<div class="full figs" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+<div class="fig"><b>Where it pays</b>Fraud rings, recommendations, org charts of any depth, and data lineage: which reports break if this table changes?</div>
+<div class="fig"><b>Where it doesn't</b>Totals and averages over millions of rows, and simple lookups by ID. The warehouse does those better.</div>
+<div class="fig"><b>AI angle</b>Knowledge graphs give AI assistants facts and relationships to cite, an approach often called GraphRAG.</div></div>
+<div class="panel"><h2>Before you buy one</h2>
+<ul class="do"><li><b>Prove the question.</b> Test on an extract with free tools first.</li><li><b>Check it repeats.</b> One-off questions don't justify a new system.</li><li><b>Look inside what you own.</b> Postgres and some warehouses add graph features.</li><li><b>Count the cost:</b> another database to secure, back up and staff.</li><li><b>Name an owner</b> for the graph and how often it refreshes.</li></ul></div>
+<div class="panel"><h2>Risks to watch</h2>
+<ul class="dont"><li><b>A hammer seeking nails:</b> graph projects for questions with no real connections</li><li><b>Scarce skills:</b> fewer people know graph query languages than SQL</li><li><b>Two versions of the truth:</b> a graph copy that drifts from the source</li><li><b>Lock-in:</b> vendors differ, though a standard language now exists</li></ul></div>
+<div class="full"><h2>Four questions for your data team</h2>
+<div class="figs" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+<div class="fig"><b>What's the question?</b>Is it really about paths and links?</div>
+<div class="fig"><b>How often?</b>Will we ask it weekly, or just once?</div>
+<div class="fig"><b>Tried it small?</b>Did a pilot on an extract pay off?</div>
+<div class="fig"><b>Who keeps it in sync?</b>Which system is the source of truth?</div></div></div>
+</main>
+<footer><span>Leading products include Neo4j and Amazon Neptune. GQL became an ISO standard graph query language in 2024.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>

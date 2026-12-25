@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Feature selection — Executive edition</title><link rel="stylesheet" href="../sheet.css"></head>
+<body class="exec"><div class="page">
+<header>
+<div class="kicker"><b>Executive</b><b class="adv">Advanced</b><span>Signal Sheets · Machine learning · Feature selection</span></div>
+<h1>Feature selection: <em>fewer inputs, sturdier models</em></h1>
+<p class="dek">Every extra item in a suitcase feels useful until you have to carry it. A model's inputs, called features, work the same way. Each one costs money to source and maintain, adds noise, and is one more way to break. A few strong inputs usually beat many weak ones.</p>
+<img class="badge" src="../../brand/revl-badge-draft.svg" alt="REVL badge">
+</header>
+<main class="even">
+<div class="full"><svg viewBox="0 0 720 140" width="100%" role="img" aria-label="Feature selection narrows many candidate inputs down to a few strong ones, and keeps the cut only if accuracy holds.">
+<defs><marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22252A"/></marker></defs>
+<g font-family="Outfit" font-weight="700" font-size="14" text-anchor="middle">
+<rect x="0" y="10" width="160" height="80" rx="8" fill="#EEF1F5" stroke="#22252A" stroke-width="1.2"/><text x="80" y="44" fill="#22252A">Every candidate</text>
+<rect x="186" y="18" width="160" height="64" rx="8" fill="#FF6B5A"/><text x="266" y="46" fill="#22252A">Drop the obvious</text>
+<rect x="372" y="26" width="160" height="48" rx="8" fill="#FF6B5A"/><text x="452" y="48" fill="#22252A">Test the cut</text>
+<rect x="558" y="32" width="162" height="36" rx="8" fill="#22252A"/><text x="639" y="55" fill="#fff">A few strong inputs</text></g>
+<g stroke="#22252A" stroke-width="2" fill="none" marker-end="url(#m)"><path d="M160 50H184"/><path d="M346 50H370"/><path d="M532 50H556"/></g>
+<g font-family="Inter" font-size="11" text-anchor="middle"><text x="80" y="64" fill="#5b6270">dozens or hundreds</text><text x="266" y="64" fill="#22252A">leaks, IDs, duplicates</text><text x="452" y="66" fill="#22252A">on data it never saw</text></g>
+<g font-family="Inter" font-size="11" fill="#5b6270" text-anchor="middle"><text x="80" y="110">what we could feed in</text><text x="266" y="110">what should never be in</text><text x="452" y="110">does accuracy hold?</text><text x="639" y="110">cheaper, clearer, sturdier</text></g>
+<text x="360" y="134" font-family="Inter" font-size="11.5" font-weight="600" fill="#22252A" text-anchor="middle">Same accuracy with fewer inputs is a win.</text>
+</svg></div>
+<div class="full figs" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+<div class="fig"><b>Cheaper</b>Fewer data feeds to buy, build, store and monitor, and faster to retrain.</div>
+<div class="fig"><b>Explainable</b>A short list of inputs is one a regulator, a customer or a board can follow.</div>
+<div class="fig"><b>Sturdier</b>Every input is a pipe that can break or drift. Fewer pipes, fewer surprises.</div></div>
+<div class="panel"><h2>What good practice looks like</h2>
+<ul class="do"><li><b>Leaks out first:</b> anything recorded after the outcome.</li><li><b>A baseline</b> built with every remaining input, to compare against.</li><li><b>Selection tested fairly</b>, on data held back from it. Otherwise scores flatter.</li><li><b>Keep the cut</b> only if accuracy holds.</li><li><b>A written reason</b> for every input that stays.</li></ul></div>
+<div class="panel"><h2>Traps to watch</h2>
+<ul class="dont"><li><b>Leakage:</b> an input that secretly contains the answer. Scores look amazing, then collapse.</li><li><b>Importance isn't cause:</b> a strong predictor doesn't explain why.</li><li><b>Proxies:</b> ZIP code can stand in for a protected trait. Removing the trait doesn't remove the bias.</li><li><b>Twins:</b> two near-identical inputs split the credit, look weak, and both get dropped.</li></ul></div>
+<div class="full"><h2>When it's worth the effort</h2>
+<table><tr><th style="width:38%">Situation</th><th style="width:16%">Selection is</th><th>Why</th></tr>
+<tr><td><b>More inputs than past cases</b></td><td>Essential</td><td>The model will memorize noise instead of learning patterns</td></tr>
+<tr><td><b>Inputs are costly, or decisions must be explained</b></td><td>Worth it</td><td>Each input carries a bill, a pipeline and a question to answer</td></tr>
+<tr><td><b>Plenty of history, modern tree-based models</b></td><td>Optional</td><td>These models cope well with extra inputs on their own</td></tr></table></div>
+<div class="full panel dark" style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center"><h2 style="margin:0">Rule of thumb</h2><p style="color:#e8ecf2">Ask what each input costs and what it adds. If the team can't say, it probably shouldn't be packed.</p></div>
+</main>
+<footer><span>Picks up from the machine learning sheet. The technical edition shows the methods.</span><span>Signal Sheets · Evan W. Appel · v0.1</span></footer>
+</div></body></html>
