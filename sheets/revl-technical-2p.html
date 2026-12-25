@@ -18,9 +18,9 @@
 <p>The agent will create files, write code, run commands and ask questions. Answer them. Go one task at a time until you trust the setup.</p></div></div>
 <div class="step"><div class="L">V</div><div><h2>Verify</h2>
 <p>The step people skip, and the one that matters most. The agent is a brilliant junior developer: fast, well read and green. Review its work like a new hire's.</p>
-<ul><li>Read every diff before you commit it.</li><li>Run the tests yourself, and watch new tests fail before they pass.</li><li>Ask the agent to explain any line you don't understand.</li><li>You own the result. The agent doesn't.</li></ul></div></div>
+<ul><li>Read every diff before you commit it.</li><li>Run the tests yourself. New tests should fail, then pass.</li><li>Ask the agent to explain any line you don't understand.</li><li>You own the result. The agent doesn't.</li></ul></div></div>
 <div class="step"><div class="L">L</div><div><h2>Loop</h2>
-<p>Feed what you learned back into PRD, TASKS and AGENTS, then go again. Beware <b>one-shot fever</b>: the first attempt won't be perfect, and neither will your first instructions.</p></div></div>
+<p>Feed what you learned back into PRD, TASKS and AGENTS, then go again. Beware <b>one-shot fever</b>: no first attempt, or first instruction, is perfect.</p></div></div>
 </section>
 <section style="display:grid;gap:.14in;align-content:start">
 <div class="panel"><h2>The three files</h2>
@@ -42,8 +42,8 @@ use logging to help ai debug
 do not hide or wrap errors.</pre>
 <p>Each line closes off one common way an agent goes wrong. Ruff is spell-check for code, and ty checks that the data passed between functions is the type each one expects.</p></div>
 <div><h2>Guardrails</h2>
-<ul class="do"><li>Keep one Git repo per project, and commit after every task so you can rewind.</li><li>Ask the agent to write code that queries the data.</li><li>Watch token use the way you'd watch a tachometer.</li></ul>
-<ul class="dont"><li>Don't paste tables or raw data into the chat.</li><li>Don't let the agent swallow errors to make a run look clean.</li><li>Don't spend days comparing models. For office work, any frontier model will do. The method matters more.</li></ul></div>
+<ul class="do"><li>One Git repo per project. Commit after every task.</li><li>Ask the agent to write code that queries the data.</li><li>Watch token use the way you'd watch a tachometer.</li></ul>
+<ul class="dont"><li>Don't paste tables or raw data into the chat.</li><li>Don't let the agent swallow errors to make a run look clean.</li><li>Don't spend days comparing models. For office work, the method matters more.</li></ul></div>
 </section>
 <div class="full panel" style="display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:12px;align-items:start"><h2 style="margin:0">Pick a<br>harness</h2>
 <div><h3 style="margin-top:0">Command line</h3>Claude Code, Codex, Copilot CLI, OpenCode. The most direct option, and the author's pick.</div>
@@ -65,7 +65,7 @@ do not hide or wrap errors.</pre>
 <p>You've inherited a monthly SAS report and need it running in Python against the warehouse. Here's one pass through the loop, with the agent doing the typing and you making every call that matters.</p></div>
 <div class="step"><div class="L">R</div><div><h3 style="margin-top:0">Write the plan together</h3>
 <div class="prompt">I want to translate report.sas into Python that queries Snowflake. Write a PRD.md. Interview me relentlessly until we share an understanding.</div>
-<p>Expect questions you hadn't considered. Which tables? What does "active" mean? What output format, and who reads it? Your answers become the spec. Then ask for TASKS.md and read both files before going on.</p></div></div>
+<p>Expect questions you hadn't considered. Which tables? What does "active" mean? Who reads it? Your answers become the spec. Then ask for TASKS.md and read both files.</p></div></div>
 <div class="step"><div class="L">E</div><div><h3 style="margin-top:0">Build the thinnest working slice first</h3>
 <p>The first tasks should produce a <b>minimal vertical slice</b>: one query, one transformation, one output file, wired end to end. It's a skeleton, but it runs. Everything after that fills in the skeleton.</p>
 <pre>[x] T1  Project skeleton with uv, pytest, ruff
@@ -75,7 +75,7 @@ do not hide or wrap errors.</pre>
 <div class="step"><div class="L">V</div><div><h3 style="margin-top:0">Check it against the old output</h3>
 <p>The strongest test for a translation is the old report itself. Run both for the same month and compare row counts, totals and a few hand-picked accounts. You inspect the data, and the agent writes the comparison code.</p></div></div>
 <div class="step"><div class="L">L</div><div><h3 style="margin-top:0">Fold the lessons back in</h3>
-<p>Say the totals were off because SAS treated a blank as zero. Record that in the PRD, add a test for it, and add a line to AGENTS.md if it's a rule for next time. Then take the next task.</p></div></div>
+<p>Say SAS treated a blank as zero and the totals were off. Record it in the PRD, add a test, and add a line to AGENTS.md if it's a rule. Then take the next task.</p></div></div>
 </section>
 <section style="display:grid;gap:.12in;align-content:start">
 <div class="panel"><h2>TDD in one minute</h2>
@@ -83,7 +83,7 @@ do not hide or wrap errors.</pre>
 <ol><li>Write a test for the feature, such as "returns today's date". Run it and watch it <b>fail</b>.</li><li>Write the feature.</li><li>Run the test again. It <b>passes</b>.</li></ol>
 <p>Later, when you or the agent change something, the tests catch side effects. You don't have to be an expert in it. Just tell the agent to do it.</p></div>
 <div><h2>Your Verify checklist</h2>
-<ul class="do"><li>I read the diff, and I can say what each file change does</li><li>Tests ran on my machine, and the new ones failed first</li><li>Results match a known answer, such as last month or the old system</li><li>No credentials, data files or debug code in the commit</li><li>Errors are surfaced, not caught and silenced</li><li>I could explain this to my manager without the agent</li></ul></div>
+<ul class="do"><li>I read the diff and can explain each change</li><li>Tests ran on my machine, and the new ones failed first</li><li>Results match a known answer, such as last month or the old system</li><li>No credentials, data files or debug code in the commit</li><li>Errors are surfaced, not caught and silenced</li><li>I could explain this to my manager without the agent</li></ul></div>
 <div><h2>When it goes wrong</h2>
 <table><tr><th>Symptom</th><th>Fix</th></tr>
 <tr><td>It guesses instead of asking</td><td>Strengthen the prime directive in AGENTS.md</td></tr>
